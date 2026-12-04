@@ -241,7 +241,7 @@ final class FeedFiltersProvider
   }
 }
 
-String _$feedFiltersHash() => r'8625143519e327858964823b3ec61b38921280aa';
+String _$feedFiltersHash() => r'9d28b82a019f7880fe3ebb5d345645255a2673d2';
 
 @ProviderFor(SelectedFeedFilter)
 final selectedFeedFilterProvider = SelectedFeedFilterProvider._();

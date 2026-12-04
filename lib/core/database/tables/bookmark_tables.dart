@@ -47,6 +47,11 @@ class LinkPreviews extends Table {
   TextColumn get imageDimensions =>
       text().withDefault(const Constant('1240 x 800'))();
   DateTimeColumn get fetchedAt => dateTime().withDefault(currentDateAndTime)();
+  TextColumn get videoUrl => text().nullable()();
+
+  /// Cached AI TL;DR of the page (device-local; not part of cloud sync).
+  TextColumn get aiSummary => text().nullable()();
+  DateTimeColumn get aiSummaryAt => dateTime().nullable()();
 }
 
 class BookmarkSnapshots extends Table {

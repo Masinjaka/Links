@@ -1678,6 +1678,39 @@ class $LinkPreviewsTable extends LinkPreviews
     requiredDuringInsert: false,
     defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _videoUrlMeta = const VerificationMeta(
+    'videoUrl',
+  );
+  @override
+  late final GeneratedColumn<String> videoUrl = GeneratedColumn<String>(
+    'video_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aiSummaryMeta = const VerificationMeta(
+    'aiSummary',
+  );
+  @override
+  late final GeneratedColumn<String> aiSummary = GeneratedColumn<String>(
+    'ai_summary',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aiSummaryAtMeta = const VerificationMeta(
+    'aiSummaryAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> aiSummaryAt = GeneratedColumn<DateTime>(
+    'ai_summary_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1688,6 +1721,9 @@ class $LinkPreviewsTable extends LinkPreviews
     imageLabel,
     imageDimensions,
     fetchedAt,
+    videoUrl,
+    aiSummary,
+    aiSummaryAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1759,6 +1795,27 @@ class $LinkPreviewsTable extends LinkPreviews
         fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
       );
     }
+    if (data.containsKey('video_url')) {
+      context.handle(
+        _videoUrlMeta,
+        videoUrl.isAcceptableOrUnknown(data['video_url']!, _videoUrlMeta),
+      );
+    }
+    if (data.containsKey('ai_summary')) {
+      context.handle(
+        _aiSummaryMeta,
+        aiSummary.isAcceptableOrUnknown(data['ai_summary']!, _aiSummaryMeta),
+      );
+    }
+    if (data.containsKey('ai_summary_at')) {
+      context.handle(
+        _aiSummaryAtMeta,
+        aiSummaryAt.isAcceptableOrUnknown(
+          data['ai_summary_at']!,
+          _aiSummaryAtMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1800,6 +1857,18 @@ class $LinkPreviewsTable extends LinkPreviews
         DriftSqlType.dateTime,
         data['${effectivePrefix}fetched_at'],
       )!,
+      videoUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}video_url'],
+      ),
+      aiSummary: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ai_summary'],
+      ),
+      aiSummaryAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ai_summary_at'],
+      ),
     );
   }
 
@@ -1818,6 +1887,11 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
   final String imageLabel;
   final String imageDimensions;
   final DateTime fetchedAt;
+  final String? videoUrl;
+
+  /// Cached AI TL;DR of the page (device-local; not part of cloud sync).
+  final String? aiSummary;
+  final DateTime? aiSummaryAt;
   const LinkPreview({
     required this.id,
     required this.linkId,
@@ -1827,6 +1901,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
     required this.imageLabel,
     required this.imageDimensions,
     required this.fetchedAt,
+    this.videoUrl,
+    this.aiSummary,
+    this.aiSummaryAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1841,6 +1918,15 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
     map['image_label'] = Variable<String>(imageLabel);
     map['image_dimensions'] = Variable<String>(imageDimensions);
     map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    if (!nullToAbsent || videoUrl != null) {
+      map['video_url'] = Variable<String>(videoUrl);
+    }
+    if (!nullToAbsent || aiSummary != null) {
+      map['ai_summary'] = Variable<String>(aiSummary);
+    }
+    if (!nullToAbsent || aiSummaryAt != null) {
+      map['ai_summary_at'] = Variable<DateTime>(aiSummaryAt);
+    }
     return map;
   }
 
@@ -1856,6 +1942,15 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
       imageLabel: Value(imageLabel),
       imageDimensions: Value(imageDimensions),
       fetchedAt: Value(fetchedAt),
+      videoUrl: videoUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(videoUrl),
+      aiSummary: aiSummary == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiSummary),
+      aiSummaryAt: aiSummaryAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiSummaryAt),
     );
   }
 
@@ -1875,6 +1970,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
       imageLabel: serializer.fromJson<String>(json['imageLabel']),
       imageDimensions: serializer.fromJson<String>(json['imageDimensions']),
       fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+      videoUrl: serializer.fromJson<String?>(json['videoUrl']),
+      aiSummary: serializer.fromJson<String?>(json['aiSummary']),
+      aiSummaryAt: serializer.fromJson<DateTime?>(json['aiSummaryAt']),
     );
   }
   @override
@@ -1889,6 +1987,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
       'imageLabel': serializer.toJson<String>(imageLabel),
       'imageDimensions': serializer.toJson<String>(imageDimensions),
       'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+      'videoUrl': serializer.toJson<String?>(videoUrl),
+      'aiSummary': serializer.toJson<String?>(aiSummary),
+      'aiSummaryAt': serializer.toJson<DateTime?>(aiSummaryAt),
     };
   }
 
@@ -1901,6 +2002,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
     String? imageLabel,
     String? imageDimensions,
     DateTime? fetchedAt,
+    Value<String?> videoUrl = const Value.absent(),
+    Value<String?> aiSummary = const Value.absent(),
+    Value<DateTime?> aiSummaryAt = const Value.absent(),
   }) => LinkPreview(
     id: id ?? this.id,
     linkId: linkId ?? this.linkId,
@@ -1910,6 +2014,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
     imageLabel: imageLabel ?? this.imageLabel,
     imageDimensions: imageDimensions ?? this.imageDimensions,
     fetchedAt: fetchedAt ?? this.fetchedAt,
+    videoUrl: videoUrl.present ? videoUrl.value : this.videoUrl,
+    aiSummary: aiSummary.present ? aiSummary.value : this.aiSummary,
+    aiSummaryAt: aiSummaryAt.present ? aiSummaryAt.value : this.aiSummaryAt,
   );
   LinkPreview copyWithCompanion(LinkPreviewsCompanion data) {
     return LinkPreview(
@@ -1929,6 +2036,11 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
           ? data.imageDimensions.value
           : this.imageDimensions,
       fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+      videoUrl: data.videoUrl.present ? data.videoUrl.value : this.videoUrl,
+      aiSummary: data.aiSummary.present ? data.aiSummary.value : this.aiSummary,
+      aiSummaryAt: data.aiSummaryAt.present
+          ? data.aiSummaryAt.value
+          : this.aiSummaryAt,
     );
   }
 
@@ -1942,7 +2054,10 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
           ..write('imageUrl: $imageUrl, ')
           ..write('imageLabel: $imageLabel, ')
           ..write('imageDimensions: $imageDimensions, ')
-          ..write('fetchedAt: $fetchedAt')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('videoUrl: $videoUrl, ')
+          ..write('aiSummary: $aiSummary, ')
+          ..write('aiSummaryAt: $aiSummaryAt')
           ..write(')'))
         .toString();
   }
@@ -1957,6 +2072,9 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
     imageLabel,
     imageDimensions,
     fetchedAt,
+    videoUrl,
+    aiSummary,
+    aiSummaryAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -1969,7 +2087,10 @@ class LinkPreview extends DataClass implements Insertable<LinkPreview> {
           other.imageUrl == this.imageUrl &&
           other.imageLabel == this.imageLabel &&
           other.imageDimensions == this.imageDimensions &&
-          other.fetchedAt == this.fetchedAt);
+          other.fetchedAt == this.fetchedAt &&
+          other.videoUrl == this.videoUrl &&
+          other.aiSummary == this.aiSummary &&
+          other.aiSummaryAt == this.aiSummaryAt);
 }
 
 class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
@@ -1981,6 +2102,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
   final Value<String> imageLabel;
   final Value<String> imageDimensions;
   final Value<DateTime> fetchedAt;
+  final Value<String?> videoUrl;
+  final Value<String?> aiSummary;
+  final Value<DateTime?> aiSummaryAt;
   const LinkPreviewsCompanion({
     this.id = const Value.absent(),
     this.linkId = const Value.absent(),
@@ -1990,6 +2114,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
     this.imageLabel = const Value.absent(),
     this.imageDimensions = const Value.absent(),
     this.fetchedAt = const Value.absent(),
+    this.videoUrl = const Value.absent(),
+    this.aiSummary = const Value.absent(),
+    this.aiSummaryAt = const Value.absent(),
   });
   LinkPreviewsCompanion.insert({
     this.id = const Value.absent(),
@@ -2000,6 +2127,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
     this.imageLabel = const Value.absent(),
     this.imageDimensions = const Value.absent(),
     this.fetchedAt = const Value.absent(),
+    this.videoUrl = const Value.absent(),
+    this.aiSummary = const Value.absent(),
+    this.aiSummaryAt = const Value.absent(),
   }) : linkId = Value(linkId),
        previewTitle = Value(previewTitle);
   static Insertable<LinkPreview> custom({
@@ -2011,6 +2141,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
     Expression<String>? imageLabel,
     Expression<String>? imageDimensions,
     Expression<DateTime>? fetchedAt,
+    Expression<String>? videoUrl,
+    Expression<String>? aiSummary,
+    Expression<DateTime>? aiSummaryAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2021,6 +2154,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
       if (imageLabel != null) 'image_label': imageLabel,
       if (imageDimensions != null) 'image_dimensions': imageDimensions,
       if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (videoUrl != null) 'video_url': videoUrl,
+      if (aiSummary != null) 'ai_summary': aiSummary,
+      if (aiSummaryAt != null) 'ai_summary_at': aiSummaryAt,
     });
   }
 
@@ -2033,6 +2169,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
     Value<String>? imageLabel,
     Value<String>? imageDimensions,
     Value<DateTime>? fetchedAt,
+    Value<String?>? videoUrl,
+    Value<String?>? aiSummary,
+    Value<DateTime?>? aiSummaryAt,
   }) {
     return LinkPreviewsCompanion(
       id: id ?? this.id,
@@ -2043,6 +2182,9 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
       imageLabel: imageLabel ?? this.imageLabel,
       imageDimensions: imageDimensions ?? this.imageDimensions,
       fetchedAt: fetchedAt ?? this.fetchedAt,
+      videoUrl: videoUrl ?? this.videoUrl,
+      aiSummary: aiSummary ?? this.aiSummary,
+      aiSummaryAt: aiSummaryAt ?? this.aiSummaryAt,
     );
   }
 
@@ -2073,6 +2215,15 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
     if (fetchedAt.present) {
       map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
     }
+    if (videoUrl.present) {
+      map['video_url'] = Variable<String>(videoUrl.value);
+    }
+    if (aiSummary.present) {
+      map['ai_summary'] = Variable<String>(aiSummary.value);
+    }
+    if (aiSummaryAt.present) {
+      map['ai_summary_at'] = Variable<DateTime>(aiSummaryAt.value);
+    }
     return map;
   }
 
@@ -2086,7 +2237,10 @@ class LinkPreviewsCompanion extends UpdateCompanion<LinkPreview> {
           ..write('imageUrl: $imageUrl, ')
           ..write('imageLabel: $imageLabel, ')
           ..write('imageDimensions: $imageDimensions, ')
-          ..write('fetchedAt: $fetchedAt')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('videoUrl: $videoUrl, ')
+          ..write('aiSummary: $aiSummary, ')
+          ..write('aiSummaryAt: $aiSummaryAt')
           ..write(')'))
         .toString();
   }
@@ -8082,6 +8236,9 @@ typedef $$LinkPreviewsTableCreateCompanionBuilder =
       Value<String> imageLabel,
       Value<String> imageDimensions,
       Value<DateTime> fetchedAt,
+      Value<String?> videoUrl,
+      Value<String?> aiSummary,
+      Value<DateTime?> aiSummaryAt,
     });
 typedef $$LinkPreviewsTableUpdateCompanionBuilder =
     LinkPreviewsCompanion Function({
@@ -8093,6 +8250,9 @@ typedef $$LinkPreviewsTableUpdateCompanionBuilder =
       Value<String> imageLabel,
       Value<String> imageDimensions,
       Value<DateTime> fetchedAt,
+      Value<String?> videoUrl,
+      Value<String?> aiSummary,
+      Value<DateTime?> aiSummaryAt,
     });
 
 final class $$LinkPreviewsTableReferences
@@ -8159,6 +8319,21 @@ class $$LinkPreviewsTableFilterComposer
 
   ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
     column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get videoUrl => $composableBuilder(
+    column: $table.videoUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aiSummary => $composableBuilder(
+    column: $table.aiSummary,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get aiSummaryAt => $composableBuilder(
+    column: $table.aiSummaryAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8230,6 +8405,21 @@ class $$LinkPreviewsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get videoUrl => $composableBuilder(
+    column: $table.videoUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aiSummary => $composableBuilder(
+    column: $table.aiSummary,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get aiSummaryAt => $composableBuilder(
+    column: $table.aiSummaryAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$LinksTableOrderingComposer get linkId {
     final $$LinksTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -8292,6 +8482,17 @@ class $$LinkPreviewsTableAnnotationComposer
   GeneratedColumn<DateTime> get fetchedAt =>
       $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
 
+  GeneratedColumn<String> get videoUrl =>
+      $composableBuilder(column: $table.videoUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get aiSummary =>
+      $composableBuilder(column: $table.aiSummary, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get aiSummaryAt => $composableBuilder(
+    column: $table.aiSummaryAt,
+    builder: (column) => column,
+  );
+
   $$LinksTableAnnotationComposer get linkId {
     final $$LinksTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -8352,6 +8553,9 @@ class $$LinkPreviewsTableTableManager
                 Value<String> imageLabel = const Value.absent(),
                 Value<String> imageDimensions = const Value.absent(),
                 Value<DateTime> fetchedAt = const Value.absent(),
+                Value<String?> videoUrl = const Value.absent(),
+                Value<String?> aiSummary = const Value.absent(),
+                Value<DateTime?> aiSummaryAt = const Value.absent(),
               }) => LinkPreviewsCompanion(
                 id: id,
                 linkId: linkId,
@@ -8361,6 +8565,9 @@ class $$LinkPreviewsTableTableManager
                 imageLabel: imageLabel,
                 imageDimensions: imageDimensions,
                 fetchedAt: fetchedAt,
+                videoUrl: videoUrl,
+                aiSummary: aiSummary,
+                aiSummaryAt: aiSummaryAt,
               ),
           createCompanionCallback:
               ({
@@ -8372,6 +8579,9 @@ class $$LinkPreviewsTableTableManager
                 Value<String> imageLabel = const Value.absent(),
                 Value<String> imageDimensions = const Value.absent(),
                 Value<DateTime> fetchedAt = const Value.absent(),
+                Value<String?> videoUrl = const Value.absent(),
+                Value<String?> aiSummary = const Value.absent(),
+                Value<DateTime?> aiSummaryAt = const Value.absent(),
               }) => LinkPreviewsCompanion.insert(
                 id: id,
                 linkId: linkId,
@@ -8381,6 +8591,9 @@ class $$LinkPreviewsTableTableManager
                 imageLabel: imageLabel,
                 imageDimensions: imageDimensions,
                 fetchedAt: fetchedAt,
+                videoUrl: videoUrl,
+                aiSummary: aiSummary,
+                aiSummaryAt: aiSummaryAt,
               ),
           withReferenceMapper: (p0) => p0
               .map(

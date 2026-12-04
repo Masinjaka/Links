@@ -1,0 +1,90 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
+
+import 'package:linkvault/core/video/video_source.dart';
+
+/// Plays a YouTube or Vimeo video inline through the provider's embed
+/// player. The iframe is hosted in a small page with an origin, because
+/// providers refuse embeds that arrive without a referrer.
+class EmbeddedVideoView extends StatefulWidget {
+  const EmbeddedVideoView({super.key, required this.source});
+
+  final VideoSource source;
+
+  @override
+  State<EmbeddedVideoView> createState() => _EmbeddedVideoViewState();
+}
+
+class _EmbeddedVideoViewState extends State<EmbeddedVideoView> {
+  late final WebViewController _controller = _create();
+  var _loading = true;
+
+  WebViewController _create() {
+    final params = WebViewPlatform.instance is WebKitWebViewPlatform
+        ? WebKitWebViewControllerCreationParams(
+            allowsInlineMediaPlayback: true,
+            mediaTypesRequiringUserAction: const {},
+          )
+        : const PlatformWebViewControllerCreationParams();
+    final player = widget.source.playerUri.replace(
+      queryParameters: {
+        ...widget.source.playerUri.queryParameters,
+        'autoplay': '1',
+      },
+    );
+    return WebViewController.fromPlatformCreationParams(params)
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(Colors.black)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageFinished: (_) {
+            if (mounted) setState(() => _loading = false);
+          },
+          // Keep the sheet on the player: the host page loads, but links
+          // that would replace it (provider logo, titles) do not.
+          onNavigationRequest: (request) =>
+              !request.isMainFrame ||
+                  request.url.startsWith('about:') ||
+                  request.url == 'https://${player.host}/'
+              ? NavigationDecision.navigate
+              : NavigationDecision.prevent,
+        ),
+      )
+      ..loadHtmlString(
+        _page(player.toString()),
+        baseUrl: 'https://${player.host}',
+      );
+  }
+
+  static String _page(String src) {
+    final escaped = const HtmlEscape(HtmlEscapeMode.attribute).convert(src);
+    return '<!doctype html><html><head>'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="referrer" content="strict-origin-when-cross-origin">'
+        '<style>html,body{margin:0;height:100%;background:#000}'
+        'iframe{border:0;width:100%;height:100%}</style></head><body>'
+        '<iframe src="$escaped" allow="autoplay; encrypted-media; '
+        'picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        '</body></html>';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        WebViewWidget(controller: _controller),
+        if (_loading)
+          const Center(
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: Colors.white,
+            ),
+          ),
+      ],
+    );
+  }
+}

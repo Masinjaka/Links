@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/core/database/app_database.dart';
 import 'package:linkvault/features/feed/domain/advanced_feed_filters.dart';
 import 'package:linkvault/features/feed/provider/feed_filter_providers.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 Future<void> showFeedAdvancedFilters(BuildContext context) {
   return showModalBottomSheet<void>(
@@ -104,16 +104,24 @@ class FeedAdvancedFiltersSheet extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
+                child: CompactPillButton(
+                  label: _dateLabel(context, 'from', filters.addedFrom),
+                  icon: Icons.calendar_today_rounded,
+                  tone: CompactPillTone.outline,
+                  height: 40,
+                  expand: true,
                   onPressed: () => _pickDate(context, notifier, filters, true),
-                  child: Text(_dateLabel(context, 'from', filters.addedFrom)),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: OutlinedButton(
+                child: CompactPillButton(
+                  label: _dateLabel(context, 'to', filters.addedTo),
+                  icon: Icons.calendar_today_rounded,
+                  tone: CompactPillTone.outline,
+                  height: 40,
+                  expand: true,
                   onPressed: () => _pickDate(context, notifier, filters, false),
-                  child: Text(_dateLabel(context, 'to', filters.addedTo)),
                 ),
               ),
             ],
@@ -126,12 +134,11 @@ class FeedAdvancedFiltersSheet extends ConsumerWidget {
                 child: Text(localizations.clear),
               ),
               const Spacer(),
-              FilledButton(
+              CompactPillButton(
+                label: localizations.done,
+                tone: CompactPillTone.ink,
+                height: 40,
                 onPressed: () => Navigator.pop(context),
-                style: FilledButton.styleFrom(
-                  backgroundColor: LinkVaultThemeTokens.ink(context),
-                ),
-                child: Text(localizations.done),
               ),
             ],
           ),

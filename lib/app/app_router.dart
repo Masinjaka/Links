@@ -1,3 +1,4 @@
+import 'package:linkvault/features/cloud_sync/presentation/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,6 +21,7 @@ final appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: '/splash',
   routes: [
+    GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
     GoRoute(
       path: '/splash',
       name: 'splash',

@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "WebWorker"
+    ],
+    "module": "ES2022",
+    "outDir": "public",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [],
+    "rootDir": "worker"
+  },
+  "include": [
+    "worker/sw.ts"
+  ]
+}

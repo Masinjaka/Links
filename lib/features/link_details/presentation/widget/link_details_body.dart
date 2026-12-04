@@ -22,44 +22,66 @@ class LinkDetailsBody extends ConsumerWidget {
       sheetMode: sheetMode,
     );
     final collections = ref.watch(feedCollectionsProvider).value ?? const [];
-    var collectionName = ref
-        .watch(linkDetailsCollectionProvider(link.link.id))
-        .value
-        ?.title;
+    final linked = ref.watch(linkDetailsCollectionProvider(link.link.id)).value;
+    var collectionName = linked?.title;
+    var currentCollectionId = linked?.id;
     for (final collection in collections) {
-      if (collection.id == collectionId) collectionName = collection.title;
+      if (collection.id == collectionId) {
+        collectionName = collection.title;
+        currentCollectionId = collection.id;
+      }
     }
+    final editor = LinkDetailsEditor(
+      ref: ref,
+      link: link,
+      collectionId: currentCollectionId,
+    );
 
     final content = Column(
       children: [
         Expanded(
           child: ListView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
+            padding: EdgeInsets.fromLTRB(24, sheetMode ? 28 : 20, 24, 24),
             children: [
-              LinkDetailsHeader(onClose: commands.navigateBack),
-              const SizedBox(height: 24),
-              LinkDetailsUrlPill(url: link.link.displayUrl),
-              const SizedBox(height: 18),
+              // Sheets close by dragging down; only the page needs a header.
+              if (!sheetMode) ...[
+                LinkDetailsHeader(onClose: commands.navigateBack),
+                const SizedBox(height: 16),
+              ],
               LinkDetailsSummaryCard(
                 link: link,
-                onAction: commands.handleMenuAction,
+                editor: editor,
+                onOpenExternally: commands.open,
+                onOptions: () => showLinkOptionsSheet(
+                  context: context,
+                  link: link.link,
+                  onSelected: commands.handleMenuAction,
+                ),
               ),
-              const SizedBox(height: 22),
-              LinkDetailsCollectionPill(collectionName: collectionName),
-              const SizedBox(height: 22),
+              const SizedBox(height: 14),
+              LinkDetailsCollectionPill(
+                collectionName: collectionName,
+                collectionId: currentCollectionId,
+                onSelected: editor.setCollection,
+              ),
+              const SizedBox(height: 18),
               PersonalNoteEditor(
                 initialNote: link.link.note,
                 onSave: commands.saveNote,
               ),
               const SizedBox(height: 18),
-              LinkDetailsTagSection(tags: link.tags, onAdd: commands.edit),
+              LinkDetailsTagEditor(
+                tags: link.tags,
+                onAdd: editor.addTag,
+                onRemove: editor.removeTag,
+              ),
             ],
           ),
         ),
         SafeArea(
           top: false,
-          minimum: const EdgeInsets.fromLTRB(32, 12, 32, 18),
+          minimum: const EdgeInsets.fromLTRB(24, 10, 24, 14),
           child: LinkDetailsOpenButton(onPressed: commands.open),
         ),
       ],

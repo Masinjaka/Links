@@ -4,6 +4,7 @@ import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/add_link/domain/duplicate_bookmark_choice.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 Future<DuplicateBookmarkChoice?> showDuplicateBookmarkDialog(
   BuildContext context,
@@ -37,10 +38,11 @@ Future<DuplicateBookmarkChoice?> showDuplicateBookmarkDialog(
                 Navigator.pop(context, DuplicateBookmarkChoice.replace),
             child: Text(strings.replaceMetadata),
           ),
-          FilledButton(
+          CompactPillButton(
+            label: strings.saveAnyway,
+            height: 40,
             onPressed: () =>
                 Navigator.pop(context, DuplicateBookmarkChoice.saveAnyway),
-            child: Text(strings.saveAnyway),
           ),
         ],
       );

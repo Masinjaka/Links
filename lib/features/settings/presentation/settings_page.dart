@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:linkvault/features/cloud_sync/presentation/widgets/cloud_sync_section.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/settings/presentation/widgets/settings_links_section.dart';
@@ -26,6 +27,8 @@ class SettingsPage extends StatelessWidget {
             const SettingsPreferencesSection(),
             const SizedBox(height: 31),
             const SettingsLinksSection(),
+            const SizedBox(height: 31),
+            const CloudSyncSection(),
           ],
         ),
       ),

@@ -81,10 +81,8 @@ class _ArchivedLibrarySheetState extends ConsumerState<ArchivedLibrarySheet> {
           Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(32, 25, 22, 0),
-                child: ArchivedSheetHeader(
-                  onClose: () => Navigator.of(context).pop(),
-                ),
+                padding: const EdgeInsets.fromLTRB(32, 28, 32, 12),
+                child: const ArchivedSheetHeader(),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),

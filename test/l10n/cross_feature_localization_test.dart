@@ -65,7 +65,6 @@ void main() {
     );
 
     expect(find.text('Safidy'), findsOneWidget);
-    expect(find.text('Hanova'), findsOneWidget);
     expect(find.text('Hizara'), findsOneWidget);
     expect(find.text('Hatao tahiry'), findsOneWidget);
     expect(find.text('Hamafa'), findsOneWidget);

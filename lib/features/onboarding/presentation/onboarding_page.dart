@@ -7,6 +7,7 @@ import 'package:linkvault/features/onboarding/presentation/widget/onboarding_wid
 import 'package:linkvault/features/onboarding/provider/onboarding_providers.dart';
 import 'package:linkvault/shared/presentation/widgets/velocity_widgets.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 class OnboardingPage extends ConsumerWidget {
   const OnboardingPage({super.key});
@@ -44,10 +45,10 @@ class OnboardingPage extends ConsumerWidget {
                     ),
                   ],
                 ),
-                VelocityButton(
+                CompactPillButton(
                   label: linkVaultLocalizationsOf(context).skipIntro,
-                  filled: false,
-                  height: 44,
+                  tone: CompactPillTone.outline,
+                  height: 36,
                   onPressed: () => context.go('/'),
                 ),
               ],
@@ -56,14 +57,18 @@ class OnboardingPage extends ConsumerWidget {
         ),
         for (final step in steps)
           OnboardingStepView(step: step, platforms: platforms),
-        VelocityButton(
+        CompactPillButton(
           label: linkVaultLocalizationsOf(context).initializeVault,
           icon: Icons.arrow_forward_rounded,
+          height: 48,
+          expand: true,
           onPressed: () => context.go('/'),
         ),
-        VelocityButton(
+        CompactPillButton(
           label: linkVaultLocalizationsOf(context).alreadyMemberSignIn,
-          filled: false,
+          tone: CompactPillTone.outline,
+          height: 48,
+          expand: true,
           onPressed: () => context.go('/'),
         ),
       ],

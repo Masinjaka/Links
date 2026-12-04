@@ -1,3 +1,4 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,16 +15,12 @@ Future<List<int>?> showCollectionLinkPickerSheet({
   required BuildContext context,
   required int collectionId,
 }) {
-  return showModalBottomSheet<List<int>>(
+  return showKeyboardAwareSheet<List<int>>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .36),
-    builder: (_) {
-      return FractionallySizedBox(
-        heightFactor: .83,
+    builder: (context) {
+      return SizedBox(
+        height: MediaQuery.sizeOf(context).height * .83,
         child: CollectionLinkPickerSheet(collectionId: collectionId),
       );
     },

@@ -62,7 +62,7 @@ class _CollectionDetailsBodyState extends ConsumerState<CollectionDetailsBody> {
           children: [
             CollectionDetailsTitleBar(
               title: widget.collection.collection.title,
-              onClose: commands.close,
+              onClose: widget.sheetMode ? null : commands.close,
             ),
             const SizedBox(height: 28),
             CollectionLinksHeader(onOptions: () => _showOptions(commands)),

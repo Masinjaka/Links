@@ -180,20 +180,7 @@ class ProfileBody extends StatelessWidget {
             ),
           ],
         ),
-        VelocityButton(
-          label: strings.terminateSession,
-          icon: Icons.logout_rounded,
-          filled: false,
-        ),
-        Center(
-          child: Text(
-            profile.version,
-            style: textTheme.labelLarge?.copyWith(
-              color: LinkVaultColors.secondary,
-              fontSize: 13,
-            ),
-          ),
-        ),
+        ProfileFooter(version: profile.version),
       ],
     );
   }

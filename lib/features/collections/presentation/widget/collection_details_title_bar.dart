@@ -7,11 +7,13 @@ class CollectionDetailsTitleBar extends StatelessWidget {
   const CollectionDetailsTitleBar({
     super.key,
     required this.title,
-    required this.onClose,
+    this.onClose,
   });
 
   final String title;
-  final VoidCallback onClose;
+
+  /// Shows a close button; sheets leave it out and close by dragging.
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
@@ -29,12 +31,13 @@ class CollectionDetailsTitleBar extends StatelessWidget {
             ),
           ),
         ),
-        IconButton(
-          key: const Key('collection-details-close'),
-          onPressed: onClose,
-          tooltip: linkVaultLocalizationsOf(context).close,
-          icon: const Icon(Icons.close_rounded, size: 24),
-        ),
+        if (onClose != null)
+          IconButton(
+            key: const Key('collection-details-close'),
+            onPressed: onClose,
+            tooltip: linkVaultLocalizationsOf(context).close,
+            icon: const Icon(Icons.close_rounded, size: 24),
+          ),
       ],
     );
   }

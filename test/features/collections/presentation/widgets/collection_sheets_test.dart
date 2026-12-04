@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:linkvault/app/widgets/primary_add_button.dart';
-import 'package:linkvault/features/collections/presentation/widget/collections_widgets.dart';
+import 'package:linkvault/features/collections/presentation/widget/focus_collection_card.dart';
 import 'package:linkvault/shared/presentation/widgets/library_bottom_sheet.dart';
 
 import '../../../../support/linkvault_test_harness.dart';
@@ -45,7 +45,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpLinkVault('/collections');
 
-    await tester.tap(find.byType(CollectionFeedCard).first);
+    await tester.tap(find.byType(FocusCollectionCard).first);
     await tester.pumpAndSettle();
 
     expect(
@@ -72,7 +72,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpLinkVault('/collections');
 
-    await tester.tap(find.byType(CollectionFeedCard).first);
+    await tester.tap(find.byType(FocusCollectionCard).first);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('collection-options-button')));
     await tester.pumpAndSettle();
@@ -114,7 +114,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpLinkVault('/collections');
 
-    await tester.tap(find.byType(CollectionFeedCard).first);
+    await tester.tap(find.byType(FocusCollectionCard).first);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('collection-details-add-link')));
     await tester.pumpAndSettle();

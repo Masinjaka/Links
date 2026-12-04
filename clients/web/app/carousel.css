@@ -1,0 +1,52 @@
+/* Focus carousel (features/shared/carousel). Slides are positioned by transforms written per frame. */
+.carousel{position:relative;overflow:hidden;touch-action:pan-y;padding:12px 0;margin:0 -8px 24px;-webkit-user-select:none;user-select:none}
+.carousel[data-dragging]{cursor:grabbing}
+.carousel-stage{--card-w:440px;--card-h:434px;--image-h:220px;--pill-w:68px;--pill-h:295px;position:relative;height:var(--card-h)}
+.carousel-slide{position:absolute;top:0;left:50%;width:var(--card-w);height:var(--card-h);margin-left:calc(var(--card-w) / -2);pointer-events:none;will-change:transform}
+.carousel-card,.carousel-pill{position:absolute;pointer-events:auto}
+.carousel-card{inset:0}
+.carousel-pill{top:calc((var(--card-h) - var(--pill-h)) / 2);left:calc((var(--card-w) - var(--pill-w)) / 2);width:var(--pill-w);height:var(--pill-h)}
+.pill-slide{position:relative;width:100%;height:100%}
+.pill-face{width:100%;height:100%;padding:22px 0;flex-direction:column;gap:8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:800;line-height:1.2}
+.pill-slide:has(.pill-check) .pill-face{padding-top:46px}
+.pill-slide.selected .pill-face{border:2px solid var(--ink)}
+.pill-pin{flex:none;color:var(--accent)}
+.pill-title{min-height:0;writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill-check{position:absolute;top:16px;left:50%;margin-left:-8.5px}
+.slide-card{position:relative;height:100%;display:flex;flex-direction:column;border-radius:24px;background:var(--surface);border:2px solid transparent;overflow:hidden}
+.slide-card.selected{border-color:var(--ink)}
+.slide-media{position:relative;flex:none;height:var(--image-h);margin:8px 8px 0;border-radius:18px;overflow:hidden;background:var(--base);display:grid;place-items:center;color:var(--muted);cursor:pointer}
+.slide-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-play{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 16px #0004}
+.slide-card .card-select{top:18px;left:18px;padding:6px;display:flex;border-radius:10px;background:var(--base)}
+.slide-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:10px 16px 16px;text-align:center}
+.slide-body .card-top{width:100%}
+.card-domain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slide-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;margin:4px 0 2px;padding:3px 8px;border-radius:10px;background:transparent;font-size:18px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.slide-card .excerpt{min-height:2.9em;margin:4px 0 0;text-align:center}
+.slide-card .card-meta{justify-content:center;margin-top:auto;padding-top:8px}
+.collection-cover{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--base))}
+.collection-slide .card-meta{margin-top:6px}
+.card-actions{justify-content:center;margin-top:auto}
+.carousel-skeleton{padding-top:4px}
+.skeleton-row{display:flex;align-items:center;justify-content:center;gap:16px;height:434px;overflow:hidden}
+.skeleton-pill{flex:none;width:68px;height:295px;border-radius:999px}
+.skeleton-card{flex:none;width:min(440px,calc(100% - 168px));height:100%;padding:8px 8px 20px;border-radius:24px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:14px}
+.skeleton-image{width:100%;height:220px;border-radius:18px}
+.skeleton-line{width:70%;height:18px;border-radius:9px}
+.skeleton-line.short{width:50%}
+.skeleton-chips{display:flex;gap:8px;margin-top:auto}
+.skeleton-chips span{width:58px;height:22px;border-radius:99px}
+.shimmer{background:linear-gradient(90deg,var(--surface) 25%,var(--line) 50%,var(--surface) 75%) 0 0/200% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.skeleton-card .shimmer{background-image:linear-gradient(90deg,var(--base) 25%,var(--line) 50%,var(--base) 75%)}
+@keyframes shimmer{from{background-position:150% 0}to{background-position:-50% 0}}
+@media(max-width:760px){
+.carousel{margin:0 -22px 24px}
+.pill-face{font-size:13px;padding:16px 0}
+.slide-title{font-size:17px}
+.skeleton-row{gap:10px;height:330px;margin:0 -22px}
+.skeleton-pill{width:44px;height:225px}
+.skeleton-card{width:calc(100% - 108px)}
+.skeleton-image{height:130px}
+}
+@media(prefers-reduced-motion:reduce){.shimmer{animation:none}}

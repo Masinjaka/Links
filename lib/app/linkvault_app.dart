@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:linkvault/app/app_router.dart';
+import 'package:linkvault/features/cloud_sync/provider/cloud_sync_providers.dart';
 import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/core/database/providers/database_providers.dart';
 import 'package:linkvault/features/add_link/provider/shared_url_providers.dart';
@@ -23,7 +24,8 @@ class LinkVaultApp extends ConsumerStatefulWidget {
   ConsumerState<LinkVaultApp> createState() => _LinkVaultAppState();
 }
 
-class _LinkVaultAppState extends ConsumerState<LinkVaultApp> {
+class _LinkVaultAppState extends ConsumerState<LinkVaultApp>
+    with WidgetsBindingObserver {
   StreamSubscription<String>? _sharedUrlSubscription;
   String? _startupSharedUrl;
   var _startupResolved = false;
@@ -31,6 +33,7 @@ class _LinkVaultAppState extends ConsumerState<LinkVaultApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final service = ref.read(sharedUrlServiceProvider);
     _sharedUrlSubscription = service.sharedUrls.listen(_handleSharedUrl);
     unawaited(_resolveStartup(service));
@@ -38,8 +41,16 @@ class _LinkVaultAppState extends ConsumerState<LinkVaultApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sharedUrlSubscription?.cancel();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(ref.read(cloudSyncProvider)?.sync());
+    }
   }
 
   Future<void> _resolveStartup(SharedUrlService service) async {
@@ -91,6 +102,7 @@ class _LinkVaultAppState extends ConsumerState<LinkVaultApp> {
   @override
   Widget build(BuildContext context) {
     ref.watch(seedDatabaseProvider);
+    ref.watch(cloudSyncProvider);
     ref.watch(metadataTaskRunnerProvider);
     final themePreference = ref.watch(selectedAppThemePreferenceProvider);
     final accentTone = ref.watch(selectedAccentToneProvider);

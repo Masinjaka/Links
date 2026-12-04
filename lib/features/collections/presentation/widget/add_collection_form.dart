@@ -105,12 +105,13 @@ class AddCollectionForm extends StatelessWidget {
             ),
           ),
         ),
-        IconButton(
-          key: const Key('add-collection-close'),
-          onPressed: onClose,
-          tooltip: linkVaultLocalizationsOf(context).close,
-          icon: const Icon(Icons.close_rounded, size: 24),
-        ),
+        if (!sheetMode)
+          IconButton(
+            key: const Key('add-collection-close'),
+            onPressed: onClose,
+            tooltip: linkVaultLocalizationsOf(context).close,
+            icon: const Icon(Icons.close_rounded, size: 24),
+          ),
       ],
     );
   }

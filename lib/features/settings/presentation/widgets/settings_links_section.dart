@@ -1,3 +1,4 @@
+import 'csv_import_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,6 +25,7 @@ class SettingsLinksSection extends ConsumerWidget {
           label: localizations.exportLinksCsv,
           onTap: () => _export(context, ref),
         ),
+        const CsvImportRow(),
         SettingsListRow(
           key: const Key('settings-archived-row'),
           icon: Icons.archive_outlined,

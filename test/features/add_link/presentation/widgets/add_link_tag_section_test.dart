@@ -70,6 +70,15 @@ void main() {
 
     await tester.tap(find.byKey(const Key('add-link-new-tag-button')));
     await tester.pumpAndSettle();
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 720);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 310);
+    addTearDown(tester.view.reset);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getBottomLeft(find.byKey(const Key('add-link-tags-sheet'))).dy,
+      closeTo(410, .01),
+    );
     await tester.enterText(
       find.byKey(const Key('add-link-tag-text-field')),
       'cult',

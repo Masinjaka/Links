@@ -68,7 +68,7 @@ class AddLinkBody extends StatelessWidget {
       ),
       children: [
         AddLinkPageHeader(
-          onBack: onBack,
+          onBack: sheetMode ? null : onBack,
           title: isEditing ? strings.editLink : strings.newLink,
         ),
         const SizedBox(height: 24),

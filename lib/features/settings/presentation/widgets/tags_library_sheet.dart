@@ -54,10 +54,8 @@ class _TagsLibrarySheetState extends ConsumerState<TagsLibrarySheet> {
           Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(32, 25, 22, 0),
-                child: TagsSheetHeader(
-                  onClose: () => Navigator.of(context).pop(),
-                ),
+                padding: const EdgeInsets.fromLTRB(32, 28, 32, 12),
+                child: const TagsSheetHeader(),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),

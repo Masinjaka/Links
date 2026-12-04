@@ -731,4 +731,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminateSession => 'Terminate session';
+
+  @override
+  String get cloudSyncTitle => 'Cloud sync';
+
+  @override
+  String get cloudSyncNotConfigured =>
+      'Cloud sync is not configured for this build. Your library is available offline.';
+
+  @override
+  String get cloudSyncDescription =>
+      'Enter your email to receive a sign-in code. Signing in adds your local library to your account.';
+
+  @override
+  String get cloudEmail => 'Email';
+
+  @override
+  String get cloudPassword => 'Password';
+
+  @override
+  String get cloudEmailRequired => 'Enter your email address.';
+
+  @override
+  String get cloudPasswordRequired => 'Enter your password.';
+
+  @override
+  String get cloudPasswordLength => 'Use at least 8 characters.';
+
+  @override
+  String get cloudConnecting => 'Connecting…';
+
+  @override
+  String get cloudCreateAccount => 'Create account';
+
+  @override
+  String get cloudSignIn => 'Sign in';
+
+  @override
+  String get cloudExistingAccount => 'Already have an account? Sign in';
+
+  @override
+  String get cloudNewAccount => 'Create an account';
+
+  @override
+  String get cloudSyncing => 'Syncing…';
+
+  @override
+  String get cloudSyncNow => 'Sync now';
+
+  @override
+  String get cloudSignOut => 'Sign out';
+
+  @override
+  String get cloudOfflineAvailable => 'Your library stays available offline.';
+
+  @override
+  String cloudLastSynced(String time) {
+    return 'Last synced at $time. Your library stays available offline.';
+  }
+
+  @override
+  String get cloudConnected => 'Signed in';
+
+  @override
+  String get cloudVerify => 'Verify your email';
+
+  @override
+  String cloudVerifyHint(String email) {
+    return 'Enter the six-digit code sent to $email to sign in.';
+  }
+
+  @override
+  String get cloudCode => 'Verification code';
+
+  @override
+  String get cloudResend => 'Send a new code';
+
+  @override
+  String get cloudCodeSent => 'New code sent.';
+
+  @override
+  String get cloudShowPassword => 'Show password';
+
+  @override
+  String get cloudHidePassword => 'Hide password';
+
+  @override
+  String get cloudSendCode => 'Send sign-in code';
+
+  @override
+  String get cloudChangeEmail => 'Use another email';
+
+  @override
+  String get importLinksCsv => 'Import links from CSV';
+
+  @override
+  String csvImportSuccess(int imported, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      imported,
+      locale: localeName,
+      other: 'Imported $imported links',
+      one: 'Imported 1 link',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: 'Skipped $skipped duplicates',
+      one: 'Skipped 1 duplicate',
+    );
+    return '$_temp0. $_temp1.';
+  }
+
+  @override
+  String get csvImportInvalid =>
+      'Choose a valid Rohy CSV export (up to 20 MB). No links were imported.';
+
+  @override
+  String get csvImportFailed =>
+      'Could not import the CSV file. Please try again.';
+
+  @override
+  String get linkOptions => 'Link options';
+
+  @override
+  String get playVideo => 'Play video';
+
+  @override
+  String get openVideoExternally => 'Open video in browser';
+
+  @override
+  String get aiSummaryTitle => 'AI TL;DR';
+
+  @override
+  String get aiSummaryGenerate => 'Summarize with AI';
+
+  @override
+  String get aiSummaryLoading => 'Reading the page…';
+
+  @override
+  String get aiSummarySignIn => 'Sign in to get AI summaries';
+
+  @override
+  String get aiSummaryOffline => 'Connect to the internet to summarize';
+
+  @override
+  String get aiSummaryError => 'Couldn\'t summarize this page. Try again.';
+
+  @override
+  String get aiSummaryRegenerate => 'Regenerate';
+
+  @override
+  String get aiSummaryUnavailable =>
+      'AI summaries aren\'t available in this build';
+
+  @override
+  String get linkTitleLabel => 'Title';
+
+  @override
+  String get linkUrlLabel => 'Link';
+
+  @override
+  String get linkSaved => 'Saved';
+
+  @override
+  String get addTagHint => 'Add a tag';
+
+  @override
+  String removeTag(String tag) {
+    return 'Remove tag $tag';
+  }
 }

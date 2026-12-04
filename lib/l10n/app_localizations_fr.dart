@@ -733,4 +733,174 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get terminateSession => 'Fermer la session';
+
+  @override
+  String get cloudSyncTitle => 'Synchronisation cloud';
+
+  @override
+  String get cloudSyncNotConfigured =>
+      'La synchronisation cloud n’est pas configurée. Votre bibliothèque reste disponible hors ligne.';
+
+  @override
+  String get cloudSyncDescription =>
+      'Saisissez votre adresse e-mail pour recevoir un code de connexion. Votre bibliothèque locale sera ajoutée à votre compte.';
+
+  @override
+  String get cloudEmail => 'Adresse e-mail';
+
+  @override
+  String get cloudPassword => 'Mot de passe';
+
+  @override
+  String get cloudEmailRequired => 'Saisissez votre adresse e-mail.';
+
+  @override
+  String get cloudPasswordRequired => 'Saisissez votre mot de passe.';
+
+  @override
+  String get cloudPasswordLength => 'Utilisez au moins 8 caractères.';
+
+  @override
+  String get cloudConnecting => 'Connexion…';
+
+  @override
+  String get cloudCreateAccount => 'Créer un compte';
+
+  @override
+  String get cloudSignIn => 'Se connecter';
+
+  @override
+  String get cloudExistingAccount => 'Déjà un compte ? Connectez-vous';
+
+  @override
+  String get cloudNewAccount => 'Créer un compte';
+
+  @override
+  String get cloudSyncing => 'Synchronisation…';
+
+  @override
+  String get cloudSyncNow => 'Synchroniser';
+
+  @override
+  String get cloudSignOut => 'Se déconnecter';
+
+  @override
+  String get cloudOfflineAvailable =>
+      'Votre bibliothèque reste disponible hors ligne.';
+
+  @override
+  String cloudLastSynced(String time) {
+    return 'Dernière synchronisation à $time. Votre bibliothèque reste disponible hors ligne.';
+  }
+
+  @override
+  String get cloudConnected => 'Connexion réussie';
+
+  @override
+  String get cloudVerify => 'Vérifier votre adresse e-mail';
+
+  @override
+  String cloudVerifyHint(String email) {
+    return 'Saisissez le code à six chiffres envoyé à $email pour vous connecter.';
+  }
+
+  @override
+  String get cloudCode => 'Code de vérification';
+
+  @override
+  String get cloudResend => 'Envoyer un nouveau code';
+
+  @override
+  String get cloudCodeSent => 'Nouveau code envoyé.';
+
+  @override
+  String get cloudShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get cloudHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get cloudSendCode => 'Envoyer le code';
+
+  @override
+  String get cloudChangeEmail => 'Utiliser une autre adresse';
+
+  @override
+  String get importLinksCsv => 'Importer des liens CSV';
+
+  @override
+  String csvImportSuccess(int imported, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      imported,
+      locale: localeName,
+      other: '$imported liens importés',
+      one: '1 lien importé',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped doublons ignorés',
+      one: '1 doublon ignoré',
+    );
+    return '$_temp0. $_temp1.';
+  }
+
+  @override
+  String get csvImportInvalid =>
+      'Choisissez un export CSV Rohy valide (20 Mo maximum). Aucun lien importé.';
+
+  @override
+  String get csvImportFailed =>
+      'Impossible d’importer le fichier CSV. Réessayez.';
+
+  @override
+  String get linkOptions => 'Options du lien';
+
+  @override
+  String get playVideo => 'Lire la vidéo';
+
+  @override
+  String get openVideoExternally => 'Ouvrir la vidéo dans le navigateur';
+
+  @override
+  String get aiSummaryTitle => 'TL;DR par IA';
+
+  @override
+  String get aiSummaryGenerate => 'Résumer avec l’IA';
+
+  @override
+  String get aiSummaryLoading => 'Lecture de la page…';
+
+  @override
+  String get aiSummarySignIn => 'Connectez-vous pour obtenir des résumés IA';
+
+  @override
+  String get aiSummaryOffline => 'Connectez-vous à Internet pour résumer';
+
+  @override
+  String get aiSummaryError => 'Impossible de résumer cette page. Réessayez.';
+
+  @override
+  String get aiSummaryRegenerate => 'Régénérer';
+
+  @override
+  String get aiSummaryUnavailable =>
+      'Les résumés IA ne sont pas disponibles dans cette version';
+
+  @override
+  String get linkTitleLabel => 'Titre';
+
+  @override
+  String get linkUrlLabel => 'Lien';
+
+  @override
+  String get linkSaved => 'Enregistré';
+
+  @override
+  String get addTagHint => 'Ajouter une étiquette';
+
+  @override
+  String removeTag(String tag) {
+    return 'Retirer l’étiquette $tag';
+  }
 }

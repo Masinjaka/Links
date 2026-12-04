@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 class AddCollectionSaveButton extends StatelessWidget {
   const AddCollectionSaveButton({
@@ -14,30 +14,12 @@ class AddCollectionSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 50,
-      child: FilledButton(
-        key: const Key('save-collection-button'),
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: LinkVaultColors.primary,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: LinkVaultColors.primary.withValues(
-            alpha: .55,
-          ),
-          elevation: 0,
-          shape: const StadiumBorder(),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            fontFamily: 'Nunito',
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-      ),
+    return CompactPillButton(
+      key: const Key('save-collection-button'),
+      label: label,
+      height: 46,
+      expand: true,
+      onPressed: onPressed,
     );
   }
 }

@@ -10,16 +10,22 @@ class LinkMetadataWriter {
 
   Future<void> write(int id, AddLinkMetadata? metadata) async {
     if (metadata == null) return;
+    final preview = LinkPreviewsCompanion.insert(
+      linkId: id,
+      previewTitle: metadata.title,
+      previewDescription: Value(metadata.description),
+      imageUrl: Value(metadata.imageUrl),
+      videoUrl: Value(metadata.videoUrl),
+    );
+    // Upsert on link_id so a metadata refresh keeps the cached AI summary.
     await _db
         .into(_db.linkPreviews)
         .insert(
-          LinkPreviewsCompanion.insert(
-            linkId: id,
-            previewTitle: metadata.title,
-            previewDescription: Value(metadata.description),
-            imageUrl: Value(metadata.imageUrl),
+          preview,
+          onConflict: DoUpdate(
+            (_) => preview.copyWith(linkId: const Value.absent()),
+            target: [_db.linkPreviews.linkId],
           ),
-          mode: InsertMode.insertOrReplace,
         );
     await (_db.update(_db.links)..where((table) => table.id.equals(id))).write(
       LinksCompanion(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 class LinkDetailsOpenButton extends StatelessWidget {
   const LinkDetailsOpenButton({super.key, required this.onPressed});
@@ -10,26 +10,13 @@ class LinkDetailsOpenButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 50,
-      child: FilledButton.icon(
-        key: const Key('link-details-open'),
-        onPressed: onPressed,
-        icon: const Icon(Icons.open_in_new_rounded, size: 18),
-        label: Text(linkVaultLocalizationsOf(context).openLink),
-        style: FilledButton.styleFrom(
-          backgroundColor: LinkVaultColors.primary,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          shape: const StadiumBorder(),
-          textStyle: const TextStyle(
-            fontFamily: 'Nunito',
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-      ),
+    return CompactPillButton(
+      key: const Key('link-details-open'),
+      label: linkVaultLocalizationsOf(context).openLink,
+      icon: Icons.open_in_new_rounded,
+      height: 46,
+      expand: true,
+      onPressed: onPressed,
     );
   }
 }

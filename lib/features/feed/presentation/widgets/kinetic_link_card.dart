@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/core/text/stored_text.dart';
 import 'package:linkvault/features/feed/presentation/widgets/link_card_action_button.dart';
 import 'package:linkvault/features/feed/presentation/widgets/link_card_display_formatters.dart';
 import 'package:linkvault/features/feed/presentation/widgets/link_preview_thumbnail.dart';
@@ -113,7 +114,7 @@ class KineticLinkCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            link.link.title.sentenceDisplayText,
+            link.link.title.cleanLine.sentenceDisplayText,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: textTheme.bodyMedium?.copyWith(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 Future<T?> showLibraryActionDialog<T>({
   required BuildContext context,
@@ -114,32 +115,13 @@ class LibraryActionDialog extends StatelessWidget {
     bool primary, {
     Key? key,
   }) {
-    final background = primary
-        ? LinkVaultThemeTokens.primary(context)
-        : LinkVaultThemeTokens.surface(context);
-    return FilledButton(
+    return CompactPillButton(
       key: key,
+      label: label,
+      tone: primary ? CompactPillTone.primary : CompactPillTone.surface,
+      height: 40,
+      expand: true,
       onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        elevation: 0,
-        minimumSize: const Size.fromHeight(40),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        backgroundColor: background,
-        foregroundColor: primary
-            ? Colors.white
-            : LinkVaultThemeTokens.ink(context),
-        shape: const StadiumBorder(),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        textStyle: Theme.of(
-          context,
-        ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-      ),
     );
   }
 }

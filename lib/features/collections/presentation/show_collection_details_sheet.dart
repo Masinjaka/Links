@@ -1,3 +1,4 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/features/collections/presentation/collection_details_page.dart';
@@ -8,12 +9,8 @@ Future<void> showCollectionDetailsSheet({
   required int collectionId,
 }) {
   final sheetHeight = insetSheetHeight(context);
-  return showModalBottomSheet<void>(
+  return showKeyboardAwareSheet<void>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .42),
     builder: (_) {
       return SizedBox(

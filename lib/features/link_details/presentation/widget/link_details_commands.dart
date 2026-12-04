@@ -25,20 +25,6 @@ class LinkDetailsCommands {
     );
   }
 
-  void edit() {
-    final navigator = Navigator.of(context, rootNavigator: true);
-    final rootContext = navigator.context;
-    if (sheetMode) navigator.pop();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!rootContext.mounted) return;
-      showAddLinkSheet(
-        rootContext,
-        linkId: link.link.id,
-        collectionId: collectionId,
-      );
-    });
-  }
-
   Future<void> saveNote(String note) async {
     await ref.read(feedRepositoryProvider).updateNote(link.link.id, note);
     if (!context.mounted) return;
@@ -86,8 +72,6 @@ class LinkDetailsCommands {
   Future<void> handleMenuAction(LinkMenuAction action) async {
     final repository = ref.read(feedRepositoryProvider);
     switch (action) {
-      case LinkMenuAction.edit:
-        edit();
       case LinkMenuAction.share:
         await share();
       case LinkMenuAction.favourite:

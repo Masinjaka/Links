@@ -13,7 +13,7 @@ Future<void> showLinkOptionsSheet({
   return showLibraryBottomSheet<void>(
     context: context,
     surfaceKey: const Key('link-options-sheet'),
-    heightFactor: .39,
+    heightFactor: .34,
     builder: (_) => LinkOptionsSheet(link: link, onSelected: onSelected),
   );
 }
@@ -45,12 +45,6 @@ class LinkOptionsSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          _option(
-            context,
-            LinkMenuAction.edit,
-            Icons.edit_outlined,
-            strings.edit,
-          ),
           _option(
             context,
             LinkMenuAction.share,

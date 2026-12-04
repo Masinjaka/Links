@@ -1,3 +1,4 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
@@ -9,16 +10,12 @@ Future<String?> showCollectionIconPickerSheet({
   required BuildContext context,
   required String selectedIconKey,
 }) {
-  return showModalBottomSheet<String>(
+  return showKeyboardAwareSheet<String>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .36),
-    builder: (_) {
-      return FractionallySizedBox(
-        heightFactor: .66,
+    builder: (context) {
+      return SizedBox(
+        height: MediaQuery.sizeOf(context).height * .66,
         child: CollectionIconPickerSheet(selectedIconKey: selectedIconKey),
       );
     },

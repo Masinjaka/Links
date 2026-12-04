@@ -732,4 +732,162 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get terminateSession => 'Hamaranana ny fidirana';
+
+  @override
+  String get cloudSyncTitle => 'Fampifanarahana an-tserasera';
+
+  @override
+  String get cloudSyncNotConfigured =>
+      'Tsy mbola voarindra ny fampifanarahana an-tserasera. Azo ampiasaina tsy misy aterineto ny tahirinao.';
+
+  @override
+  String get cloudSyncDescription =>
+      'Ampidiro ny adiresy mailakao handraisana kaody fidirana. Hampidirina ao amin’ny kaontinao ny tahirinao.';
+
+  @override
+  String get cloudEmail => 'Adiresy mailaka';
+
+  @override
+  String get cloudPassword => 'Teny miafina';
+
+  @override
+  String get cloudEmailRequired => 'Ampidiro ny adiresy mailakao.';
+
+  @override
+  String get cloudPasswordRequired => 'Ampidiro ny teny miafinao.';
+
+  @override
+  String get cloudPasswordLength =>
+      'Mampiasà tarehintsoratra 8 farafahakeliny.';
+
+  @override
+  String get cloudConnecting => 'Eo am-pidirana…';
+
+  @override
+  String get cloudCreateAccount => 'Hamorona kaonty';
+
+  @override
+  String get cloudSignIn => 'Hiditra';
+
+  @override
+  String get cloudExistingAccount => 'Efa manana kaonty? Midira';
+
+  @override
+  String get cloudNewAccount => 'Hamorona kaonty';
+
+  @override
+  String get cloudSyncing => 'Eo am-pampifanarahana…';
+
+  @override
+  String get cloudSyncNow => 'Ampifanaraho izao';
+
+  @override
+  String get cloudSignOut => 'Hivoaka';
+
+  @override
+  String get cloudOfflineAvailable =>
+      'Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.';
+
+  @override
+  String cloudLastSynced(String time) {
+    return 'Fampifanarahana farany tamin’ny $time. Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.';
+  }
+
+  @override
+  String get cloudConnected => 'Tafiditra ianao';
+
+  @override
+  String get cloudVerify => 'Hamarino ny mailakao';
+
+  @override
+  String cloudVerifyHint(String email) {
+    return 'Ampidiro ny kaody enina isa nalefa tany amin’ny $email mba hidirana.';
+  }
+
+  @override
+  String get cloudCode => 'Kaody fanamarinana';
+
+  @override
+  String get cloudResend => 'Handefa kaody vaovao';
+
+  @override
+  String get cloudCodeSent => 'Nalefa ny kaody vaovao.';
+
+  @override
+  String get cloudShowPassword => 'Asehoy ny teny miafina';
+
+  @override
+  String get cloudHidePassword => 'Afeno ny teny miafina';
+
+  @override
+  String get cloudSendCode => 'Handefa kaody fidirana';
+
+  @override
+  String get cloudChangeEmail => 'Hampiasa adiresy hafa';
+
+  @override
+  String get importLinksCsv => 'Hanafatra rohy avy amin’ny CSV';
+
+  @override
+  String csvImportSuccess(int imported, int skipped) {
+    return 'Rohy $imported voafarana. Rohy miverina $skipped tsy nampidirina.';
+  }
+
+  @override
+  String get csvImportInvalid =>
+      'Misafidiana CSV Rohy marina (20 MB raha be indrindra). Tsy nisy rohy nafarana.';
+
+  @override
+  String get csvImportFailed => 'Tsy afaka nanafatra ny CSV. Andramo indray.';
+
+  @override
+  String get linkOptions => 'Safidy momba ny rohy';
+
+  @override
+  String get playVideo => 'Alefaso ny horonantsary';
+
+  @override
+  String get openVideoExternally => 'Sokafy amin’ny navigateur ny horonantsary';
+
+  @override
+  String get aiSummaryTitle => 'Famintinana AI';
+
+  @override
+  String get aiSummaryGenerate => 'Famintinana amin’ny AI';
+
+  @override
+  String get aiSummaryLoading => 'Mamaky ny pejy…';
+
+  @override
+  String get aiSummarySignIn => 'Midira mba hahazoana famintinana AI';
+
+  @override
+  String get aiSummaryOffline => 'Mifandraisa amin’ny Internet mba hamintina';
+
+  @override
+  String get aiSummaryError => 'Tsy voafintina ity pejy ity. Andramo indray.';
+
+  @override
+  String get aiSummaryRegenerate => 'Avereno';
+
+  @override
+  String get aiSummaryUnavailable =>
+      'Tsy misy famintinana AI amin’ity dikan-teny ity';
+
+  @override
+  String get linkTitleLabel => 'Lohateny';
+
+  @override
+  String get linkUrlLabel => 'Rohy';
+
+  @override
+  String get linkSaved => 'Voatahiry';
+
+  @override
+  String get addTagHint => 'Hanampy marika';
+
+  @override
+  String removeTag(String tag) {
+    return 'Esory ny marika $tag';
+  }
 }

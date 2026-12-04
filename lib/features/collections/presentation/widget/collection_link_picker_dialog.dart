@@ -122,7 +122,9 @@ class _CollectionLinkPickerDialogState
               ),
             ),
             const SizedBox(height: 24),
-            VelocityButton(
+            CompactPillButton(
+              height: 48,
+              expand: true,
               label: _selectedLinkIds.isEmpty
                   ? linkVaultLocalizationsOf(context).selectLinks
                   : linkVaultLocalizationsOf(

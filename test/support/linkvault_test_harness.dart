@@ -61,6 +61,7 @@ extension WidgetTesterAppFrame on WidgetTester {
     settingsEraseCount = 0;
     lastSavedCsv = null;
     lastCreatedLinkDraft = null;
+    lastUpdatedLinkDraft = null;
     appRouter.go(route);
     await pumpWidget(
       ProviderScope(
@@ -125,6 +126,7 @@ final deletedManagedCollectionTags = <String>[];
 var settingsEraseCount = 0;
 String? lastSavedCsv;
 LinkDraft? lastCreatedLinkDraft;
+LinkDraft? lastUpdatedLinkDraft;
 
 final primaryLink = LinkWithTags(
   link: Link(

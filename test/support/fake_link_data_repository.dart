@@ -62,7 +62,9 @@ final class _FakeLinkDataRepository
     int id,
     LinkDraft draft, {
     AddLinkMetadata? metadata,
-  }) async {}
+  }) async {
+    lastUpdatedLinkDraft = draft;
+  }
 
   @override
   Future<void> ensureTagExists(String name) async {}

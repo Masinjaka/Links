@@ -1,7 +1,8 @@
+import 'package:linkvault/features/collections/presentation/widget/collections_focus_carousel.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_list_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/collections/presentation/show_collection_details_sheet.dart';
 import 'package:linkvault/features/collections/presentation/widget/collection_details_widgets.dart';
 import 'package:linkvault/features/collections/presentation/widget/collection_sort_button.dart';
@@ -29,7 +30,6 @@ class CollectionsPage extends ConsumerWidget {
         const [allCollectionsFilter];
     final selectedFilter = ref.watch(selectedCollectionTagProvider);
     final selectedSort = ref.watch(selectedCollectionSortProvider);
-    final searchQuery = ref.watch(collectionSearchQueryProvider);
     final selectionMode = ref.watch(collectionSelectionModeProvider);
     final selectedIds = ref.watch(selectedCollectionIdsProvider);
     final visibleIds = visibleItems
@@ -45,6 +45,8 @@ class CollectionsPage extends ConsumerWidget {
         : null;
 
     return VelocitySliverPage(
+      // The carousel scrolls; the header and controls stay in place.
+      physics: const NeverScrollableScrollPhysics(),
       overlay: overlay,
       slivers: [
         const SliverPadding(
@@ -94,18 +96,15 @@ class CollectionsPage extends ConsumerWidget {
             },
           ),
         ),
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(36, 28, 36, selectionMode ? 80 : 152),
-          sliver: SliverToBoxAdapter(
+        SliverFillRemaining(
+          hasScrollBody: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
             child: collections.when(
+              skipLoadingOnReload: true,
               data: (items) => items.isEmpty
-                  ? const CollectionsEmptyState()
-                  : CollectionsGrid(
-                      key: ValueKey(
-                        'collections-grid-$selectedFilter-$searchQuery-'
-                        '$selectionMode-'
-                        '${items.map((item) => item.collection.id).join('-')}',
-                      ),
+                  ? const SingleChildScrollView(child: CollectionsEmptyState())
+                  : CollectionsFocusCarousel(
                       items: items,
                       selectionMode: selectionMode,
                       selectedIds: selectedIds,
@@ -128,11 +127,7 @@ class CollectionsPage extends ConsumerWidget {
                 linkVaultLocalizationsOf(context).databaseError,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              loading: () => Center(
-                child: CircularProgressIndicator(
-                  color: LinkVaultColors.primary,
-                ),
-              ),
+              loading: () => const FocusListSkeleton(),
             ),
           ),
         ),

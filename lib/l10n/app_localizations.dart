@@ -1299,6 +1299,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terminate session'**
   String get terminateSession;
+
+  /// No description provided for @cloudSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get cloudSyncTitle;
+
+  /// No description provided for @cloudSyncNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is not configured for this build. Your library is available offline.'**
+  String get cloudSyncNotConfigured;
+
+  /// No description provided for @cloudSyncDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to receive a sign-in code. Signing in adds your local library to your account.'**
+  String get cloudSyncDescription;
+
+  /// No description provided for @cloudEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get cloudEmail;
+
+  /// No description provided for @cloudPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get cloudPassword;
+
+  /// No description provided for @cloudEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address.'**
+  String get cloudEmailRequired;
+
+  /// No description provided for @cloudPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get cloudPasswordRequired;
+
+  /// No description provided for @cloudPasswordLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get cloudPasswordLength;
+
+  /// No description provided for @cloudConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get cloudConnecting;
+
+  /// No description provided for @cloudCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get cloudCreateAccount;
+
+  /// No description provided for @cloudSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get cloudSignIn;
+
+  /// No description provided for @cloudExistingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get cloudExistingAccount;
+
+  /// No description provided for @cloudNewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get cloudNewAccount;
+
+  /// No description provided for @cloudSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get cloudSyncing;
+
+  /// No description provided for @cloudSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get cloudSyncNow;
+
+  /// No description provided for @cloudSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get cloudSignOut;
+
+  /// No description provided for @cloudOfflineAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library stays available offline.'**
+  String get cloudOfflineAvailable;
+
+  /// No description provided for @cloudLastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced at {time}. Your library stays available offline.'**
+  String cloudLastSynced(String time);
+
+  /// No description provided for @cloudConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get cloudConnected;
+
+  /// No description provided for @cloudVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get cloudVerify;
+
+  /// No description provided for @cloudVerifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the six-digit code sent to {email} to sign in.'**
+  String cloudVerifyHint(String email);
+
+  /// No description provided for @cloudCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get cloudCode;
+
+  /// No description provided for @cloudResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get cloudResend;
+
+  /// No description provided for @cloudCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'New code sent.'**
+  String get cloudCodeSent;
+
+  /// No description provided for @cloudShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get cloudShowPassword;
+
+  /// No description provided for @cloudHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get cloudHidePassword;
+
+  /// No description provided for @cloudSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send sign-in code'**
+  String get cloudSendCode;
+
+  /// No description provided for @cloudChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get cloudChangeEmail;
+
+  /// No description provided for @importLinksCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import links from CSV'**
+  String get importLinksCsv;
+
+  /// No description provided for @csvImportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{imported, plural, =1{Imported 1 link} other{Imported {imported} links}}. {skipped, plural, =1{Skipped 1 duplicate} other{Skipped {skipped} duplicates}}.'**
+  String csvImportSuccess(int imported, int skipped);
+
+  /// No description provided for @csvImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a valid Rohy CSV export (up to 20 MB). No links were imported.'**
+  String get csvImportInvalid;
+
+  /// No description provided for @csvImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the CSV file. Please try again.'**
+  String get csvImportFailed;
+
+  /// No description provided for @linkOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Link options'**
+  String get linkOptions;
+
+  /// No description provided for @playVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get playVideo;
+
+  /// No description provided for @openVideoExternally.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video in browser'**
+  String get openVideoExternally;
+
+  /// No description provided for @aiSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI TL;DR'**
+  String get aiSummaryTitle;
+
+  /// No description provided for @aiSummaryGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize with AI'**
+  String get aiSummaryGenerate;
+
+  /// No description provided for @aiSummaryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the page…'**
+  String get aiSummaryLoading;
+
+  /// No description provided for @aiSummarySignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to get AI summaries'**
+  String get aiSummarySignIn;
+
+  /// No description provided for @aiSummaryOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to summarize'**
+  String get aiSummaryOffline;
+
+  /// No description provided for @aiSummaryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t summarize this page. Try again.'**
+  String get aiSummaryError;
+
+  /// No description provided for @aiSummaryRegenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get aiSummaryRegenerate;
+
+  /// No description provided for @aiSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'AI summaries aren\'t available in this build'**
+  String get aiSummaryUnavailable;
+
+  /// No description provided for @linkTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get linkTitleLabel;
+
+  /// No description provided for @linkUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkUrlLabel;
+
+  /// No description provided for @linkSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get linkSaved;
+
+  /// No description provided for @addTagHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get addTagHint;
+
+  /// No description provided for @removeTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {tag}'**
+  String removeTag(String tag);
 }
 
 class _AppLocalizationsDelegate

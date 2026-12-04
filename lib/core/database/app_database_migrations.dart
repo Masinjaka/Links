@@ -61,6 +61,9 @@ extension _AppDatabaseMigrations on AppDatabase {
       'image_label': "TEXT NOT NULL DEFAULT 'SOURCE_PREVIEW.JPG'",
       'image_dimensions': "TEXT NOT NULL DEFAULT '1240 x 800'",
       'fetched_at': 'DATETIME NOT NULL DEFAULT 0',
+      'video_url': 'TEXT',
+      'ai_summary': 'TEXT',
+      'ai_summary_at': 'DATETIME',
     });
     await _ensureColumns('tags', {
       'category': "TEXT NOT NULL DEFAULT 'GENERAL'",

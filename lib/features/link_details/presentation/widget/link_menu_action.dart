@@ -1,1 +1,1 @@
-enum LinkMenuAction { edit, share, favourite, pin, archive, trash }
+enum LinkMenuAction { share, favourite, pin, archive, trash }

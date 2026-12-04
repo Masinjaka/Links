@@ -44,7 +44,8 @@ class FeedQueryBuilder {
     return FeedSqlQuery(
       'SELECT DISTINCT l.id FROM links l '
       '${where.isEmpty ? '' : 'WHERE ${where.join(' AND ')}'} '
-      'ORDER BY ${_sort(query.sort)}',
+      // Pinned bookmarks always lead; the chosen sort applies within groups.
+      'ORDER BY l.is_pinned DESC, ${_sort(query.sort)}',
       variables,
     );
   }

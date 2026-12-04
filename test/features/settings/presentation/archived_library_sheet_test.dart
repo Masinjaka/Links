@@ -104,7 +104,10 @@ void main() {
         .getTopLeft(find.byKey(const Key('collection-details-sheet-surface')))
         .dy;
     expect(collectionTop, greaterThan(40));
-    await tester.tap(find.byKey(const Key('collection-details-close')));
+    await tester.drag(
+      find.byKey(const Key('sheet-grab-handle')).last,
+      const Offset(0, 700),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('archived-tab-links')));

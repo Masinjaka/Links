@@ -1,6 +1,8 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/shared/presentation/widgets/sheet_grab_handle.dart';
 
 Future<T?> showLibraryBottomSheet<T>({
   required BuildContext context,
@@ -11,13 +13,10 @@ Future<T?> showLibraryBottomSheet<T>({
   double handleSpacing = 22,
 }) {
   assert(height == null || heightFactor == null);
-  return showModalBottomSheet<T>(
+  return showKeyboardAwareSheet<T>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .36),
+    showHandle: false, // The surface lays out its own handle.
     builder: (context) {
       Widget sheet = LibraryBottomSheetSurface(
         key: surfaceKey,
@@ -58,14 +57,7 @@ class LibraryBottomSheetSurface extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: 9),
-          Container(
-            width: 36,
-            height: 6,
-            decoration: BoxDecoration(
-              color: LinkVaultThemeTokens.surface(context),
-              borderRadius: BorderRadius.circular(3),
-            ),
-          ),
+          const SheetGrabHandle(),
           SizedBox(height: handleSpacing),
           Flexible(child: child),
         ],

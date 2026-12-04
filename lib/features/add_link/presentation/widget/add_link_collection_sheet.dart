@@ -1,3 +1,4 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
@@ -14,16 +15,12 @@ Future<void> showAddLinkCollectionSheet({
   required int? selectedCollectionId,
   required ValueChanged<int?> onDone,
 }) {
-  return showModalBottomSheet<void>(
+  return showKeyboardAwareSheet<void>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .36),
     builder: (sheetContext) {
-      return FractionallySizedBox(
-        heightFactor: .66,
+      return SizedBox(
+        height: MediaQuery.sizeOf(sheetContext).height * .66,
         child: AddLinkCollectionSheet(
           collections: collections,
           selectedCollectionId: selectedCollectionId,

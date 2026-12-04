@@ -1,3 +1,4 @@
+import 'package:linkvault/shared/presentation/widgets/keyboard_aware_sheet.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/features/add_link/presentation/add_link_page.dart';
@@ -10,12 +11,8 @@ Future<void> showAddLinkSheet(
   String? initialUrl,
 }) {
   final sheetHeight = insetSheetHeight(context);
-  return showModalBottomSheet<void>(
+  return showKeyboardAwareSheet<void>(
     context: context,
-    useRootNavigator: true,
-    useSafeArea: false,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .42),
     builder: (context) {
       return SizedBox(

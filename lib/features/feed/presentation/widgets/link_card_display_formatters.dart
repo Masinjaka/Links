@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'package:linkvault/core/video/video_source.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 
 String? linkPreviewImageUrl(LinkWithTags link) {
-  return link.preview?.imageUrl ?? link.link.sourceImageUrl;
+  return link.preview?.imageUrl ??
+      link.link.sourceImageUrl ??
+      VideoSource.parse(link.link.url)?.thumbnailUrl;
 }
 
 String compactLinkUrl(String rawUrl) {

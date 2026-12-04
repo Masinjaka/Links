@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:linkvault/features/link_details/presentation/show_link_details_sheet.dart';
 import 'package:linkvault/features/feed/presentation/widgets/feed_filter_rail.dart';
 import 'package:linkvault/features/feed/presentation/widgets/feed_header_widget.dart';
-import 'package:linkvault/features/feed/presentation/widgets/feed_links_sliver.dart';
+import 'package:linkvault/features/feed/presentation/widgets/feed_links_carousel.dart';
 import 'package:linkvault/features/feed/presentation/widgets/feed_search_strip.dart';
 import 'package:linkvault/features/feed/presentation/widgets/feed_sort_button.dart';
 import 'package:linkvault/features/feed/presentation/widgets/feed_selection_overlay.dart';
@@ -28,7 +28,6 @@ class FeedPage extends ConsumerWidget {
     final filters =
         ref.watch(feedFiltersProvider).value ?? const [allAssetsFilter];
     final selectedFilter = ref.watch(selectedFeedFilterProvider);
-    final searchQuery = ref.watch(feedSearchQueryProvider);
     final selectedSort = ref.watch(selectedFeedSortProvider);
     final selectionMode = ref.watch(feedSelectionModeProvider);
     final selectedIds = ref.watch(selectedFeedLinkIdsProvider);
@@ -58,6 +57,8 @@ class FeedPage extends ConsumerWidget {
         : null;
 
     return VelocitySliverPage(
+      // The carousel scrolls; the header and controls stay in place.
+      physics: const NeverScrollableScrollPhysics(),
       overlay: overlay,
       slivers: [
         const SliverPadding(
@@ -111,30 +112,31 @@ class FeedPage extends ConsumerWidget {
             },
           ),
         ),
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(36, 28, 36, selectionMode ? 80 : 152),
-          sliver: FeedLinksSliver(
-            links: links,
-            selectedFilter: selectedFilter,
-            searchQuery: searchQuery,
-            selectionMode: selectionMode,
-            selectedIds: selectedIds,
-            onOpen: (link) => _openLink(context, ref, link, selectionMode),
-            onSelect: (link) {
-              ref.read(feedSelectionModeProvider.notifier).enable();
-              ref
-                  .read(selectedFeedLinkIdsProvider.notifier)
-                  .toggle(link.link.id);
-            },
-            onFavourite: (link) => unawaited(
-              ref.read(feedRepositoryProvider).setFavourite([
-                link.link.id,
-              ], !link.link.isFavourite),
-            ),
-            onPin: (link) => unawaited(
-              ref.read(feedRepositoryProvider).setPinned([
-                link.link.id,
-              ], !link.link.isPinned),
+        SliverFillRemaining(
+          hasScrollBody: true,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+            child: FeedLinksCarousel(
+              links: links,
+              selectionMode: selectionMode,
+              selectedIds: selectedIds,
+              onOpen: (link) => _openLink(context, ref, link, selectionMode),
+              onSelect: (link) {
+                ref.read(feedSelectionModeProvider.notifier).enable();
+                ref
+                    .read(selectedFeedLinkIdsProvider.notifier)
+                    .toggle(link.link.id);
+              },
+              onFavourite: (link) => unawaited(
+                ref.read(feedRepositoryProvider).setFavourite([
+                  link.link.id,
+                ], !link.link.isFavourite),
+              ),
+              onPin: (link) => unawaited(
+                ref.read(feedRepositoryProvider).setPinned([
+                  link.link.id,
+                ], !link.link.isPinned),
+              ),
             ),
           ),
         ),

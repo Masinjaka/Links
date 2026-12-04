@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 import '../../../support/linkvault_test_harness.dart';
 
@@ -16,7 +17,7 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.text('Cancel'), findsOneWidget);
     expect(find.text('Erase data'), findsNWidgets(3));
-    expect(find.byType(FilledButton), findsNWidgets(2));
+    expect(find.byType(CompactPillButton), findsNWidgets(2));
     expect(
       tester
           .getSize(find.byKey(const Key('library-action-dialog-content')))
@@ -24,7 +25,7 @@ void main() {
       lessThanOrEqualTo(300),
     );
     expect(
-      tester.getSize(find.widgetWithText(FilledButton, 'Cancel')).height,
+      tester.getSize(find.widgetWithText(CompactPillButton, 'Cancel')).height,
       40,
     );
     await tester.tap(find.text('Cancel'));
@@ -39,12 +40,12 @@ void main() {
     expect(find.text('All data erased'), findsOneWidget);
   });
 
-  testWidgets('CSV export saves a file without showing an import action', (
+  testWidgets('CSV export saves a file alongside the import action', (
     tester,
   ) async {
     await tester.pumpLinkVault('/settings');
 
-    expect(find.byKey(const Key('settings-import-row')), findsNothing);
+    expect(find.byKey(const Key('settings-import-row')), findsOneWidget);
     await tester.tap(find.byKey(const Key('settings-export-row')));
     await tester.pumpAndSettle();
     expect(lastSavedCsv, 'url,title,description,tags,is_archived');

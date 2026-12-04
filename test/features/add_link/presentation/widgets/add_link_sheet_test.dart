@@ -19,7 +19,7 @@ void main() {
 
     expect(find.byKey(const Key('add-link-sheet-surface')), findsOneWidget);
     expect(find.text('NEW LINK'), findsOneWidget);
-    expect(find.byTooltip('Close'), findsOneWidget);
+    expect(find.byTooltip('Close'), findsNothing);
     expect(find.text('Collection'), findsOneWidget);
     expect(find.text('Tags'), findsOneWidget);
   });

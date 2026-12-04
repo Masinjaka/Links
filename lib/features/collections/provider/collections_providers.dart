@@ -175,6 +175,11 @@ AsyncValue<List<CollectionWithCount>> visibleCollections(Ref ref) {
       return matchesSearch && matchesFilter;
     }).toList();
     visible.sort((left, right) {
+      // Pinned collections always lead; the chosen sort applies within groups.
+      final pinned =
+          (right.collection.isPinned ? 1 : 0) -
+          (left.collection.isPinned ? 1 : 0);
+      if (pinned != 0) return pinned;
       return switch (sort) {
         CollectionSort.recentlyCreated => right.collection.createdAt.compareTo(
           left.collection.createdAt,
