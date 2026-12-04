@@ -19,6 +19,7 @@ class CompactPillButton extends StatefulWidget {
     this.height = 40,
     this.expand = false,
     this.busy = false,
+    this.collapseToIcon = false,
   });
 
   final String label;
@@ -30,6 +31,10 @@ class CompactPillButton extends StatefulWidget {
 
   /// Shows a small spinner in place of the icon and ignores taps.
   final bool busy;
+
+  /// When the label doesn't fit the room given, shows a round button with
+  /// just the icon (the label becomes its tooltip) instead of cutting it.
+  final bool collapseToIcon;
 
   @override
   State<CompactPillButton> createState() => _CompactPillButtonState();
@@ -44,8 +49,40 @@ class _CompactPillButtonState extends State<CompactPillButton> {
 
   @override
   Widget build(BuildContext context) {
+    if (!widget.collapseToIcon || widget.icon == null || widget.expand) {
+      return _pill(context, collapsed: false);
+    }
+    return LayoutBuilder(
+      builder: (context, box) =>
+          _pill(context, collapsed: box.maxWidth < _fullWidth(context)),
+    );
+  }
+
+  /// Width of the pill with its icon and whole label on one line.
+  double _fullWidth(BuildContext context) {
+    final painter = TextPainter(
+      text: TextSpan(text: widget.label, style: _labelStyle(context, null)),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final label = painter.width.ceilToDouble();
+    painter.dispose();
+    return widget.height * .9 + widget.height * .45 + 8 + label;
+  }
+
+  TextStyle? _labelStyle(BuildContext context, Color? color) {
+    return Theme.of(context).textTheme.labelLarge?.copyWith(
+      color: color,
+      fontSize: widget.height * .36,
+      fontWeight: FontWeight.w800,
+      letterSpacing: .2,
+    );
+  }
+
+  Widget _pill(BuildContext context, {required bool collapsed}) {
     final enabled = widget.onPressed != null && !widget.busy;
-    final (background, foreground) = switch (widget.tone) {
+    final (toneBackground, toneForeground) = switch (widget.tone) {
       CompactPillTone.primary => (
         LinkVaultThemeTokens.primary(context),
         LinkVaultThemeTokens.onPrimary(context),
@@ -63,6 +100,15 @@ class _CompactPillButtonState extends State<CompactPillButton> {
         LinkVaultThemeTokens.ink(context),
       ),
     };
+    // Disabled: a quiet neutral pill rather than a faded accent.
+    final disabled = widget.onPressed == null;
+    final ink = LinkVaultThemeTokens.ink(context);
+    final background = disabled && widget.tone != CompactPillTone.outline
+        ? ink.withValues(alpha: .1)
+        : toneBackground;
+    final foreground = disabled
+        ? LinkVaultThemeTokens.secondaryInk(context, alpha: .5)
+        : toneForeground;
     final iconSize = widget.height * .45;
     final leading = widget.busy
         ? SizedBox.square(
@@ -72,69 +118,67 @@ class _CompactPillButtonState extends State<CompactPillButton> {
         : widget.icon == null
         ? null
         : Icon(widget.icon, size: iconSize, color: foreground);
-    return Semantics(
+    final pill = Semantics(
       button: true,
       enabled: enabled,
+      label: collapsed ? widget.label : null,
       child: AnimatedScale(
         scale: _pressed ? .96 : 1,
         duration: const Duration(milliseconds: 90),
-        child: Opacity(
-          opacity: widget.onPressed == null ? .45 : 1,
-          child: Material(
-            color: background,
-            shape: StadiumBorder(
-              side: widget.tone == CompactPillTone.outline
-                  ? BorderSide(
-                      color: LinkVaultThemeTokens.secondaryInk(
-                        context,
-                        alpha: .35,
+        child: Material(
+          color: background,
+          shape: StadiumBorder(
+            side: widget.tone == CompactPillTone.outline
+                ? BorderSide(
+                    color: LinkVaultThemeTokens.secondaryInk(
+                      context,
+                      alpha: .35,
+                    ),
+                  )
+                : BorderSide.none,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: enabled ? widget.onPressed : null,
+            onHighlightChanged: _setPressed,
+            child: collapsed
+                ? SizedBox.square(
+                    dimension: widget.height,
+                    child: Center(child: leading),
+                  )
+                : SizedBox(
+                    height: widget.height,
+                    width: widget.expand ? double.infinity : null,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: widget.height * .45,
                       ),
-                    )
-                  : BorderSide.none,
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: enabled ? widget.onPressed : null,
-              onHighlightChanged: _setPressed,
-              child: SizedBox(
-                height: widget.height,
-                width: widget.expand ? double.infinity : null,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: widget.height * .45,
-                  ),
-                  child: Row(
-                    mainAxisSize: widget.expand
-                        ? MainAxisSize.max
-                        : MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (leading != null) ...[
-                        leading,
-                        const SizedBox(width: 8),
-                      ],
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(
-                                color: foreground,
-                                fontSize: widget.height * .36,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: .2,
-                              ),
-                        ),
+                      child: Row(
+                        mainAxisSize: widget.expand
+                            ? MainAxisSize.max
+                            : MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          if (leading != null) ...[
+                            leading,
+                            const SizedBox(width: 8),
+                          ],
+                          Flexible(
+                            child: Text(
+                              widget.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: _labelStyle(context, foreground),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ),
           ),
         ),
       ),
     );
+    return collapsed ? Tooltip(message: widget.label, child: pill) : pill;
   }
 }

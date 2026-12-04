@@ -36,44 +36,66 @@ class LinkCoverFallback extends StatelessWidget {
           ],
         ),
       ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: LinkVaultThemeTokens.surface(context),
-                shape: BoxShape.circle,
+      // Covers shrink with collapsing carousel cards, so the badge scales
+      // down to the space it has instead of overflowing.
+      child: LayoutBuilder(
+        builder: (context, box) => Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: box.hasBoundedWidth ? box.maxWidth : double.infinity,
               ),
-              child: icon.isEmpty
-                  ? initial
-                  : CachedNetworkImage(
-                      imageUrl: icon,
-                      width: 30,
-                      height: 30,
-                      memCacheWidth: 96,
-                      fadeInDuration: Duration.zero,
-                      placeholder: (_, _) => initial,
-                      errorWidget: (_, _, _) => initial,
-                    ),
+              child: _badge(context, icon, initial, label, secondary),
             ),
-            if (label.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelMedium?.copyWith(color: secondary),
-              ),
-            ],
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _badge(
+    BuildContext context,
+    String icon,
+    Widget initial,
+    String label,
+    Color secondary,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: LinkVaultThemeTokens.surface(context),
+            shape: BoxShape.circle,
+          ),
+          child: icon.isEmpty
+              ? initial
+              : CachedNetworkImage(
+                  imageUrl: icon,
+                  width: 30,
+                  height: 30,
+                  memCacheWidth: 96,
+                  fadeInDuration: Duration.zero,
+                  placeholder: (_, _) => initial,
+                  errorWidget: (_, _, _) => initial,
+                ),
+        ),
+        if (label.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(color: secondary),
+          ),
+        ],
+      ],
     );
   }
 }

@@ -10,11 +10,15 @@ class AiSummaryHeading extends StatelessWidget {
     required this.title,
     required this.ai,
     this.trailing,
+    this.color,
   });
 
   final String title;
   final bool ai;
   final Widget? trailing;
+
+  /// Icon and title colour (accent icon and ink title when null).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,7 @@ class AiSummaryHeading extends StatelessWidget {
             Icon(
               Icons.auto_awesome_rounded,
               size: 15,
-              color: LinkVaultThemeTokens.primary(context),
+              color: color ?? LinkVaultThemeTokens.primary(context),
             ),
             const SizedBox(width: 6),
           ],
@@ -34,8 +38,9 @@ class AiSummaryHeading extends StatelessWidget {
             child: Text(
               title,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: LinkVaultThemeTokens.ink(context),
+                color: color ?? LinkVaultThemeTokens.ink(context),
                 fontWeight: FontWeight.w800,
+                letterSpacing: color == null ? null : .6,
               ),
             ),
           ),

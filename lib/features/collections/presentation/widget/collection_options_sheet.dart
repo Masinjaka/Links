@@ -41,7 +41,7 @@ class CollectionOptionsSheet extends StatelessWidget {
           Text(
             localizations.options,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),

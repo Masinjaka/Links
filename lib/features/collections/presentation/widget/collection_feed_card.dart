@@ -110,7 +110,7 @@ class CollectionFeedCard extends StatelessWidget {
           collection.title.sentenceDisplayText,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w800,
             height: 1.05,
           ),

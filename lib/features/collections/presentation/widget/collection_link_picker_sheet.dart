@@ -116,7 +116,7 @@ class _CollectionLinkPickerSheetState
           child: Text(
             localizations.selectLinks,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),

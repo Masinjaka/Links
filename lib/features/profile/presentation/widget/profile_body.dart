@@ -25,7 +25,7 @@ class ProfileBody extends StatelessWidget {
                     children: [
                       Text(
                         profile.displayName.displayText,
-                        style: textTheme.headlineLarge?.copyWith(fontSize: 36),
+                        style: textTheme.headlineLarge?.copyWith(fontSize: 32),
                       ),
                       Container(
                         decoration: BoxDecoration(
@@ -139,7 +139,7 @@ class ProfileBody extends StatelessWidget {
               strings.linkVelocity30d,
               style: textTheme.labelLarge?.copyWith(
                 color: LinkVaultColors.secondary,
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
             const SizedBox(height: 20),
@@ -153,7 +153,7 @@ class ProfileBody extends StatelessWidget {
           strings.systemPreferences,
           style: textTheme.labelLarge?.copyWith(
             color: LinkVaultColors.primary,
-            fontSize: 15,
+            fontSize: 16,
           ),
         ),
         Column(

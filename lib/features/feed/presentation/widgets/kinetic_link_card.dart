@@ -117,7 +117,7 @@ class KineticLinkCard extends StatelessWidget {
             link.link.title.cleanLine.sentenceDisplayText,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: textTheme.bodyMedium?.copyWith(
+            style: textTheme.titleMedium?.copyWith(
               color: ink,
               fontWeight: FontWeight.w800,
               height: 1.05,

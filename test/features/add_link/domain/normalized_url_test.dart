@@ -28,4 +28,23 @@ void main() {
       expect(() => normalizer.normalize('not a url'), throwsFormatException);
     });
   });
+
+  group('bookmarkUrlError', () {
+    test('accepts real sites', () {
+      for (final value in [
+        'example.com',
+        'https://sub.example.co.uk/a?b=c',
+        'localhost:3000',
+        '192.168.1.10',
+      ]) {
+        expect(bookmarkUrlError(value), isNull, reason: value);
+      }
+    });
+
+    test('rejects a word that names no site', () {
+      for (final value in ['hello', 'hello.', '', 'two words.com']) {
+        expect(bookmarkUrlError(value), isNotNull, reason: value);
+      }
+    });
+  });
 }

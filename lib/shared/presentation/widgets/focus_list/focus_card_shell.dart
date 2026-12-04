@@ -53,15 +53,16 @@ class FocusCardShell extends StatelessWidget {
     final t = state.focus.clamp(0.0, 1.0);
     final shrink = state.shrink;
     final ink = LinkVaultThemeTokens.ink(context);
-    final surface = LinkVaultThemeTokens.surface(context);
-    // The focused card takes on its picture's colour (theme accent if none).
+    // Frosted glass the backdrop's colour shows through; the focused card
+    // also takes on its picture's colour (theme accent if none).
+    final glass = ink.withValues(alpha: .08);
     final accent = state.accent;
     final tint = accent == null
         ? LinkVaultThemeTokens.primary(context).withValues(alpha: .07 * t)
         : accent.withValues(alpha: .2 * t);
     final reflected = state.reflectionColor;
     final card = Material(
-      color: Color.alphaBlend(tint, surface),
+      color: Color.alphaBlend(tint, glass),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(lerpDouble(29, 26, t)!),
         side: selected ? BorderSide(color: ink, width: 2.5) : BorderSide.none,
@@ -77,7 +78,6 @@ class FocusCardShell extends StatelessWidget {
                 child: FocusCardReflection(
                   color: reflected,
                   strength: state.reflection * (1 - 2 * t),
-                  fromBelow: state.reflectionFromBelow,
                 ),
               ),
             CustomMultiChildLayout(
@@ -118,7 +118,24 @@ class FocusCardShell extends StatelessWidget {
                   child: actions,
                 ),
               ),
-            if (leading != null) Positioned(top: 10, left: 12, child: leading!),
+            // Top left on the open card, centred on a pill.
+            if (leading != null)
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  child: Align(
+                    alignment: Alignment.lerp(
+                      Alignment.centerLeft,
+                      Alignment.topLeft,
+                      t,
+                    )!,
+                    child: leading,
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -139,14 +156,18 @@ class FocusCardShell extends StatelessWidget {
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
       color: LinkVaultThemeTokens.ink(context),
       fontWeight: FontWeight.w800,
-      fontSize: lerpDouble(15, 19, t)! * (1 - .22 * shrink),
+      fontSize: lerpDouble(16, 18, t)! * (1 - .22 * shrink),
       height: 1.2,
     );
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
       primary: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, lerpDouble(10, 12, t)!, 20, 12),
+        // On a pill the title shares its row with [leading], so it keeps
+        // clear of it on both sides to stay centred.
+        padding: EdgeInsets.symmetric(
+          horizontal: leading == null ? 20 : lerpDouble(48, 20, t)!,
+        ).copyWith(top: lerpDouble(10, 12, t), bottom: 12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -5,7 +5,11 @@ import 'package:linkvault/app/linkvault_theme.dart';
 /// The short bar at the top of a bottom sheet that shows it can be dragged
 /// down to close.
 class SheetGrabHandle extends StatelessWidget {
-  const SheetGrabHandle({super.key});
+  const SheetGrabHandle({super.key, this.color});
+
+  /// Defaults to the surface colour; sheets that open on a picture pass a
+  /// light colour so the handle reads on it.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +18,7 @@ class SheetGrabHandle extends StatelessWidget {
       width: 36,
       height: 6,
       decoration: BoxDecoration(
-        color: LinkVaultThemeTokens.surface(context),
+        color: color ?? LinkVaultThemeTokens.surface(context),
         borderRadius: BorderRadius.circular(3),
       ),
     );

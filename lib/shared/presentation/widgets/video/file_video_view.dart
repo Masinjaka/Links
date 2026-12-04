@@ -1,15 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/overlay_circle_button.dart';
+
 /// Plays a direct media file (mp4, webm, HLS…) inline with minimal
-/// controls: tap to pause or resume, scrub along the bottom bar.
+/// controls: tap to pause or resume, scrub along the bottom bar. [muted]
+/// starts it silent and looping (autoplay), with a button to turn the
+/// sound on.
 class FileVideoView extends StatefulWidget {
-  const FileVideoView({super.key, required this.url, required this.onError});
+  const FileVideoView({
+    super.key,
+    required this.url,
+    required this.onError,
+    this.muted = false,
+    this.placeholder,
+  });
 
   final Uri url;
 
   /// Called when the file cannot be played here (codec, network…).
   final VoidCallback onError;
+  final bool muted;
+
+  /// Shown until the first frame is ready (a spinner on black otherwise).
+  final Widget? placeholder;
 
   @override
   State<FileVideoView> createState() => _FileVideoViewState();
@@ -17,17 +32,26 @@ class FileVideoView extends StatefulWidget {
 
 class _FileVideoViewState extends State<FileVideoView> {
   late final VideoPlayerController _controller =
-      VideoPlayerController.networkUrl(widget.url);
+      VideoPlayerController.networkUrl(
+        widget.url,
+        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: widget.muted),
+      );
+  late var _muted = widget.muted;
 
   @override
   void initState() {
     super.initState();
     _controller
         .initialize()
-        .then((_) {
+        .then((_) async {
+          if (!mounted) return;
+          if (_muted) {
+            await _controller.setVolume(0);
+            await _controller.setLooping(true);
+          }
           if (!mounted) return;
           setState(() {});
-          _controller.play();
+          await _controller.play();
         })
         .catchError((Object _) {
           if (mounted) widget.onError();
@@ -44,20 +68,27 @@ class _FileVideoViewState extends State<FileVideoView> {
     _controller.value.isPlaying ? _controller.pause() : _controller.play();
   }
 
+  void _toggleSound() {
+    setState(() => _muted = !_muted);
+    _controller.setVolume(_muted ? 0 : 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     final value = _controller.value;
     if (!value.isInitialized) {
-      return const ColoredBox(
-        color: Colors.black,
-        child: Center(
-          child: CircularProgressIndicator(
-            strokeWidth: 2.5,
-            color: Colors.white,
-          ),
-        ),
-      );
+      return widget.placeholder ??
+          const ColoredBox(
+            color: Colors.black,
+            child: Center(
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
+            ),
+          );
     }
+    final text = linkVaultLocalizationsOf(context);
     return ColoredBox(
       color: Colors.black,
       child: GestureDetector(
@@ -85,6 +116,20 @@ class _FileVideoViewState extends State<FileVideoView> {
                 ),
               ),
             ),
+            if (widget.muted)
+              Positioned(
+                right: 12,
+                bottom: 14,
+                child: OverlayCircleButton(
+                  key: const Key('video-sound-toggle'),
+                  icon: _muted
+                      ? Icons.volume_off_rounded
+                      : Icons.volume_up_rounded,
+                  tooltip: _muted ? text.videoSoundOn : text.videoSoundOff,
+                  size: 32,
+                  onPressed: _toggleSound,
+                ),
+              ),
             Positioned(
               left: 0,
               right: 0,

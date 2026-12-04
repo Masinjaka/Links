@@ -39,7 +39,13 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(const Key('add-link-sheet-surface')), findsOneWidget);
-    expect(find.text(sharedUrl), findsOneWidget);
+    // The shared address shows as its domain chip over the link's card.
+    final chip = find.byKey(const ValueKey('add-link-domain-chip'));
+    expect(chip, findsOneWidget);
+    expect(
+      find.descendant(of: chip, matching: find.text('example.com')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('normal startup begins splash after share intake resolves', (

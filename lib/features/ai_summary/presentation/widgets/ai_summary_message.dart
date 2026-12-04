@@ -14,7 +14,7 @@ class AiSummaryMessage extends StatelessWidget {
       message,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: LinkVaultThemeTokens.secondaryInk(context),
-        fontSize: 13,
+        fontSize: 14,
       ),
     );
   }

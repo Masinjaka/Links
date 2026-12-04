@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:linkvault/features/add_link/domain/normalized_url.dart';
 import 'package:linkvault/features/add_link/repository/add_link_metadata_repository.dart';
 import 'package:linkvault/core/database/providers/database_providers.dart';
 import 'package:linkvault/features/add_link/repository/metadata_task_processor.dart';
@@ -56,7 +57,7 @@ class AddLinkUrlDraft extends _$AddLinkUrlDraft {
 @riverpod
 Future<AddLinkMetadata?> addLinkLivePreview(Ref ref) async {
   final rawUrl = ref.watch(addLinkUrlDraftProvider).trim();
-  if (rawUrl.isEmpty) {
+  if (rawUrl.isEmpty || bookmarkUrlError(rawUrl) != null) {
     return null;
   }
 

@@ -21,7 +21,7 @@ class FeedFilterChip extends StatelessWidget {
     final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
       fontFamily: 'OpenSans',
       color: selected ? LinkVaultColors.onPrimary : ink,
-      fontSize: 13,
+      fontSize: 14,
       fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
     );
 

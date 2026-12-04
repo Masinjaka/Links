@@ -77,7 +77,7 @@ class _MenuAction extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(
                     context,
-                  ).textTheme.bodyMedium?.copyWith(fontSize: 13),
+                  ).textTheme.bodyMedium?.copyWith(fontSize: 14),
                 ),
               ),
             ],

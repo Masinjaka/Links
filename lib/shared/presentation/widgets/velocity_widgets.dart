@@ -362,7 +362,7 @@ class VelocitySettingRow extends StatelessWidget {
                   subtitle.displayText,
                   style: textTheme.labelLarge?.copyWith(
                     color: LinkVaultColors.secondary,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ],
@@ -409,7 +409,7 @@ class VelocityStatBox extends StatelessWidget {
             label.displayText,
             style: textTheme.labelLarge?.copyWith(
               color: LinkVaultColors.secondary,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
           const SizedBox(height: 10),

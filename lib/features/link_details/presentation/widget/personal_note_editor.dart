@@ -42,46 +42,45 @@ class _PersonalNoteEditorState extends State<PersonalNoteEditor> {
   @override
   Widget build(BuildContext context) {
     final ink = Theme.of(context).colorScheme.onSurface;
+    final textTheme = Theme.of(context).textTheme;
     return Container(
-      height: 104,
-      padding: const EdgeInsets.fromLTRB(16, 13, 12, 8),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: BoxDecoration(
-        color: LinkVaultThemeTokens.surface(context),
-        borderRadius: BorderRadius.circular(22),
+        color: ink.withValues(alpha: .08),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            linkVaultLocalizationsOf(context).note,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
+            linkVaultLocalizationsOf(context).note.toUpperCase(),
+            style: textTheme.labelSmall?.copyWith(
+              color: LinkVaultThemeTokens.secondaryInk(context, alpha: .7),
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              letterSpacing: .6,
+            ),
           ),
-          Expanded(
-            child: TextField(
-              key: const Key('link-details-note'),
-              controller: _controller,
-              focusNode: _focusNode,
-              expands: true,
-              minLines: null,
-              maxLines: null,
-              cursorColor: ink,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: ink, fontSize: 12),
-              onTapOutside: (_) {
-                _focusNode.unfocus();
-              },
-              decoration: InputDecoration(
-                hintText: linkVaultLocalizationsOf(context).addNote,
-                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: LinkVaultThemeTokens.secondaryInk(context),
-                ),
-                isCollapsed: true,
-                contentPadding: const EdgeInsets.only(top: 8),
-                border: InputBorder.none,
+          TextField(
+            key: const Key('link-details-note'),
+            controller: _controller,
+            focusNode: _focusNode,
+            minLines: 1,
+            maxLines: 6,
+            cursorColor: ink,
+            style: textTheme.bodyMedium?.copyWith(color: ink, fontSize: 15),
+            onTapOutside: (_) {
+              _focusNode.unfocus();
+            },
+            decoration: InputDecoration(
+              hintText: linkVaultLocalizationsOf(context).addNote,
+              hintStyle: textTheme.bodyMedium?.copyWith(
+                color: LinkVaultThemeTokens.secondaryInk(context),
+                fontSize: 15,
               ),
+              isCollapsed: true,
+              contentPadding: const EdgeInsets.only(top: 6),
+              border: InputBorder.none,
             ),
           ),
         ],

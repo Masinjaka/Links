@@ -2,7 +2,9 @@ import 'package:drift/drift.dart';
 
 import 'package:linkvault/core/database/app_database.dart';
 import 'package:linkvault/features/settings/repository/settings_csv_exporter.dart';
+import 'package:linkvault/features/settings/domain/library_summary.dart';
 import 'package:linkvault/features/settings/repository/settings_data_eraser.dart';
+import 'package:linkvault/features/settings/repository/settings_library_summary.dart';
 import 'package:linkvault/features/settings/repository/managed_tag.dart';
 import 'package:linkvault/features/settings/repository/settings_tag_manager.dart';
 
@@ -35,10 +37,15 @@ abstract interface class SettingsRepository {
   Stream<List<ManagedTag>> watchCollectionTags();
   Future<void> deleteLinkTags(Iterable<String> names);
   Future<void> deleteCollectionTags(Iterable<String> names);
+  Stream<LibrarySummary> watchLibrarySummary();
 }
 
 class DriftSettingsRepository
-    with SettingsCsvExporter, SettingsDataEraser, SettingsTagManager
+    with
+        SettingsCsvExporter,
+        SettingsDataEraser,
+        SettingsTagManager,
+        SettingsLibrarySummary
     implements SettingsRepository {
   const DriftSettingsRepository(this._db);
 

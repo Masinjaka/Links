@@ -305,8 +305,7 @@ class AppLocalizationsMg extends AppLocalizations {
       'Mbola azo tehirizina ny rohy. Haverina alaina ny mombamomba rehefa mitahiry.';
 
   @override
-  String get pasteValidLink =>
-      'Apetaho ny rohy manan-kery mba haka ny mombamomba.';
+  String get pasteValidLink => 'Ampidiro rohy feno, ohatra example.com';
 
   @override
   String get linkAlreadySaved => 'Efa voatahiry ilay rohy';
@@ -890,4 +889,93 @@ class AppLocalizationsMg extends AppLocalizations {
   String removeTag(String tag) {
     return 'Esory ny marika $tag';
   }
+
+  @override
+  String get noMatchingLinks => 'Tsy misy rohy mifanaraka.';
+
+  @override
+  String get tryAnotherSearch => 'Andramo fikarohana na sivana hafa.';
+
+  @override
+  String get clearFilters => 'Fafao ny sivana';
+
+  @override
+  String get clearSearch => 'Fafao ny fikarohana';
+
+  @override
+  String get pasteLinkTitle => 'Apetaho rohy iray';
+
+  @override
+  String get pasteLinkHint => 'Lasa karatra eto izy, amin’ny lokony manokana.';
+
+  @override
+  String get paste => 'Apetaho';
+
+  @override
+  String get pasteOrTypeLink => 'Apetaho na soraty rohy';
+
+  @override
+  String get nothingToPaste => 'Tsy misy rohy hapetaka';
+
+  @override
+  String get change => 'Hanova';
+
+  @override
+  String get editLinkAddress => 'Hanova ny adiresy';
+
+  @override
+  String get nameYourCollection => 'Omeo anarana ny angona';
+
+  @override
+  String get tag => 'Marika';
+
+  @override
+  String get addLinksTitle => 'Hanampy rohy';
+
+  @override
+  String pickedCount(int count) {
+    return '$count voafidy';
+  }
+
+  @override
+  String get moreIcons => 'Kisary hafa';
+
+  @override
+  String get videoSoundOn => 'Alefaso ny feo';
+
+  @override
+  String get videoSoundOff => 'Vonoy ny feo';
+
+  @override
+  String get collectionViewBoard => 'Asehoy ho takelaka';
+
+  @override
+  String get collectionViewList => 'Asehoy ho lisitra';
+
+  @override
+  String get yourLibrary => 'Ny tranombokinao';
+
+  @override
+  String inCollections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'anaty angona $count',
+      one: 'anaty angona 1',
+      zero: 'tsy anaty angona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notBackedUp => 'Tsy voatahiry';
+
+  @override
+  String get onlyOnThisPhone => 'Amin\'ity finday ity ihany';
+
+  @override
+  String get backedUp => 'Voatahiry';
+
+  @override
+  String get moveLinks => 'Afindrao ny rohy';
 }

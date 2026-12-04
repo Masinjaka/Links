@@ -11,7 +11,6 @@ class FocusItemState {
     this.accent,
     this.reflection = 0,
     this.reflectionColor,
-    this.reflectionFromBelow = false,
   });
 
   /// 1 in the centred slot, 0 at pill size.
@@ -27,11 +26,8 @@ class FocusItemState {
   /// Dominant colour of the item's own picture (tints it when focused).
   final Color? accent;
 
-  /// 0..1: how much of the focused neighbour's colour this item reflects
-  /// (strongest for the two items right next to the focused one).
+  /// 0..1: how much of the focused card's colour this item takes on
+  /// (strongest for the item right under the focused one).
   final double reflection;
   final Color? reflectionColor;
-
-  /// True when the focused item is below this one.
-  final bool reflectionFromBelow;
 }

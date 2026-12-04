@@ -16,6 +16,8 @@ class InlineEditField extends StatefulWidget {
     this.maxLines = 3,
     this.keyboardType,
     this.fieldKey,
+    this.autofocus = false,
+    this.onDone,
   });
 
   final String value;
@@ -26,6 +28,10 @@ class InlineEditField extends StatefulWidget {
   final int maxLines;
   final TextInputType? keyboardType;
   final Key? fieldKey;
+  final bool autofocus;
+
+  /// Called once editing ends (focus left), after any save.
+  final VoidCallback? onDone;
 
   @override
   State<InlineEditField> createState() => _InlineEditFieldState();
@@ -59,7 +65,9 @@ class _InlineEditFieldState extends State<InlineEditField> {
   }
 
   void _onFocusChanged() {
-    if (!_focus.hasFocus) _commit();
+    if (_focus.hasFocus) return;
+    _commit();
+    widget.onDone?.call();
   }
 
   void _commit() {
@@ -81,6 +89,7 @@ class _InlineEditFieldState extends State<InlineEditField> {
         key: widget.fieldKey,
         controller: _controller,
         focusNode: _focus,
+        autofocus: widget.autofocus,
         style: widget.style,
         textAlign: widget.textAlign,
         minLines: 1,

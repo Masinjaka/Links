@@ -90,7 +90,7 @@ class CollectionDetailsHeader extends StatelessWidget {
                           linkVaultLocalizationsOf(context).collection,
                           style: textTheme.labelLarge?.copyWith(
                             color: LinkVaultColors.secondary,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                         const SizedBox(height: 8),

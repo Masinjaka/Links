@@ -104,7 +104,7 @@ class _CollectionIconPickerSheetState extends State<CollectionIconPickerSheet> {
           child: Text(
             linkVaultLocalizationsOf(context).selectIcons,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),

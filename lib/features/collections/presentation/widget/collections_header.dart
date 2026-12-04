@@ -14,7 +14,7 @@ class CollectionsHeader extends StatelessWidget {
         style: textTheme.headlineLarge?.copyWith(
           fontFamily: 'Oswald',
           color: LinkVaultThemeTokens.ink(context),
-          fontSize: 44,
+          fontSize: 32,
           fontWeight: FontWeight.w700,
           height: 1,
           letterSpacing: .8,

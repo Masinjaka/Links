@@ -6,6 +6,7 @@ import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/ai_summary/domain/ai_summary_failure.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_heading.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_loading_lines.dart';
+import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_message.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_prompt.dart';
 import 'package:linkvault/features/ai_summary/provider/ai_summary_providers.dart';
 import 'package:linkvault/features/cloud_sync/provider/cloud_sync_providers.dart';
@@ -17,10 +18,21 @@ import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 /// users, cached with the link), otherwise the page's own [fallback]
 /// description with the action that gets the TL;DR.
 class AiSummarySection extends ConsumerStatefulWidget {
-  const AiSummarySection({super.key, required this.link, this.fallback = ''});
+  const AiSummarySection({
+    super.key,
+    required this.link,
+    this.fallback = '',
+    this.rule,
+    this.label,
+  });
 
   final LinkWithTags link;
   final String fallback;
+
+  /// Set together for the standfirst look (link details): a rule of [rule]
+  /// down the left, the heading in [label], and larger text.
+  final Color? rule;
+  final Color? label;
 
   @override
   ConsumerState<AiSummarySection> createState() => _AiSummarySectionState();
@@ -82,26 +94,31 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
     if (!_loading && body.isEmpty && action == null) {
       return const SizedBox.shrink();
     }
-    return Column(
+    final rule = widget.rule;
+    final standfirst = rule != null;
+    final column = Column(
       key: const Key('ai-summary-section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AiSummaryHeading(
           title: showsAi || _loading ? text.aiSummaryTitle : text.summary,
           ai: showsAi || _loading,
+          color: widget.label,
           trailing: showsAi && action == null ? _regenerate(context) : null,
         ),
         const SizedBox(height: 4),
-        if (_loading)
-          const AiSummaryLoadingLines()
-        else if (body.isNotEmpty)
+        if (_loading) ...[
+          const AiSummaryLoadingLines(),
+          if (standfirst) AiSummaryMessage(text.aiSummaryLoading),
+        ] else if (body.isNotEmpty)
           SelectableText(
             body,
             key: showsAi ? const Key('ai-summary-text') : null,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: LinkVaultThemeTokens.ink(context),
-              fontSize: 13,
-              height: 1.4,
+              fontSize: standfirst ? 17 : 14,
+              fontWeight: standfirst ? FontWeight.w600 : null,
+              height: standfirst ? 1.45 : 1.4,
             ),
           ),
         if (action != null && !_loading) ...[
@@ -109,6 +126,13 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
           action,
         ],
       ],
+    );
+    if (!standfirst) return column;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: rule, width: 3)),
+      ),
+      child: Padding(padding: const EdgeInsets.only(left: 14), child: column),
     );
   }
 

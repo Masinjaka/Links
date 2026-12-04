@@ -3,13 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:linkvault/app/linkvault_theme.dart';
 
 class LibraryEmptyState extends StatelessWidget {
-  const LibraryEmptyState({super.key, required this.title, this.subtitle});
+  const LibraryEmptyState({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
 
   static const lightIllustrationAsset = 'assets/svg/no-link-light.png';
   static const darkIllustrationAsset = 'assets/svg/no-link-dark.png';
 
   final String title;
   final String? subtitle;
+
+  /// Optional way out of the empty state, under the text.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +62,7 @@ class LibraryEmptyState extends StatelessWidget {
                 ),
               ),
             ],
+            if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
       ),

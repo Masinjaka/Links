@@ -111,10 +111,10 @@ class _SegmentedSettingsControlState<T>
           unselectedLabelColor: ink,
           labelStyle: Theme.of(
             context,
-          ).textTheme.labelLarge?.copyWith(fontSize: 13),
+          ).textTheme.labelLarge?.copyWith(fontSize: 14),
           unselectedLabelStyle: Theme.of(
             context,
-          ).textTheme.labelLarge?.copyWith(fontSize: 13),
+          ).textTheme.labelLarge?.copyWith(fontSize: 14),
           tabs: [
             for (final option in widget.options)
               Tab(text: option.$2.lowerDisplayText),

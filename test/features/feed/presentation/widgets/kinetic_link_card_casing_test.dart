@@ -53,7 +53,7 @@ void main() {
     expect(find.text('UPPERCASE LINK TITLE'), findsNothing);
     expect(
       tester.widget<Text>(find.text('Uppercase link title')).style?.fontSize,
-      15,
+      16,
     );
     expect(
       tester
@@ -62,7 +62,7 @@ void main() {
           )
           .style
           ?.fontSize,
-      15,
+      14,
     );
     expect(tester.widget<Text>(find.text('ui design')).style?.fontSize, 12);
     expect(

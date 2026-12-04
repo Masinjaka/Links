@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
-import 'package:linkvault/features/add_link/presentation/widget/add_link_tag_choice_chip.dart';
 import 'package:linkvault/features/collections/presentation/widget/add_collection_save_button.dart';
-import 'package:linkvault/features/collections/presentation/widget/collection_icon_catalog.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_cover_editor.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_icon_rail.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_link_rail.dart';
+import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
-import 'package:linkvault/shared/presentation/widgets/library_pill_text_field.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/dominant_color_builder.dart';
+import 'package:linkvault/shared/presentation/widgets/sheet_section_label.dart';
+import 'package:linkvault/shared/presentation/widgets/spotlight_form_scaffold.dart';
 
+/// New/edit collection form, "build its cover" style: the collection's own
+/// card fills up as links are picked, and the sheet takes the cover's
+/// colour. Icons and links are one-tap rails under it.
 class AddCollectionForm extends StatelessWidget {
   const AddCollectionForm({
     super.key,
@@ -16,10 +23,16 @@ class AddCollectionForm extends StatelessWidget {
     required this.titleController,
     required this.selectedIconKey,
     required this.selectedTag,
+    required this.imageUrls,
+    required this.linkCount,
     required this.onClose,
+    required this.onIconSelected,
     required this.onChooseIcon,
     required this.onChooseTags,
     required this.onSave,
+    this.links = const [],
+    this.pickedLinkIds = const {},
+    this.onToggleLink,
   });
 
   final bool sheetMode;
@@ -28,79 +41,90 @@ class AddCollectionForm extends StatelessWidget {
   final TextEditingController titleController;
   final String selectedIconKey;
   final String? selectedTag;
+
+  /// Pictures of the cover mosaic, first one largest.
+  final List<String?> imageUrls;
+  final int linkCount;
   final VoidCallback onClose;
+  final ValueChanged<String> onIconSelected;
   final VoidCallback onChooseIcon;
   final VoidCallback onChooseTags;
   final VoidCallback? onSave;
 
+  /// Links the new collection can start with (none when editing).
+  final List<LinkWithTags> links;
+  final Set<int> pickedLinkIds;
+  final ValueChanged<int>? onToggleLink;
+
   @override
   Widget build(BuildContext context) {
-    final localizations = linkVaultLocalizationsOf(context);
-    final content = Column(
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
-            children: [
-              _header(context),
-              const SizedBox(height: 24),
-              LibraryPillTextField(
-                controller: titleController,
-                fieldKey: const Key('collection-name-field'),
-                hintText: localizations.collectionName,
-                height: 52,
-              ),
-              const SizedBox(height: 28),
-              _iconField(context),
-              const SizedBox(height: 22),
-              _tags(context),
-            ],
-          ),
+    final strings = linkVaultLocalizationsOf(context);
+    final cover = imageUrls.whereType<String>().firstOrNull;
+    final onToggle = onToggleLink;
+    return DominantColorBuilder(
+      url: cover,
+      builder: (context, wash) => SpotlightFormScaffold(
+        sheetMode: sheetMode,
+        surfaceKey: const Key('add-collection-sheet-surface'),
+        wash: wash,
+        bottomAction: AddCollectionSaveButton(
+          label: saving
+              ? (isEditing ? strings.updating : strings.saving)
+              : (isEditing ? strings.updateCollection : strings.addCollection),
+          icon: Icons.check_rounded,
+          busy: saving,
+          onPressed: onSave,
         ),
-        SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(32, 12, 32, 18),
-          child: AddCollectionSaveButton(
-            label: saving
-                ? (isEditing ? localizations.updating : localizations.saving)
-                : (isEditing
-                      ? localizations.updateCollection
-                      : localizations.addCollection),
-            onPressed: onSave,
+        children: [
+          _header(context),
+          const SizedBox(height: 20),
+          CollectionCoverEditor(
+            titleController: titleController,
+            iconKey: selectedIconKey,
+            imageUrls: imageUrls,
+            linkCount: linkCount,
+            tag: selectedTag,
+            onChooseTag: onChooseTags,
+            accent: wash,
           ),
-        ),
-      ],
-    );
-    if (!sheetMode) {
-      return Scaffold(
-        backgroundColor: LinkVaultThemeTokens.background(context),
-        body: SafeArea(bottom: false, child: content),
-      );
-    }
-    return Material(
-      key: const Key('add-collection-sheet-surface'),
-      color: LinkVaultThemeTokens.background(context),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          const SizedBox(height: 24),
+          SheetSectionLabel(strings.icon),
+          CollectionIconRail(
+            selectedIconKey: selectedIconKey,
+            onSelected: onIconSelected,
+            onMore: onChooseIcon,
+          ),
+          if (links.isNotEmpty && onToggle != null) ...[
+            const SizedBox(height: 22),
+            SheetSectionLabel(
+              pickedLinkIds.isEmpty
+                  ? strings.addLinksTitle
+                  : '${strings.addLinksTitle} · '
+                        '${strings.pickedCount(pickedLinkIds.length)}',
+            ),
+            CollectionLinkRail(
+              links: links,
+              pickedIds: pickedLinkIds,
+              onToggle: onToggle,
+            ),
+          ],
+        ],
       ),
-      clipBehavior: Clip.antiAlias,
-      child: content,
     );
   }
 
   Widget _header(BuildContext context) {
+    final strings = linkVaultLocalizationsOf(context);
     return Row(
       children: [
         Expanded(
           child: Text(
-            isEditing
-                ? linkVaultLocalizationsOf(context).editCollection
-                : linkVaultLocalizationsOf(context).newCollection,
+            isEditing ? strings.editCollection : strings.newCollection,
             maxLines: 1,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               color: LinkVaultThemeTokens.ink(context),
               fontFamily: 'Oswald',
-              fontSize: 34,
+              fontSize: 28,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -109,87 +133,9 @@ class AddCollectionForm extends StatelessWidget {
           IconButton(
             key: const Key('add-collection-close'),
             onPressed: onClose,
-            tooltip: linkVaultLocalizationsOf(context).close,
+            tooltip: strings.close,
             icon: const Icon(Icons.close_rounded, size: 24),
           ),
-      ],
-    );
-  }
-
-  Widget _iconField(BuildContext context) {
-    return Material(
-      color: LinkVaultThemeTokens.surface(context),
-      borderRadius: BorderRadius.circular(25),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: const Key('collection-icon-selector'),
-        onTap: onChooseIcon,
-        child: SizedBox(
-          height: 50,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Row(
-              children: [
-                Text(
-                  linkVaultLocalizationsOf(context).icon,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                const Spacer(),
-                Icon(
-                  key: ValueKey('selected-collection-icon-$selectedIconKey'),
-                  collectionIconForKey(selectedIconKey),
-                  size: 16,
-                  color: LinkVaultThemeTokens.secondaryInk(context),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  linkVaultLocalizationsOf(context).choose,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: LinkVaultThemeTokens.secondaryInk(context),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _tags(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              linkVaultLocalizationsOf(context).tags,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(width: 10),
-            Material(
-              color: LinkVaultColors.primary,
-              shape: const CircleBorder(),
-              child: InkWell(
-                key: const Key('collection-tag-picker-button'),
-                onTap: onChooseTags,
-                customBorder: const CircleBorder(),
-                child: const SizedBox.square(
-                  dimension: 20,
-                  child: Icon(Icons.add_rounded, color: Colors.white, size: 14),
-                ),
-              ),
-            ),
-          ],
-        ),
-        if (selectedTag != null) ...[
-          const SizedBox(height: 16),
-          AddLinkTagChoiceChip(
-            tag: selectedTag!,
-            selected: true,
-            onTap: onChooseTags,
-          ),
-        ],
       ],
     );
   }

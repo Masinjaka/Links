@@ -40,7 +40,7 @@ class SortBottomSheet<T> extends StatelessWidget {
           Text(
             linkVaultLocalizationsOf(context).sort,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -83,7 +83,7 @@ class SortBottomSheet<T> extends StatelessWidget {
               child: Text(
                 option.$2,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w400,
                 ),
               ),

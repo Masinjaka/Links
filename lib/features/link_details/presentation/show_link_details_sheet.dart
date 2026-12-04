@@ -13,6 +13,7 @@ Future<void> showLinkDetailsSheet({
   return showKeyboardAwareSheet<void>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: .42),
+    handleColor: Colors.white.withValues(alpha: .7),
     builder: (context) {
       return SizedBox(
         height: sheetHeight,

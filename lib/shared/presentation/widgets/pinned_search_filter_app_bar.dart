@@ -2,18 +2,30 @@ import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/shared/presentation/widgets/glass_surface.dart';
+import 'package:linkvault/shared/presentation/widgets/search_header_row.dart';
 
 class PinnedSearchFilterAppBar extends StatelessWidget {
   const PinnedSearchFilterAppBar({
     super.key,
+    required this.title,
     required this.search,
     required this.filters,
+    this.searchActive = false,
+    this.selection,
     this.action,
   });
 
-  static const double controlsHeight = 144;
+  static const double controlsHeight = 130;
 
-  final Widget search;
+  /// Page title, sharing its row with the round [search] button and
+  /// [action]; the search pushes it out of the row while open.
+  final Widget title;
+  final SearchFieldBuilder search;
+  final bool searchActive;
+
+  /// Selection controls shown beside the title instead of search and
+  /// [action].
+  final Widget? selection;
   final Widget filters;
   final Widget? action;
 
@@ -44,21 +56,18 @@ class PinnedSearchFilterAppBar extends StatelessWidget {
               backdropKey: const Key('pinned-header-backdrop'),
               surfaceKey: const Key('pinned-header-surface'),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(36, 28, 36, 13),
+                padding: const EdgeInsets.fromLTRB(36, 24, 36, 13),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: search),
-                        if (action != null) ...[
-                          const SizedBox(width: 10),
-                          action!,
-                        ],
-                      ],
+                    SearchHeaderRow(
+                      title: title,
+                      search: search,
+                      searchActive: searchActive,
+                      replacement: selection,
+                      action: action,
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 18),
                     filters,
                   ],
                 ),

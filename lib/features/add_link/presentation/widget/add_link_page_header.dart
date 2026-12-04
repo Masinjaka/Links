@@ -17,7 +17,7 @@ class AddLinkPageHeader extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             color: LinkVaultThemeTokens.ink(context),
             fontFamily: 'Oswald',
-            fontSize: 34,
+            fontSize: 28,
             fontWeight: FontWeight.w500,
           ),
         ),

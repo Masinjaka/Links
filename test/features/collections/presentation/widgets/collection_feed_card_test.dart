@@ -96,7 +96,7 @@ void main() {
     final tagText = tester.widget<Text>(find.text('Dev'));
     final countText = tester.widget<Text>(find.text('3 links'));
     final titleText = tester.widget<Text>(find.text('Development'));
-    expect(titleText.style?.fontSize, 15);
+    expect(titleText.style?.fontSize, 16);
     expect(titleText.style?.height, 1.05);
     expect(tagText.style?.fontSize, 12);
     expect(countText.style?.fontSize, tagText.style?.fontSize);

@@ -34,7 +34,7 @@ void main() {
     expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     expect(
       tester.widget<Text>(find.text('Recently added')).style?.fontSize,
-      13,
+      14,
     );
     expect(
       tester.getBottomLeft(find.byKey(const Key('sort-bottom-sheet'))).dy,

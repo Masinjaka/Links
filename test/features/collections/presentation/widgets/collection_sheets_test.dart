@@ -24,8 +24,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('NEW COLLECTION'), findsOneWidget);
-      expect(find.text('Collection name'), findsOneWidget);
-      expect(find.text('Icon'), findsOneWidget);
+      expect(find.byKey(const Key('collection-cover-editor')), findsOneWidget);
+      expect(find.text('Name your collection'), findsOneWidget);
+      expect(find.text('ICON'), findsOneWidget);
       expect(find.text('Add collection'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('collection-tag-picker-button')));
@@ -53,11 +54,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('WORK PROJECTS'), findsOneWidget);
-    final details = find.byKey(const Key('collection-details-sheet-surface'));
-    expect(
-      find.descendant(of: details, matching: find.text('Links')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('collection-view-board')), findsOneWidget);
+    expect(find.byKey(const Key('collection-view-list')), findsOneWidget);
+    expect(find.byKey(const Key('collection-links-board')), findsOneWidget);
     expect(
       find.byKey(const Key('collection-details-add-link')),
       findsOneWidget,

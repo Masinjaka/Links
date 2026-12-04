@@ -101,10 +101,17 @@ class UrlNormalizer {
   }
 }
 
+/// Why [value] can't be saved as a bookmark, or null when it can: it must
+/// normalise and name a real site (a dotted domain, an IP or localhost),
+/// so a stray word isn't taken for a link.
 String? bookmarkUrlError(String value) {
   try {
-    const UrlNormalizer().normalize(value);
-    return null;
+    final host = const UrlNormalizer().normalize(value).domain;
+    final named =
+        host == 'localhost' ||
+        host.contains(':') ||
+        RegExp(r'^[^.]+(\.[^.]+)+$').hasMatch(host);
+    return named ? null : 'Enter a valid web address.';
   } on FormatException catch (error) {
     return error.message;
   }

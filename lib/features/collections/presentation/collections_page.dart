@@ -15,7 +15,6 @@ import 'package:linkvault/features/feed/presentation/widgets/feed_search_strip.d
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/widgets/pinned_search_filter_app_bar.dart';
 import 'package:linkvault/shared/presentation/widgets/select_all_strip.dart';
-import 'package:linkvault/shared/presentation/widgets/library_circle_button.dart';
 import 'package:linkvault/shared/presentation/widgets/velocity_sliver_page.dart';
 
 class CollectionsPage extends ConsumerWidget {
@@ -30,6 +29,7 @@ class CollectionsPage extends ConsumerWidget {
         const [allCollectionsFilter];
     final selectedFilter = ref.watch(selectedCollectionTagProvider);
     final selectedSort = ref.watch(selectedCollectionSortProvider);
+    final query = ref.watch(collectionSearchQueryProvider);
     final selectionMode = ref.watch(collectionSelectionModeProvider);
     final selectedIds = ref.watch(selectedCollectionIdsProvider);
     final visibleIds = visibleItems
@@ -49,12 +49,10 @@ class CollectionsPage extends ConsumerWidget {
       physics: const NeverScrollableScrollPhysics(),
       overlay: overlay,
       slivers: [
-        const SliverPadding(
-          padding: EdgeInsets.fromLTRB(36, 32, 36, 0),
-          sliver: SliverToBoxAdapter(child: CollectionsHeader()),
-        ),
         PinnedSearchFilterAppBar(
-          search: selectionMode
+          title: const CollectionsHeader(),
+          searchActive: query.isNotEmpty,
+          selection: selectionMode
               ? SelectAllStrip(
                   selected: allVisibleSelected,
                   onTap: () => _toggleVisibleSelections(
@@ -64,29 +62,24 @@ class CollectionsPage extends ConsumerWidget {
                   ),
                   onCancel: () => _exitSelectionMode(ref),
                 )
-              : FeedSearchStrip(
-                  onChanged: (value) {
-                    ref
-                        .read(collectionSearchQueryProvider.notifier)
-                        .update(value);
-                  },
-                ),
+              : null,
+          search: (context, focusNode) => FeedSearchStrip(
+            focusNode: focusNode,
+            query: query,
+            onChanged: (value) {
+              ref.read(collectionSearchQueryProvider.notifier).update(value);
+            },
+          ),
+          // Selection starts by holding a card.
           action: selectionMode
               ? null
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CollectionSortButton(
-                      selected: selectedSort,
-                      onSelected: (value) {
-                        ref
-                            .read(selectedCollectionSortProvider.notifier)
-                            .select(value);
-                      },
-                    ),
-                    const SizedBox(width: 8),
-                    _selectionButton(context, ref),
-                  ],
+              : CollectionSortButton(
+                  selected: selectedSort,
+                  onSelected: (value) {
+                    ref
+                        .read(selectedCollectionSortProvider.notifier)
+                        .select(value);
+                  },
                 ),
           filters: FeedFilterRail(
             filters: filters,
@@ -132,16 +125,6 @@ class CollectionsPage extends ConsumerWidget {
           ),
         ),
       ],
-    );
-  }
-
-  static Widget _selectionButton(BuildContext context, WidgetRef ref) {
-    return LibraryCircleButton(
-      onPressed: () {
-        ref.read(collectionSelectionModeProvider.notifier).enable();
-      },
-      tooltip: linkVaultLocalizationsOf(context).selectMultiple,
-      icon: Icons.checklist_rounded,
     );
   }
 

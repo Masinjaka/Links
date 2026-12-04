@@ -39,6 +39,7 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
   final _tags = <String>{};
   int? _selectedCollectionId;
   var _saving = false;
+  var _showUrlError = false;
   int? _hydratedLinkId;
 
   @override
@@ -82,6 +83,9 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
       tagController: _tagController,
       noteController: _noteController,
       urlDraft: urlDraft,
+      urlError: _showUrlError
+          ? linkVaultLocalizationsOf(context).pasteValidLink
+          : null,
       preview: livePreview,
       availableTags: availableTags,
       selectedTags: _tags,
@@ -95,6 +99,7 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
         collectionId: widget.collectionId,
       ),
       onUrlChanged: (value) {
+        if (_showUrlError) setState(() => _showUrlError = false);
         ref.read(addLinkUrlDraftProvider.notifier).update(value);
       },
       onAddTag: _handleAddTag,
@@ -146,21 +151,16 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
       await ref.read(addLinkRepositoryProvider).ensureTagExists(tag);
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(linkVaultLocalizationsOf(context).tagSaveFailed),
-        ),
-      );
+      final message = linkVaultLocalizationsOf(context).tagSaveFailed;
+      final snackBar = SnackBar(content: Text(message));
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
     }
   }
 
   Future<void> _save() async {
+    // Shown under the field: a snackbar would be hidden behind the sheet.
     if (bookmarkUrlError(_urlController.text) != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(linkVaultLocalizationsOf(context).pasteValidLink),
-        ),
-      );
+      setState(() => _showUrlError = true);
       return;
     }
     setState(() => _saving = true);

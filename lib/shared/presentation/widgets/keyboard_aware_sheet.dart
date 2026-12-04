@@ -7,6 +7,7 @@ Future<T?> showKeyboardAwareSheet<T>({
   required WidgetBuilder builder,
   required Color barrierColor,
   bool showHandle = true,
+  Color? handleColor,
 }) => showModalBottomSheet<T>(
   context: context,
   useRootNavigator: true,
@@ -20,6 +21,7 @@ Future<T?> showKeyboardAwareSheet<T>({
       removeBottom: true,
       child: SheetPullToDismiss(
         showHandle: showHandle,
+        handleColor: handleColor,
         child: Builder(builder: builder),
       ),
     ),

@@ -8,8 +8,8 @@ void main() {
     final theme = LinkVaultTheme.light(const Color(0xFFFF6262));
 
     expect(theme.textTheme.bodyLarge?.fontSize, 16);
-    expect(theme.textTheme.bodyMedium?.fontSize, 15);
-    expect(theme.textTheme.bodySmall?.fontSize, 12);
+    expect(theme.textTheme.bodyMedium?.fontSize, 14);
+    expect(theme.textTheme.bodySmall?.fontSize, 13);
     expect(
       theme.inputDecorationTheme.hintStyle?.fontSize,
       theme.textTheme.bodyLarge?.fontSize,

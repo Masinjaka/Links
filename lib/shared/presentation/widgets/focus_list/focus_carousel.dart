@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/dominant_color_cache.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_backdrop.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_layout.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_scroll.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_item_state.dart';
 
 /// Builds one item from where it currently is in the carousel.
@@ -38,34 +39,20 @@ class _FocusCarouselState extends State<FocusCarousel> {
   /// Space between neighbouring cards.
   static const _gap = 8.0;
 
-  final _controller = CarouselController();
+  final _scroll = FocusCarouselScroll();
   final _colorsResolved = ValueNotifier(0);
   final _requested = <String>{};
-  late final _changes = Listenable.merge([_controller, _colorsResolved]);
-  FocusCarouselLayout? _layout;
+  late final _changes = Listenable.merge([_scroll.ticks, _colorsResolved]);
 
   @override
   void dispose() {
-    _controller.dispose();
+    _scroll.dispose();
     _colorsResolved.dispose();
     super.dispose();
   }
 
-  void _focus(int index) {
-    final instant = MediaQuery.disableAnimationsOf(context);
-    _controller.animateToItem(
-      index,
-      duration: instant ? Duration.zero : const Duration(milliseconds: 320),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
-  /// Index in the centred slot, fractional while scrolling. The carousel
-  /// moves one item per first-slot extent.
-  double get _position {
-    final first = _layout?.weights.firstOrNull ?? 0;
-    if (!_controller.hasClients || first <= 0) return 0;
-    return _controller.offset / first;
+  void _rebuild() {
+    if (mounted) setState(() {});
   }
 
   Color? _colorOf(int index) {
@@ -81,21 +68,22 @@ class _FocusCarouselState extends State<FocusCarousel> {
   }
 
   FocusItemState _stateOf(int index, double extent, FocusCarouselLayout at) {
-    // Positive: the focused item is below this one.
-    final distance = _position - index;
-    final near = distance.abs() < 2 && distance != 0;
-    final reflection = near ? 1 - (distance.abs() - 1).abs() : 0.0;
+    // Negative: this item is below the focused one. Only the item right
+    // under the focused card takes on its colour.
+    final distance = _scroll.position - index;
+    final below = distance < 0 && distance > -2;
+    final reflection = below ? 1 - (distance.abs() - 1).abs() : 0.0;
     final focus = at.focusOf(extent);
     return FocusItemState(
       focus: focus,
       shrink: at.shrinkOf(extent),
-      onFocus: () => _focus(index),
+      onFocus: () => _scroll.focus(
+        index,
+        instant: MediaQuery.disableAnimationsOf(context),
+      ),
       accent: focus > 0 ? _colorOf(index) : null,
       reflection: reflection,
-      reflectionColor: reflection > 0
-          ? _colorOf(distance > 0 ? index + 1 : index - 1)
-          : null,
-      reflectionFromBelow: distance > 0,
+      reflectionColor: reflection > 0 ? _colorOf(index - 1) : null,
     );
   }
 
@@ -104,17 +92,17 @@ class _FocusCarouselState extends State<FocusCarousel> {
     final obscured = MediaQuery.paddingOf(context).bottom;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final layout = _layout = FocusCarouselLayout(
+        final layout = FocusCarouselLayout(
           height: constraints.maxHeight,
           obscuredBottom: obscured,
         );
         final carousel = CarouselView.weightedBuilder(
-          controller: _controller,
+          controller: _scroll.controller,
           scrollDirection: Axis.vertical,
           itemSnapping: true,
           enableSplash: false,
           consumeMaxWeight: true,
-          flexWeights: layout.weights,
+          flexWeights: _scroll.weightsOf(layout, _rebuild),
           backgroundColor: Colors.transparent,
           elevation: 0,
           shape: const RoundedRectangleBorder(),
@@ -144,7 +132,7 @@ class _FocusCarouselState extends State<FocusCarousel> {
         return ListenableBuilder(
           listenable: _changes,
           builder: (context, child) => FocusCarouselBackdrop(
-            color: _colorOf(_position.round()),
+            color: _colorOf(_scroll.position.round()),
             obscuredBottom: obscured,
             child: child!,
           ),

@@ -40,7 +40,7 @@ class LinkOptionsSheet extends StatelessWidget {
           Text(
             strings.options,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
+              fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
           ),

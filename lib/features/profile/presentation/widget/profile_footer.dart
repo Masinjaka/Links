@@ -24,7 +24,7 @@ class ProfileFooter extends StatelessWidget {
             version,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: LinkVaultColors.secondary,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ),

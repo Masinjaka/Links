@@ -49,7 +49,7 @@ class CollectionIconSelector extends StatelessWidget {
                       linkVaultLocalizationsOf(context).currentIcon,
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: LinkVaultColors.secondary,
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                     ),
                     const SizedBox(height: 10),

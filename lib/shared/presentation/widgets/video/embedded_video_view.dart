@@ -8,11 +8,21 @@ import 'package:linkvault/core/video/video_source.dart';
 
 /// Plays a YouTube or Vimeo video inline through the provider's embed
 /// player. The iframe is hosted in a small page with an origin, because
-/// providers refuse embeds that arrive without a referrer.
+/// providers refuse embeds that arrive without a referrer. [muted] starts
+/// it silent (autoplay); the provider's own controls turn the sound on.
 class EmbeddedVideoView extends StatefulWidget {
-  const EmbeddedVideoView({super.key, required this.source});
+  const EmbeddedVideoView({
+    super.key,
+    required this.source,
+    this.muted = false,
+    this.placeholder,
+  });
 
   final VideoSource source;
+  final bool muted;
+
+  /// Shown over the player until its page has loaded.
+  final Widget? placeholder;
 
   @override
   State<EmbeddedVideoView> createState() => _EmbeddedVideoViewState();
@@ -33,6 +43,11 @@ class _EmbeddedVideoViewState extends State<EmbeddedVideoView> {
       queryParameters: {
         ...widget.source.playerUri.queryParameters,
         'autoplay': '1',
+        if (widget.muted)
+          ...switch (widget.source.kind) {
+            VideoSourceKind.vimeo => const {'muted': '1', 'loop': '1'},
+            _ => const {'mute': '1'},
+          },
       },
     );
     return WebViewController.fromPlatformCreationParams(params)
@@ -78,12 +93,13 @@ class _EmbeddedVideoViewState extends State<EmbeddedVideoView> {
       children: [
         WebViewWidget(controller: _controller),
         if (_loading)
-          const Center(
-            child: CircularProgressIndicator(
-              strokeWidth: 2.5,
-              color: Colors.white,
-            ),
-          ),
+          widget.placeholder ??
+              const Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: Colors.white,
+                ),
+              ),
       ],
     );
   }

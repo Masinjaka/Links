@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/core/database/app_database.dart';
+import 'package:linkvault/features/add_link/domain/tag_name_normalizer.dart';
+import 'package:linkvault/features/add_link/presentation/widget/add_link_tags_sheet.dart';
+import 'package:linkvault/features/add_link/provider/add_link_providers.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/formatters/display_text.dart';
-import 'package:linkvault/shared/presentation/widgets/library_pill_text_field.dart';
+import 'package:linkvault/shared/presentation/widgets/frosted_pill.dart';
 
-/// Tags edited in place: each chip removes itself, and the field below
-/// adds a tag on submit.
-class LinkDetailsTagEditor extends StatefulWidget {
+/// The link's tags as frosted chips (tap one to remove it), then "Add tags",
+/// which opens the same tag picker as the New link sheet; changes save at
+/// once.
+class LinkDetailsTagEditor extends ConsumerStatefulWidget {
   const LinkDetailsTagEditor({
     super.key,
     required this.tags,
@@ -21,10 +26,11 @@ class LinkDetailsTagEditor extends StatefulWidget {
   final Future<void> Function(String tag) onRemove;
 
   @override
-  State<LinkDetailsTagEditor> createState() => _LinkDetailsTagEditorState();
+  ConsumerState<LinkDetailsTagEditor> createState() =>
+      _LinkDetailsTagEditorState();
 }
 
-class _LinkDetailsTagEditorState extends State<LinkDetailsTagEditor> {
+class _LinkDetailsTagEditorState extends ConsumerState<LinkDetailsTagEditor> {
   final _controller = TextEditingController();
 
   @override
@@ -33,51 +39,52 @@ class _LinkDetailsTagEditorState extends State<LinkDetailsTagEditor> {
     super.dispose();
   }
 
-  void _submit(String value) {
-    if (value.trim().isEmpty) return;
-    _controller.clear();
-    widget.onAdd(value);
+  void _pick(List<String> saved) {
+    // What the link has while the picker is open (it toggles both ways).
+    final current = {for (final tag in widget.tags) tag.name};
+    showAddLinkTagsSheet(
+      context: context,
+      availableTags: {...suggestedLinkTags, ...saved, ...current}.toList(),
+      selectedTags: {...current},
+      controller: _controller,
+      onAdd: (tag) {
+        current.add(tag);
+        widget.onAdd(tag);
+      },
+      onToggle: (tag) {
+        if (current.remove(tag)) {
+          widget.onRemove(tag);
+        } else {
+          current.add(tag);
+          widget.onAdd(tag);
+        }
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final text = linkVaultLocalizationsOf(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final strings = linkVaultLocalizationsOf(context);
+    final textTheme = Theme.of(context).textTheme;
+    final saved = ref.watch(addLinkAvailableTagsProvider).value ?? const [];
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        Text(
-          text.tags,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        if (widget.tags.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [for (final tag in widget.tags) _chip(context, tag)],
-          ),
-        ],
-        const SizedBox(height: 12),
-        LibraryPillTextField(
-          controller: _controller,
-          fieldKey: const Key('link-details-tag-field'),
-          hintText: text.addTagHint,
-          textInputAction: TextInputAction.done,
-          autocorrect: false,
-          onSubmitted: _submit,
-          trailing: IconButton(
-            key: const Key('link-details-add-tag'),
-            tooltip: text.addTagHint,
-            visualDensity: VisualDensity.compact,
-            onPressed: () => _submit(_controller.text),
-            icon: Icon(
-              Icons.add_rounded,
-              size: 20,
-              color: LinkVaultThemeTokens.primary(context),
-            ),
+        for (final tag in widget.tags) _chip(context, tag),
+        FrostedPill(
+          key: const Key('link-details-add-tag'),
+          height: 32,
+          strength: .6,
+          padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+          onTap: () => _pick(saved),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.add_rounded, size: 16),
+              const SizedBox(width: 4),
+              Text(strings.addTags, style: textTheme.labelMedium),
+            ],
           ),
         ),
       ],
@@ -85,35 +92,28 @@ class _LinkDetailsTagEditorState extends State<LinkDetailsTagEditor> {
   }
 
   Widget _chip(BuildContext context, Tag tag) {
-    final onInk = LinkVaultThemeTokens.onInk(context);
-    final label = tag.name.sentenceDisplayText;
-    return Material(
-      color: LinkVaultThemeTokens.ink(context),
-      shape: const StadiumBorder(),
-      child: InkWell(
+    final label = tag.name.lowerDisplayText;
+    return Semantics(
+      button: true,
+      label: linkVaultLocalizationsOf(context).removeTag(label),
+      excludeSemantics: true,
+      child: FrostedPill(
         key: ValueKey('link-details-remove-tag-${tag.name}'),
-        customBorder: const StadiumBorder(),
+        height: 32,
+        strength: 1.5,
+        padding: const EdgeInsets.fromLTRB(12, 0, 9, 0),
         onTap: () => widget.onRemove(tag.name),
-        child: Semantics(
-          button: true,
-          label: linkVaultLocalizationsOf(context).removeTag(label),
-          excludeSemantics: true,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 7, 10, 7),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelSmall?.copyWith(color: onInk, fontSize: 12),
-                ),
-                const SizedBox(width: 6),
-                Icon(Icons.close_rounded, size: 14, color: onInk),
-              ],
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('#$label', style: Theme.of(context).textTheme.labelMedium),
+            const SizedBox(width: 5),
+            Icon(
+              Icons.close_rounded,
+              size: 14,
+              color: LinkVaultThemeTokens.secondaryInk(context),
             ),
-          ),
+          ],
         ),
       ),
     );

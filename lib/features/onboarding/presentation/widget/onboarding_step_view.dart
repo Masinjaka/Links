@@ -55,7 +55,7 @@ class OnboardingStepView extends StatelessWidget {
                     ),
                     child: Text(
                       step.stepNumber,
-                      style: textTheme.headlineMedium?.copyWith(fontSize: 26),
+                      style: textTheme.headlineMedium?.copyWith(fontSize: 24),
                     ),
                   ),
                 ),
@@ -82,7 +82,7 @@ class OnboardingStepView extends StatelessWidget {
           description,
           style: textTheme.bodyLarge?.copyWith(
             color: LinkVaultColors.secondary,
-            fontSize: 15,
+            fontSize: 16,
           ),
         ),
         if (step.showPlatforms) ...[
@@ -92,7 +92,7 @@ class OnboardingStepView extends StatelessWidget {
               strings.supportedPlatforms,
               style: textTheme.labelLarge?.copyWith(
                 color: LinkVaultColors.secondary,
-                fontSize: 13,
+                fontSize: 14,
               ),
             ),
           ),

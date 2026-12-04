@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Type scale modelled on Spotify's: 32 page titles, 24 screen titles,
+/// 18 sheet and card titles, 16 primary text, 14 secondary text, 12
+/// metadata and 11 for the smallest labels.
 TextTheme buildLinkVaultTextTheme({
   required Color ink,
   required Color secondary,
@@ -9,44 +12,58 @@ TextTheme buildLinkVaultTextTheme({
   return TextTheme(
     displayLarge: TextStyle(
       fontFamily: displayFamily,
-      fontSize: 44,
-      fontWeight: FontWeight.w500,
+      fontSize: 32,
+      fontWeight: FontWeight.w700,
       height: 1,
       color: ink,
     ),
     displayMedium: TextStyle(
       fontFamily: displayFamily,
-      fontSize: 40,
-      fontWeight: FontWeight.w600,
+      fontSize: 28,
+      fontWeight: FontWeight.w500,
       height: 1,
       color: ink,
     ),
     headlineLarge: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 30,
-      fontWeight: FontWeight.w700,
-      height: 1,
-      color: ink,
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: bodyFamily,
-      fontSize: 20,
+      fontSize: 24,
       fontWeight: FontWeight.w700,
       height: 1.1,
       color: ink,
     ),
+    headlineMedium: TextStyle(
+      fontFamily: bodyFamily,
+      fontSize: 22,
+      fontWeight: FontWeight.w700,
+      height: 1.15,
+      color: ink,
+    ),
+    headlineSmall: TextStyle(
+      fontFamily: bodyFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w700,
+      height: 1.2,
+      color: ink,
+    ),
     titleLarge: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
+      fontSize: 18,
+      fontWeight: FontWeight.w700,
       height: 1.2,
       color: ink,
     ),
     titleMedium: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 15,
+      fontSize: 16,
       fontWeight: FontWeight.w700,
-      height: 1.2,
+      height: 1.25,
+      color: ink,
+    ),
+    titleSmall: TextStyle(
+      fontFamily: bodyFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      height: 1.25,
       color: ink,
     ),
     bodyLarge: TextStyle(
@@ -58,14 +75,14 @@ TextTheme buildLinkVaultTextTheme({
     ),
     bodyMedium: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: FontWeight.w400,
-      height: 1.4,
+      height: 1.45,
       color: ink,
     ),
     bodySmall: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: FontWeight.w400,
       height: 1.4,
       color: secondary,
@@ -86,7 +103,7 @@ TextTheme buildLinkVaultTextTheme({
     ),
     labelSmall: TextStyle(
       fontFamily: bodyFamily,
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: FontWeight.w600,
       height: 1.1,
       color: ink,

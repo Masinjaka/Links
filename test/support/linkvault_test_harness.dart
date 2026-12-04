@@ -25,6 +25,7 @@ import 'package:linkvault/features/onboarding/provider/onboarding_providers.dart
 import 'package:linkvault/features/onboarding/repository/onboarding_repository.dart';
 import 'package:linkvault/features/profile/provider/profile_providers.dart';
 import 'package:linkvault/features/profile/repository/profile_repository.dart';
+import 'package:linkvault/features/settings/domain/library_summary.dart';
 import 'package:linkvault/features/settings/provider/settings_providers.dart';
 import 'package:linkvault/features/settings/repository/app_preference_store.dart';
 import 'package:linkvault/features/settings/repository/managed_tag.dart';

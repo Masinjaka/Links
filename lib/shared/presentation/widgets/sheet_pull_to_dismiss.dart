@@ -10,6 +10,7 @@ class SheetPullToDismiss extends StatefulWidget {
     super.key,
     required this.child,
     this.showHandle = true,
+    this.handleColor,
   });
 
   final Widget child;
@@ -17,6 +18,9 @@ class SheetPullToDismiss extends StatefulWidget {
   /// Draws the grab handle over the top of [child]. Sheets that already
   /// lay out their own handle turn this off.
   final bool showHandle;
+
+  /// Colour of the grab handle (the surface colour when null).
+  final Color? handleColor;
 
   @override
   State<SheetPullToDismiss> createState() => _SheetPullToDismissState();
@@ -75,9 +79,9 @@ class _SheetPullToDismissState extends State<SheetPullToDismiss> {
           height: 24,
           child: Listener(
             behavior: HitTestBehavior.opaque,
-            child: const Align(
-              alignment: Alignment(0, -.1),
-              child: SheetGrabHandle(),
+            child: Align(
+              alignment: const Alignment(0, -.1),
+              child: SheetGrabHandle(color: widget.handleColor),
             ),
           ),
         ),

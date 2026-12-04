@@ -113,4 +113,11 @@ final class _FakeSystemDataRepository
 
   @override
   Future<void> updateStoragePercent(double value) async {}
+
+  @override
+  Stream<LibrarySummary> watchLibrarySummary() {
+    return Stream.value(
+      const LibrarySummary(links: 12, collections: 3, tags: 4, archived: 2),
+    );
+  }
 }

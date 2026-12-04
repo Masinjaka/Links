@@ -31,13 +31,20 @@ void main() {
   testWidgets('a tag typed in the sheet is saved on submit', (tester) async {
     await _openFirstLink(tester);
 
-    final field = find.byKey(const Key('link-details-tag-field'));
-    await tester.ensureVisible(field);
+    final addTags = find.byKey(const Key('link-details-add-tag'));
+    await tester.ensureVisible(addTags);
+    await tester.tap(addTags);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('add-link-tags-sheet')), findsOneWidget);
+
+    final field = find.byKey(const Key('add-link-tag-text-field'));
     await tester.enterText(field, 'reading list');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
     expect(lastUpdatedLinkDraft?.tags, contains('READING_LIST'));
+    await tester.tap(find.byKey(const Key('add-link-tags-done')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('link-details-sheet-surface')), findsOneWidget);
   });
 
@@ -64,7 +71,7 @@ void main() {
     expect(lastUpdatedLinkDraft?.tags, isNot(contains(tag)));
   });
 
-  testWidgets('options moved onto the picture and no longer offer Edit', (
+  testWidgets('options sit with the quick actions and no longer offer Edit', (
     tester,
   ) async {
     await _openFirstLink(tester);

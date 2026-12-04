@@ -12,10 +12,8 @@ import 'package:linkvault/features/feed/presentation/widgets/feed_sort_button.da
 import 'package:linkvault/features/feed/presentation/widgets/feed_selection_overlay.dart';
 import 'package:linkvault/features/feed/provider/feed_providers.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
-import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/widgets/pinned_search_filter_app_bar.dart';
 import 'package:linkvault/shared/presentation/widgets/select_all_strip.dart';
-import 'package:linkvault/shared/presentation/widgets/library_circle_button.dart';
 import 'package:linkvault/shared/presentation/widgets/velocity_sliver_page.dart';
 
 class FeedPage extends ConsumerWidget {
@@ -29,6 +27,7 @@ class FeedPage extends ConsumerWidget {
         ref.watch(feedFiltersProvider).value ?? const [allAssetsFilter];
     final selectedFilter = ref.watch(selectedFeedFilterProvider);
     final selectedSort = ref.watch(selectedFeedSortProvider);
+    final query = ref.watch(feedSearchQueryProvider);
     final selectionMode = ref.watch(feedSelectionModeProvider);
     final selectedIds = ref.watch(selectedFeedLinkIdsProvider);
     final visibleIds = visibleLinks
@@ -61,12 +60,10 @@ class FeedPage extends ConsumerWidget {
       physics: const NeverScrollableScrollPhysics(),
       overlay: overlay,
       slivers: [
-        const SliverPadding(
-          padding: EdgeInsets.fromLTRB(36, 32, 36, 0),
-          sliver: SliverToBoxAdapter(child: FeedHeader()),
-        ),
         PinnedSearchFilterAppBar(
-          search: selectionMode
+          title: const FeedHeader(),
+          searchActive: query.isNotEmpty,
+          selection: selectionMode
               ? SelectAllStrip(
                   selected: allVisibleSelected,
                   onTap: () => _toggleVisibleSelections(
@@ -76,33 +73,22 @@ class FeedPage extends ConsumerWidget {
                   ),
                   onCancel: () => _exitSelectionMode(ref),
                 )
-              : FeedSearchStrip(
-                  onChanged: (value) {
-                    ref.read(feedSearchQueryProvider.notifier).update(value);
-                  },
-                ),
+              : null,
+          search: (context, focusNode) => FeedSearchStrip(
+            focusNode: focusNode,
+            query: query,
+            onChanged: (value) {
+              ref.read(feedSearchQueryProvider.notifier).update(value);
+            },
+          ),
+          // Selection starts by holding a card.
           action: selectionMode
               ? null
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FeedSortButton(
-                      selected: selectedSort,
-                      onSelected: (value) {
-                        ref
-                            .read(selectedFeedSortProvider.notifier)
-                            .select(value);
-                      },
-                    ),
-                    const SizedBox(width: 8),
-                    LibraryCircleButton(
-                      icon: Icons.checklist_rounded,
-                      tooltip: linkVaultLocalizationsOf(context).selectMultiple,
-                      onPressed: () {
-                        ref.read(feedSelectionModeProvider.notifier).enable();
-                      },
-                    ),
-                  ],
+              : FeedSortButton(
+                  selected: selectedSort,
+                  onSelected: (value) {
+                    ref.read(selectedFeedSortProvider.notifier).select(value);
+                  },
                 ),
           filters: FeedFilterRail(
             filters: filters,

@@ -12,6 +12,9 @@ import '../support/linkvault_test_harness.dart';
 
 void main() {
   testWidgets('add-link form and tag sheet render in French', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final urlController = TextEditingController();
     final tagController = TextEditingController();
     final noteController = TextEditingController();
@@ -28,8 +31,8 @@ void main() {
           urlController: urlController,
           tagController: tagController,
           noteController: noteController,
-          urlDraft: '',
-          preview: const AsyncLoading(),
+          urlDraft: 'example.com',
+          preview: const AsyncData(null),
           availableTags: const ['DESIGN'],
           selectedTags: const {},
           collections: const [],
@@ -46,12 +49,19 @@ void main() {
 
     expect(find.text('NOUVEAU LIEN'), findsOneWidget);
     expect(find.text('Ajouter un lien'), findsOneWidget);
-    expect(find.text('Collection'), findsOneWidget);
-    expect(find.text('Note'), findsOneWidget);
+    expect(find.text('Aucune collection'), findsOneWidget);
+    expect(find.text('Ajouter une note'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('add-link-new-tag-button')));
     await tester.pumpAndSettle();
-    expect(find.text('Ajouter des étiquettes'), findsOneWidget);
+    final tagSheet = find.byKey(const Key('add-link-tags-sheet'));
+    expect(
+      find.descendant(
+        of: tagSheet,
+        matching: find.text('Ajouter des étiquettes'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Terminé'), findsOneWidget);
     expect(find.text('Rechercher ou ajouter une étiquette'), findsOneWidget);
   });

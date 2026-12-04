@@ -3,6 +3,7 @@ import 'package:linkvault/features/cloud_sync/repository/appwrite_auth_repositor
 
 class FakeCloudAuthRepository implements AppwriteAuthRepository {
   String accountId = 'owner';
+  String email = 'reader@example.com';
   bool verified = true;
   int messages = 0;
   bool offline = false;
@@ -14,6 +15,7 @@ class FakeCloudAuthRepository implements AppwriteAuthRepository {
     if (signedOut) return null;
     return models.User.fromMap({
       r'$id': accountId,
+      'email': email,
       'emailVerification': verified,
       'prefs': <String, dynamic>{},
     });

@@ -16,18 +16,10 @@ void main() {
         home: Scaffold(
           body: CustomScrollView(
             slivers: [
-              const SliverPadding(
-                padding: EdgeInsets.only(top: 32),
-                sliver: SliverToBoxAdapter(
-                  child: SizedBox(key: titleKey, height: 24),
-                ),
-              ),
               PinnedSearchFilterAppBar(
-                search: Container(
-                  key: searchKey,
-                  height: 44,
-                  color: Colors.white,
-                ),
+                title: const SizedBox(key: titleKey, width: 90, height: 44),
+                search: (context, focusNode) =>
+                    Container(key: searchKey, height: 44, color: Colors.white),
                 filters: Container(
                   key: filtersKey,
                   height: 30,
@@ -41,9 +33,10 @@ void main() {
       ),
     );
 
-    final titleBottom = tester.getBottomLeft(find.byKey(titleKey)).dy;
-    final searchTop = tester.getTopLeft(find.byKey(searchKey)).dy;
-    expect(searchTop - titleBottom, 28);
+    final title = tester.getRect(find.byKey(titleKey));
+    final search = tester.getRect(find.byKey(searchKey));
+    expect(search.center.dy, closeTo(title.center.dy, .1));
+    expect(search.left, greaterThan(title.right));
     expect(
       tester
           .widget<BackdropFilter>(

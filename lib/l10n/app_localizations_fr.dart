@@ -305,8 +305,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le lien peut toujours être enregistré. Les métadonnées seront récupérées à nouveau.';
 
   @override
-  String get pasteValidLink =>
-      'Collez un lien valide pour récupérer les métadonnées.';
+  String get pasteValidLink => 'Saisissez un lien complet, par ex. example.com';
 
   @override
   String get linkAlreadySaved => 'Lien déjà enregistré';
@@ -903,4 +902,101 @@ class AppLocalizationsFr extends AppLocalizations {
   String removeTag(String tag) {
     return 'Retirer l’étiquette $tag';
   }
+
+  @override
+  String get noMatchingLinks => 'Aucun lien ne correspond.';
+
+  @override
+  String get tryAnotherSearch =>
+      'Essayez une autre recherche ou un autre filtre.';
+
+  @override
+  String get clearFilters => 'Effacer les filtres';
+
+  @override
+  String get clearSearch => 'Effacer la recherche';
+
+  @override
+  String get pasteLinkTitle => 'Collez un lien';
+
+  @override
+  String get pasteLinkHint =>
+      'Il devient une carte ici, à ses propres couleurs.';
+
+  @override
+  String get paste => 'Coller';
+
+  @override
+  String get pasteOrTypeLink => 'Collez ou saisissez un lien';
+
+  @override
+  String get nothingToPaste => 'Aucun lien à coller';
+
+  @override
+  String get change => 'Changer';
+
+  @override
+  String get editLinkAddress => 'Modifier l’adresse';
+
+  @override
+  String get nameYourCollection => 'Nommez votre collection';
+
+  @override
+  String get tag => 'Étiquette';
+
+  @override
+  String get addLinksTitle => 'Ajouter des liens';
+
+  @override
+  String pickedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count choisis',
+      one: '1 choisi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moreIcons => 'Plus d’icônes';
+
+  @override
+  String get videoSoundOn => 'Activer le son';
+
+  @override
+  String get videoSoundOff => 'Couper le son';
+
+  @override
+  String get collectionViewBoard => 'Afficher en tableau';
+
+  @override
+  String get collectionViewList => 'Afficher en liste';
+
+  @override
+  String get yourLibrary => 'Votre bibliothèque';
+
+  @override
+  String inCollections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dans $count collections',
+      one: 'dans 1 collection',
+      zero: 'dans aucune collection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notBackedUp => 'Pas sauvegardé';
+
+  @override
+  String get onlyOnThisPhone => 'Uniquement sur ce téléphone';
+
+  @override
+  String get backedUp => 'Sauvegardé';
+
+  @override
+  String get moveLinks => 'Transférer les liens';
 }

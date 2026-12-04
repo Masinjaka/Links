@@ -151,7 +151,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPageTitle.
   ///
   /// In en, this message translates to:
-  /// **'SETTING'**
+  /// **'SETTINGS'**
   String get settingsPageTitle;
 
   /// No description provided for @search.
@@ -655,7 +655,7 @@ abstract class AppLocalizations {
   /// No description provided for @metadataFetching.
   ///
   /// In en, this message translates to:
-  /// **'FETCHING_METADATA...'**
+  /// **'Fetching details…'**
   String get metadataFetching;
 
   /// No description provided for @pinLinkTooltip.
@@ -685,7 +685,7 @@ abstract class AppLocalizations {
   /// No description provided for @pasteValidLink.
   ///
   /// In en, this message translates to:
-  /// **'Paste a valid link to fetch metadata.'**
+  /// **'Enter a full link, like example.com'**
   String get pasteValidLink;
 
   /// No description provided for @linkAlreadySaved.
@@ -1587,6 +1587,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove tag {tag}'**
   String removeTag(String tag);
+
+  /// No description provided for @noMatchingLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'No links match.'**
+  String get noMatchingLinks;
+
+  /// No description provided for @tryAnotherSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or filter.'**
+  String get tryAnotherSearch;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @pasteLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a link'**
+  String get pasteLinkTitle;
+
+  /// No description provided for @pasteLinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It turns into a card here, in its own colours.'**
+  String get pasteLinkHint;
+
+  /// No description provided for @paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get paste;
+
+  /// No description provided for @pasteOrTypeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type a link'**
+  String get pasteOrTypeLink;
+
+  /// No description provided for @nothingToPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'No link to paste'**
+  String get nothingToPaste;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @editLinkAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit address'**
+  String get editLinkAddress;
+
+  /// No description provided for @nameYourCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your collection'**
+  String get nameYourCollection;
+
+  /// No description provided for @tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get tag;
+
+  /// No description provided for @addLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add links'**
+  String get addLinksTitle;
+
+  /// No description provided for @pickedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} picked'**
+  String pickedCount(int count);
+
+  /// No description provided for @moreIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'More icons'**
+  String get moreIcons;
+
+  /// No description provided for @videoSoundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound on'**
+  String get videoSoundOn;
+
+  /// No description provided for @videoSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound off'**
+  String get videoSoundOff;
+
+  /// No description provided for @collectionViewBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a board'**
+  String get collectionViewBoard;
+
+  /// No description provided for @collectionViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a list'**
+  String get collectionViewList;
+
+  /// No description provided for @yourLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library'**
+  String get yourLibrary;
+
+  /// No description provided for @inCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{in no collection} =1{in 1 collection} other{in {count} collections}}'**
+  String inCollections(int count);
+
+  /// No description provided for @notBackedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up'**
+  String get notBackedUp;
+
+  /// No description provided for @onlyOnThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this phone'**
+  String get onlyOnThisPhone;
+
+  /// No description provided for @backedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up'**
+  String get backedUp;
+
+  /// No description provided for @moveLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Move links'**
+  String get moveLinks;
 }
 
 class _AppLocalizationsDelegate

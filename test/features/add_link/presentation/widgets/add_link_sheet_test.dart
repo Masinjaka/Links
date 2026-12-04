@@ -20,8 +20,10 @@ void main() {
     expect(find.byKey(const Key('add-link-sheet-surface')), findsOneWidget);
     expect(find.text('NEW LINK'), findsOneWidget);
     expect(find.byTooltip('Close'), findsNothing);
-    expect(find.text('Collection'), findsOneWidget);
-    expect(find.text('Tags'), findsOneWidget);
+    // Before there's a link, the sheet only asks for one.
+    expect(find.byKey(const Key('add-link-paste-card')), findsOneWidget);
+    expect(find.text('Paste a link'), findsOneWidget);
+    expect(find.byKey(const Key('add-link-collection-selector')), findsNothing);
   });
 
   testWidgets('sheet starts below the iPhone top safe area', (tester) async {
@@ -50,6 +52,7 @@ void main() {
 
     await tester.tap(find.byType(PrimaryAddButton));
     await tester.pumpAndSettle();
+    await _enterLink(tester);
     await tester.tap(find.byKey(const Key('add-link-collection-selector')));
     await tester.pumpAndSettle();
 
@@ -75,6 +78,7 @@ void main() {
 
     await tester.tap(find.byType(PrimaryAddButton));
     await tester.pumpAndSettle();
+    await _enterLink(tester);
     await tester.tap(find.byKey(const Key('add-link-collection-selector')));
     await tester.pumpAndSettle();
 
@@ -97,14 +101,19 @@ void main() {
     await tester.tap(find.byKey(const Key('save-collection-button')));
     await tester.pumpAndSettle();
 
-    await tester.enterText(
-      find.byKey(const Key('add-link-url-text-field')),
-      'https://example.com/article',
-    );
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Add link'));
     await tester.pumpAndSettle();
 
     expect(lastCreatedLinkDraft?.collectionIds, [1]);
   });
+}
+
+Future<void> _enterLink(WidgetTester tester) async {
+  await tester.enterText(
+    find.byKey(const Key('add-link-url-text-field')),
+    'https://example.com/article',
+  );
+  await tester.pump(const Duration(milliseconds: 400));
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
 }

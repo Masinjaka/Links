@@ -95,7 +95,7 @@ class _AddLinkTagsSheetState extends State<AddLinkTagsSheet> {
                 Text(
                   linkVaultLocalizationsOf(context).addTags,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontSize: 20,
+                    fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

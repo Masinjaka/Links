@@ -14,7 +14,7 @@ class LinkDetailsOpenButton extends StatelessWidget {
       key: const Key('link-details-open'),
       label: linkVaultLocalizationsOf(context).openLink,
       icon: Icons.open_in_new_rounded,
-      height: 46,
+      height: 52,
       expand: true,
       onPressed: onPressed,
     );

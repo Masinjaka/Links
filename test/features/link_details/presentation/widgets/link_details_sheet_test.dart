@@ -23,10 +23,19 @@ void main() {
     expect(find.text('LINK DETAILS'), findsNothing);
     expect(find.byKey(const Key('link-details-title-field')), findsOneWidget);
     expect(find.byKey(const Key('ai-summary-section')), findsOneWidget);
-    expect(find.text('Collection'), findsOneWidget);
-    expect(find.text('Note'), findsOneWidget);
-    expect(find.text('Tags'), findsOneWidget);
+    expect(find.byKey(const Key('link-details-domain')), findsOneWidget);
+    expect(find.byKey(const Key('link-details-collection')), findsOneWidget);
+    for (final action in ['favourite', 'pin', 'share', 'archive']) {
+      expect(
+        find.byKey(ValueKey('link-details-action-$action')),
+        findsOneWidget,
+      );
+    }
+    expect(find.byKey(const Key('link-details-add-tag')), findsOneWidget);
+    expect(find.text('NOTE'), findsOneWidget);
+    expect(find.byKey(const Key('link-details-note')), findsOneWidget);
     expect(find.text('Open link'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('three-dot action opens the link options sheet', (tester) async {

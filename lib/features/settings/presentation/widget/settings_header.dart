@@ -18,7 +18,7 @@ class SettingsHeader extends StatelessWidget {
               'settings',
               style: textTheme.titleLarge?.copyWith(
                 color: LinkVaultThemeTokens.ink(context),
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: FontWeight.w700,
               ),
             ),

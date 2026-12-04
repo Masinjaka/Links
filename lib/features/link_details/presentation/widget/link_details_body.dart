@@ -1,5 +1,8 @@
 part of 'link_details_widgets.dart';
 
+/// The saved page at a glance: [LinkDetailsHero] (picture or playing
+/// video), [LinkDetailsArticle] under it, and Open link pinned at the
+/// bottom, all over a wash of the picture's colour.
 class LinkDetailsBody extends ConsumerWidget {
   const LinkDetailsBody({
     super.key,
@@ -37,71 +40,59 @@ class LinkDetailsBody extends ConsumerWidget {
       collectionId: currentCollectionId,
     );
 
-    final content = Column(
-      children: [
-        Expanded(
-          child: ListView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(24, sheetMode ? 28 : 20, 24, 24),
-            children: [
-              // Sheets close by dragging down; only the page needs a header.
-              if (!sheetMode) ...[
-                LinkDetailsHeader(onClose: commands.navigateBack),
-                const SizedBox(height: 16),
-              ],
-              LinkDetailsSummaryCard(
-                link: link,
-                editor: editor,
-                onOpenExternally: commands.open,
-                onOptions: () => showLinkOptionsSheet(
-                  context: context,
-                  link: link.link,
-                  onSelected: commands.handleMenuAction,
-                ),
+    return DominantColorBuilder(
+      url: linkPreviewImageUrl(link),
+      builder: (context, wash) {
+        final content = Column(
+          children: [
+            Expanded(
+              child: ListView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: EdgeInsets.zero,
+                children: [
+                  LinkDetailsHero(
+                    link: link,
+                    onOpenExternally: commands.open,
+                    onBack: sheetMode ? null : commands.navigateBack,
+                  ),
+                  LinkDetailsArticle(
+                    link: link,
+                    editor: editor,
+                    wash: wash,
+                    collectionName: collectionName,
+                    collectionId: currentCollectionId,
+                    onAction: commands.handleMenuAction,
+                    onOptions: () => showLinkOptionsSheet(
+                      context: context,
+                      link: link.link,
+                      onSelected: commands.handleMenuAction,
+                    ),
+                    onSaveNote: commands.saveNote,
+                  ),
+                ],
               ),
-              const SizedBox(height: 14),
-              LinkDetailsCollectionPill(
-                collectionName: collectionName,
-                collectionId: currentCollectionId,
-                onSelected: editor.setCollection,
-              ),
-              const SizedBox(height: 18),
-              PersonalNoteEditor(
-                initialNote: link.link.note,
-                onSave: commands.saveNote,
-              ),
-              const SizedBox(height: 18),
-              LinkDetailsTagEditor(
-                tags: link.tags,
-                onAdd: editor.addTag,
-                onRemove: editor.removeTag,
-              ),
-            ],
-          ),
-        ),
-        SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(24, 10, 24, 14),
-          child: LinkDetailsOpenButton(onPressed: commands.open),
-        ),
-      ],
-    );
-
-    if (sheetMode) {
-      return Material(
-        key: const Key('link-details-sheet-surface'),
-        color: LinkVaultThemeTokens.background(context),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: content,
-      );
-    }
-
-    return Scaffold(
-      backgroundColor: LinkVaultThemeTokens.background(context),
-      body: SafeArea(bottom: false, child: content),
+            ),
+            SafeArea(
+              top: false,
+              minimum: const EdgeInsets.fromLTRB(24, 10, 24, 14),
+              child: LinkDetailsOpenButton(onPressed: commands.open),
+            ),
+          ],
+        );
+        if (sheetMode) {
+          return SpotlightSurface(
+            key: const Key('link-details-sheet-surface'),
+            wash: wash,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            child: content,
+          );
+        }
+        return Scaffold(
+          backgroundColor: LinkVaultThemeTokens.background(context),
+          body: SpotlightSurface(wash: wash, child: content),
+        );
+      },
     );
   }
 }

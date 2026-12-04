@@ -33,7 +33,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionsPageTitle => 'COLLECTIONS';
 
   @override
-  String get settingsPageTitle => 'SETTING';
+  String get settingsPageTitle => 'SETTINGS';
 
   @override
   String get search => 'Search';
@@ -289,7 +289,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkUrlHint => 'https://your link...';
 
   @override
-  String get metadataFetching => 'FETCHING_METADATA...';
+  String get metadataFetching => 'Fetching details…';
 
   @override
   String get pinLinkTooltip => 'pin link';
@@ -305,7 +305,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The link can still be saved. Metadata will be fetched again on save.';
 
   @override
-  String get pasteValidLink => 'Paste a valid link to fetch metadata.';
+  String get pasteValidLink => 'Enter a full link, like example.com';
 
   @override
   String get linkAlreadySaved => 'Link already saved';
@@ -900,4 +900,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String removeTag(String tag) {
     return 'Remove tag $tag';
   }
+
+  @override
+  String get noMatchingLinks => 'No links match.';
+
+  @override
+  String get tryAnotherSearch => 'Try another search or filter.';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get pasteLinkTitle => 'Paste a link';
+
+  @override
+  String get pasteLinkHint => 'It turns into a card here, in its own colours.';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get pasteOrTypeLink => 'Paste or type a link';
+
+  @override
+  String get nothingToPaste => 'No link to paste';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get editLinkAddress => 'Edit address';
+
+  @override
+  String get nameYourCollection => 'Name your collection';
+
+  @override
+  String get tag => 'Tag';
+
+  @override
+  String get addLinksTitle => 'Add links';
+
+  @override
+  String pickedCount(int count) {
+    return '$count picked';
+  }
+
+  @override
+  String get moreIcons => 'More icons';
+
+  @override
+  String get videoSoundOn => 'Turn sound on';
+
+  @override
+  String get videoSoundOff => 'Turn sound off';
+
+  @override
+  String get collectionViewBoard => 'Show as a board';
+
+  @override
+  String get collectionViewList => 'Show as a list';
+
+  @override
+  String get yourLibrary => 'Your library';
+
+  @override
+  String inCollections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count collections',
+      one: 'in 1 collection',
+      zero: 'in no collection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notBackedUp => 'Not backed up';
+
+  @override
+  String get onlyOnThisPhone => 'Only on this phone';
+
+  @override
+  String get backedUp => 'Backed up';
+
+  @override
+  String get moveLinks => 'Move links';
 }
