@@ -44,21 +44,18 @@ class _PersonalNoteEditorState extends State<PersonalNoteEditor> {
     final ink = Theme.of(context).colorScheme.onSurface;
     final textTheme = Theme.of(context).textTheme;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
-        color: ink.withValues(alpha: .08),
-        borderRadius: BorderRadius.circular(18),
+        color: ink.withValues(alpha: .06),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            linkVaultLocalizationsOf(context).note.toUpperCase(),
-            style: textTheme.labelSmall?.copyWith(
-              color: LinkVaultThemeTokens.secondaryInk(context, alpha: .7),
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: .6,
+            linkVaultLocalizationsOf(context).note,
+            style: textTheme.labelMedium?.copyWith(
+              color: LinkVaultThemeTokens.secondaryInk(context, alpha: .6),
             ),
           ),
           TextField(
@@ -68,7 +65,11 @@ class _PersonalNoteEditorState extends State<PersonalNoteEditor> {
             minLines: 1,
             maxLines: 6,
             cursorColor: ink,
-            style: textTheme.bodyMedium?.copyWith(color: ink, fontSize: 15),
+            style: textTheme.bodyMedium?.copyWith(
+              color: ink,
+              fontSize: 15,
+              height: 1.4,
+            ),
             onTapOutside: (_) {
               _focusNode.unfocus();
             },
@@ -77,9 +78,10 @@ class _PersonalNoteEditorState extends State<PersonalNoteEditor> {
               hintStyle: textTheme.bodyMedium?.copyWith(
                 color: LinkVaultThemeTokens.secondaryInk(context),
                 fontSize: 15,
+                height: 1.4,
               ),
               isCollapsed: true,
-              contentPadding: const EdgeInsets.only(top: 6),
+              contentPadding: const EdgeInsets.only(top: 4),
               border: InputBorder.none,
             ),
           ),

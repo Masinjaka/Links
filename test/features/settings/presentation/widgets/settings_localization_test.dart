@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:linkvault/features/settings/presentation/widgets/settings_appearance_section.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_appearance_group.dart';
 import 'package:linkvault/features/settings/provider/settings_providers.dart';
 import 'package:linkvault/l10n/app_localizations.dart';
 
@@ -23,14 +23,15 @@ void main() {
           locale: const Locale('fr'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const Scaffold(body: SettingsAppearanceSection()),
+          home: const Scaffold(body: SettingsAppearanceGroup()),
         ),
       ),
     );
 
-    expect(find.text('THÈME'), findsOneWidget);
-    expect(find.text('COULEUR D’ACCENT'), findsOneWidget);
-    expect(find.text('LANGUE'), findsOneWidget);
+    expect(find.text('APPARENCE'), findsOneWidget);
+    expect(find.text('Thème'), findsOneWidget);
+    expect(find.text('Accent'), findsOneWidget);
+    expect(find.text('Langue'), findsOneWidget);
     expect(find.text('Français'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

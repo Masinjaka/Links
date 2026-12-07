@@ -4,7 +4,7 @@ import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/shared/presentation/widgets/spotlight_surface.dart';
 
 /// Layout of the add sheets (and their full-page versions): scrolling
-/// content over a [SpotlightSurface] washed with [wash], and the main
+/// content over a plain [SpotlightSurface], and the main
 /// action pinned under it.
 class SpotlightFormScaffold extends StatelessWidget {
   const SpotlightFormScaffold({
@@ -12,16 +12,12 @@ class SpotlightFormScaffold extends StatelessWidget {
     required this.children,
     required this.bottomAction,
     this.sheetMode = false,
-    this.wash,
     this.surfaceKey,
   });
 
   final List<Widget> children;
   final Widget bottomAction;
   final bool sheetMode;
-
-  /// Colour of the picture being added; null shows the accent glow.
-  final Color? wash;
 
   /// Key of the sheet's surface (sheet mode only).
   final Key? surfaceKey;
@@ -50,7 +46,6 @@ class SpotlightFormScaffold extends StatelessWidget {
     if (sheetMode) {
       return SpotlightSurface(
         key: surfaceKey,
-        wash: wash,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         child: content,
       );
@@ -58,10 +53,7 @@ class SpotlightFormScaffold extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: LinkVaultThemeTokens.background(context),
-      body: SpotlightSurface(
-        wash: wash,
-        child: SafeArea(bottom: false, child: content),
-      ),
+      body: SpotlightSurface(child: SafeArea(bottom: false, child: content)),
     );
   }
 }

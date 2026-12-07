@@ -4,64 +4,46 @@ import 'package:linkvault/app/linkvault_theme.dart';
 
 import '../../../support/linkvault_test_harness.dart';
 
+Finder _inRow(String row, String text) =>
+    find.descendant(of: find.byKey(Key(row)), matching: find.text(text));
+
+Future<void> _scrollToErase(WidgetTester tester) {
+  return tester.scrollUntilVisible(
+    find.byKey(const Key('settings-erase-data-row')),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+}
+
 void main() {
-  testWidgets('settings lead with the library, then appearance and links', (
+  testWidgets('settings lead with the backup, then the library and looks', (
     tester,
   ) async {
     await tester.pumpLinkVault('/settings');
 
     expect(find.text('SETTINGS'), findsOneWidget);
-    expect(find.text('YOUR LIBRARY'), findsOneWidget);
-    final counts = tester.widget<Text>(
-      find.byKey(const Key('settings-library-counts')),
-    );
-    expect(counts.textSpan!.toPlainText(), '12 links  in 3 collections');
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('settings-tags-row')),
-        matching: find.text('4'),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('settings-archived-row')),
-        matching: find.text('2'),
-      ),
-      findsOneWidget,
-    );
     expect(find.text('Not backed up'), findsOneWidget);
     expect(find.text('Only on this phone'), findsOneWidget);
-    expect(find.text('THEME'), findsOneWidget);
-    expect(find.text('System'), findsOneWidget);
-    expect(find.text('Light'), findsOneWidget);
-    expect(find.text('Dark'), findsOneWidget);
-    expect(find.text('ACCENT COLOR'), findsOneWidget);
-    expect(find.text('LANGUAGE'), findsOneWidget);
-    expect(find.text('English'), findsOneWidget);
-    expect(find.text('French'), findsOneWidget);
-    expect(find.text('Malagasy'), findsOneWidget);
+    expect(find.text('LIBRARY · 12 LINKS'), findsOneWidget);
+    expect(_inRow('settings-tags-row', '4'), findsOneWidget);
+    expect(_inRow('settings-archived-row', '2'), findsOneWidget);
+    expect(find.text('Import from CSV'), findsOneWidget);
+    expect(find.text('Export to CSV'), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('settings-erase-data-row')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('MOVE LINKS'), findsOneWidget);
-    expect(find.text('Import links from CSV'), findsOneWidget);
-    expect(find.text('Export links to CSV'), findsOneWidget);
+    await _scrollToErase(tester);
+    expect(find.text('APPEARANCE'), findsOneWidget);
+    expect(_inRow('settings-theme-row', 'Light'), findsOneWidget);
+    expect(_inRow('settings-language-row', 'English'), findsOneWidget);
+    expect(find.byKey(const Key('settings-accent-red')), findsOneWidget);
+    expect(find.byKey(const Key('settings-sign-out')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('erase data stays destructive at the bottom', (tester) async {
+  testWidgets('erase all data is the one red row', (tester) async {
     await tester.pumpLinkVault('/settings');
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('settings-erase-data-row')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await _scrollToErase(tester);
 
-    final eraseText = tester.widget<Text>(find.text('Erase data'));
+    final eraseText = tester.widget<Text>(find.text('Erase all data'));
     final eraseIcon = tester.widget<Icon>(
       find.descendant(
         of: find.byKey(const Key('settings-erase-data-row')),
@@ -69,7 +51,7 @@ void main() {
       ),
     );
     expect(eraseText.style?.color, LinkVaultColors.destructive);
-    expect(eraseText.style?.fontWeight, FontWeight.w900);
+    expect(eraseText.style?.fontWeight, FontWeight.w700);
     expect(eraseIcon.color, LinkVaultColors.destructive);
   });
 
@@ -79,11 +61,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpLinkVault('/settings');
 
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('settings-erase-data-row')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await _scrollToErase(tester);
     expect(tester.takeException(), isNull);
   });
 }

@@ -28,14 +28,10 @@ void main() {
 
     expect(repository.trashedIds, {7, 8});
     expect(repository.deletedIds, isEmpty);
+    expect(find.text('2 links deleted'), findsOneWidget);
     expect(find.text('Undo'), findsOneWidget);
-    final messageBounds = tester.getRect(find.text('2 links deleted'));
-    final undoBounds = tester.getRect(
-      find.byKey(const Key('delete-links-undo')),
-    );
-    expect(undoBounds.left - messageBounds.right, inInclusiveRange(0, 8));
 
-    await tester.tap(find.byKey(const Key('delete-links-undo')));
+    await tester.tap(find.byKey(const Key('app-toast-action')));
     await tester.pumpAndSettle();
 
     expect(repository.restoredIds, {7, 8});
@@ -54,9 +50,8 @@ void main() {
     await tester.tap(find.byKey(const Key('confirm-delete-links')));
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(milliseconds: 300));
-    tester
-        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
-        .hideCurrentSnackBar(reason: SnackBarClosedReason.timeout);
+    // The toast closes by itself, without Undo.
+    await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
     await tester.pump();
 

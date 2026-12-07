@@ -15,6 +15,7 @@ import 'package:linkvault/features/collections/repository/collections_repository
 import 'package:linkvault/features/feed/presentation/widgets/link_card_display_formatters.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/app_toaster.dart';
 
 class AddCollectionPage extends ConsumerStatefulWidget {
   const AddCollectionPage({
@@ -86,6 +87,12 @@ class _AddCollectionPageState extends ConsumerState<AddCollectionPage> {
       onToggleLink: (linkId) => setState(() {
         if (!_pickedLinkIds.remove(linkId)) _pickedLinkIds.add(linkId);
       }),
+      // Earlier picks keep their order (the first one leads the cover).
+      onPickLinks: (ids) => setState(
+        () => _pickedLinkIds
+          ..retainAll(ids)
+          ..addAll(ids),
+      ),
       onClose: _close,
       onIconSelected: (key) => setState(() => _selectedIconKey = key),
       onChooseIcon: _pickIcon,
@@ -158,13 +165,8 @@ class _AddCollectionPageState extends ConsumerState<AddCollectionPage> {
   Future<void> _save() async {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            linkVaultLocalizationsOf(context).collectionNameRequired,
-          ),
-        ),
-      );
+      final message = linkVaultLocalizationsOf(context).collectionNameRequired;
+      showAppToast(context, message, tone: AppToastTone.error);
       return;
     }
     setState(() => _saving = true);
@@ -178,6 +180,8 @@ class _AddCollectionPageState extends ConsumerState<AddCollectionPage> {
         linkIds: _pickedLinkIds,
       );
       if (mounted) _close(savedId);
+    } catch (error) {
+      if (mounted) showErrorToast(context, error);
     } finally {
       if (mounted) setState(() => _saving = false);
     }

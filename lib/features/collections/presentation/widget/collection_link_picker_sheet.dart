@@ -3,17 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_link_picker_filter.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_link_picker_list.dart';
 import 'package:linkvault/features/collections/provider/collections_providers.dart';
-import 'package:linkvault/features/feed/presentation/widgets/feed_selection_checkbox.dart';
-import 'package:linkvault/features/feed/presentation/widgets/kinetic_link_card.dart';
-import 'package:linkvault/features/feed/provider/feed_providers.dart';
+import 'package:linkvault/features/feed/presentation/widgets/feed_filter_rail.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/widgets/library_pill_text_field.dart';
+import 'package:linkvault/shared/presentation/widgets/sheet_grab_handle.dart';
 
 Future<List<int>?> showCollectionLinkPickerSheet({
   required BuildContext context,
   required int collectionId,
+  Set<int> initialSelectedIds = const {},
 }) {
   return showKeyboardAwareSheet<List<int>>(
     context: context,
@@ -21,16 +23,25 @@ Future<List<int>?> showCollectionLinkPickerSheet({
     builder: (context) {
       return SizedBox(
         height: MediaQuery.sizeOf(context).height * .83,
-        child: CollectionLinkPickerSheet(collectionId: collectionId),
+        child: CollectionLinkPickerSheet(
+          collectionId: collectionId,
+          initialSelectedIds: initialSelectedIds,
+        ),
       );
     },
   );
 }
 
 class CollectionLinkPickerSheet extends ConsumerStatefulWidget {
-  const CollectionLinkPickerSheet({super.key, required this.collectionId});
+  const CollectionLinkPickerSheet({
+    super.key,
+    required this.collectionId,
+    this.initialSelectedIds = const {},
+  });
   final int collectionId;
 
+  /// Links already picked; they start checked.
+  final Set<int> initialSelectedIds;
   @override
   ConsumerState<CollectionLinkPickerSheet> createState() =>
       _CollectionLinkPickerSheetState();
@@ -39,8 +50,9 @@ class CollectionLinkPickerSheet extends ConsumerStatefulWidget {
 class _CollectionLinkPickerSheetState
     extends ConsumerState<CollectionLinkPickerSheet> {
   final _searchController = TextEditingController();
-  final _selectedIds = <int>{};
+  late final _selectedIds = {...widget.initialSelectedIds};
   var _query = '';
+  var _tag = pickerAllTagsFilter;
 
   @override
   void dispose() {
@@ -67,16 +79,7 @@ class _CollectionLinkPickerSheetState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: LinkVaultThemeTokens.surface(context),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
+            const Center(child: SheetGrabHandle()),
             const SizedBox(height: 22),
             _header(context),
             const SizedBox(height: 20),
@@ -88,10 +91,9 @@ class _CollectionLinkPickerSheetState
               unfocusOnTapOutside: false,
               onChanged: (value) => setState(() => _query = value),
             ),
-            const SizedBox(height: 28),
             Expanded(
               child: links.when(
-                data: (items) => _list(_filter(items)),
+                data: _body,
                 error: (_, _) =>
                     Center(child: Text(localizations.databaseError)),
                 loading: () => Center(
@@ -133,46 +135,33 @@ class _CollectionLinkPickerSheetState
     );
   }
 
-  Widget _list(List<LinkWithTags> links) {
-    if (links.isEmpty) {
-      return Center(
-        child: Text(linkVaultLocalizationsOf(context).noAvailableLinks),
-      );
-    }
-    return ListView.separated(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      itemCount: links.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final link = links[index];
-        final id = link.link.id;
-        final selected = _selectedIds.contains(id);
-        return KeyedSubtree(
-          key: ValueKey('collection-link-choice-$id'),
-          child: KineticLinkCard(
-            link: link,
-            leading: selected
-                ? const FeedSelectionCheckbox(selected: true)
-                : null,
-            onOpen: () => _toggle(id),
-            onFavourite: () => _toggleFavourite(link),
-            onPin: () => _togglePin(link),
+  /// The tag chips (when any link has a tag) above the matching links.
+  Widget _body(List<LinkWithTags> items) {
+    final tags = pickerTagFilters(items);
+    final tag = tags.contains(_tag) ? _tag : pickerAllTagsFilter;
+    final links = filterPickerLinks(items, query: _query, tag: tag);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (tags.length > 1) ...[
+          const SizedBox(height: 14),
+          FeedFilterRail(
+            key: const Key('collection-link-tag-filters'),
+            filters: tags,
+            selectedFilter: tag,
+            onSelected: (value) => setState(() => _tag = value),
           ),
-        );
-      },
+        ],
+        const SizedBox(height: 20),
+        Expanded(
+          child: CollectionLinkPickerList(
+            links: links,
+            selectedIds: _selectedIds,
+            onToggle: _toggle,
+          ),
+        ),
+      ],
     );
-  }
-
-  List<LinkWithTags> _filter(List<LinkWithTags> links) {
-    final query = _query.trim().toLowerCase();
-    if (query.isEmpty) return links;
-    return links
-        .where((item) {
-          return item.link.title.toLowerCase().contains(query) ||
-              item.link.displayUrl.toLowerCase().contains(query) ||
-              item.tags.any((tag) => tag.name.toLowerCase().contains(query));
-        })
-        .toList(growable: false);
   }
 
   void _toggle(int id) {
@@ -181,17 +170,5 @@ class _CollectionLinkPickerSheetState
           ? _selectedIds.remove(id)
           : _selectedIds.add(id);
     });
-  }
-
-  Future<void> _toggleFavourite(LinkWithTags link) {
-    return ref.read(feedRepositoryProvider).setFavourite([
-      link.link.id,
-    ], !link.link.isFavourite);
-  }
-
-  Future<void> _togglePin(LinkWithTags link) {
-    return ref.read(feedRepositoryProvider).setPinned([
-      link.link.id,
-    ], !link.link.isPinned);
   }
 }

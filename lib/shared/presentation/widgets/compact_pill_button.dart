@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
 
-enum CompactPillTone { primary, ink, surface, outline }
+enum CompactPillTone { primary, ink, surface, plain, outline }
 
 /// Compact, fully rounded action button (Spotify style): a short pill with
 /// a bold label, an optional leading icon and a slight press-down scale.
 /// `primary` is the accent fill, `ink` the high-contrast fill, `surface` a
-/// soft neutral fill and `outline` a quiet bordered pill for secondary
-/// actions.
+/// soft neutral fill, `plain` the page colour (for tinted cards) and
+/// `outline` a quiet bordered pill for secondary actions.
 class CompactPillButton extends StatefulWidget {
   const CompactPillButton({
     super.key,
@@ -68,15 +68,22 @@ class _CompactPillButtonState extends State<CompactPillButton> {
     )..layout();
     final label = painter.width.ceilToDouble();
     painter.dispose();
-    return widget.height * .9 + widget.height * .45 + 8 + label;
+    return widget.height * .9 + _iconSize + 8 + label;
   }
+
+  /// Large calls to action (48+ tall) read like Spotify's primary buttons.
+  bool get _large => widget.height >= 48;
+
+  /// Fixed sizes, as on Android and Spotify: the label doesn't grow with
+  /// the pill's height (14sp, 16sp on large buttons; icons 18/20dp).
+  double get _iconSize => _large ? 20 : 18;
 
   TextStyle? _labelStyle(BuildContext context, Color? color) {
     return Theme.of(context).textTheme.labelLarge?.copyWith(
       color: color,
-      fontSize: widget.height * .36,
-      fontWeight: FontWeight.w800,
-      letterSpacing: .2,
+      fontSize: _large ? 16 : 14,
+      fontWeight: FontWeight.w700,
+      letterSpacing: .1,
     );
   }
 
@@ -95,6 +102,10 @@ class _CompactPillButtonState extends State<CompactPillButton> {
         LinkVaultThemeTokens.surface(context),
         LinkVaultThemeTokens.ink(context),
       ),
+      CompactPillTone.plain => (
+        LinkVaultThemeTokens.background(context),
+        LinkVaultThemeTokens.ink(context),
+      ),
       CompactPillTone.outline => (
         Colors.transparent,
         LinkVaultThemeTokens.ink(context),
@@ -109,7 +120,7 @@ class _CompactPillButtonState extends State<CompactPillButton> {
     final foreground = disabled
         ? LinkVaultThemeTokens.secondaryInk(context, alpha: .5)
         : toneForeground;
-    final iconSize = widget.height * .45;
+    final iconSize = _iconSize;
     final leading = widget.busy
         ? SizedBox.square(
             dimension: iconSize * .85,

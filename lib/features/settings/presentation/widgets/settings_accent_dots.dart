@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/settings/provider/settings_providers.dart';
 
-/// The accent colours as dots; the chosen one wears a ring.
+/// The accent colours as dots in a settings row; the chosen one is a
+/// little smaller and wears a ring.
 class SettingsAccentDots extends StatelessWidget {
   const SettingsAccentDots({
     super.key,
@@ -21,6 +22,7 @@ class SettingsAccentDots extends StatelessWidget {
     final ink = LinkVaultThemeTokens.ink(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
+      spacing: 4,
       children: [
         for (final tone in AppAccentTone.values)
           Tooltip(
@@ -33,15 +35,15 @@ class SettingsAccentDots extends StatelessWidget {
               child: InkResponse(
                 key: ValueKey('settings-accent-${tone.name}'),
                 onTap: () => onSelected(tone),
-                radius: 22,
+                radius: 18,
                 child: SizedBox.square(
-                  dimension: 40,
+                  dimension: 32,
                   child: Center(
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 180),
-                      width: 34,
-                      height: 34,
-                      padding: const EdgeInsets.all(3),
+                      width: 26,
+                      height: 26,
+                      padding: EdgeInsets.all(tone == selected ? 2 : 1),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(

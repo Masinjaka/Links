@@ -23,7 +23,7 @@ void main() {
     expect(tester.getTopLeft(find.byKey(actionKey)).dy, initialTop);
   });
 
-  testWidgets('sheet mode puts the form on a keyed, washed surface', (
+  testWidgets('sheet mode puts the form on a keyed, rounded surface', (
     tester,
   ) async {
     const surfaceKey = Key('surface');
@@ -32,7 +32,6 @@ void main() {
         home: SpotlightFormScaffold(
           sheetMode: true,
           surfaceKey: surfaceKey,
-          wash: Colors.purple,
           bottomAction: SizedBox(height: 52),
           children: [SizedBox(height: 40)],
         ),
@@ -40,7 +39,10 @@ void main() {
     );
 
     final surface = tester.widget<SpotlightSurface>(find.byKey(surfaceKey));
-    expect(surface.wash, Colors.purple);
+    expect(
+      surface.borderRadius,
+      const BorderRadius.vertical(top: Radius.circular(24)),
+    );
     // A sheet brings no page scaffold of its own.
     expect(find.byType(Scaffold), findsNothing);
   });

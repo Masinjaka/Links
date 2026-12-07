@@ -82,6 +82,8 @@ class CollectionBoardTile extends StatelessWidget {
     final video = VideoSource.resolve(
       item.url,
       advertised: link.preview?.videoUrl,
+      canonical: item.canonicalUrl,
+      picture: linkPreviewImageUrl(link),
     );
     final accent = LinkVaultThemeTokens.primary(context);
     return Container(

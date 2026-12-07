@@ -58,7 +58,7 @@
   "choose": "Choose",
   "saving": "Saving…",
   "updating": "Updating…",
-  "databaseError": "Database error",
+  "databaseError": "Couldn't load your library. Try again.",
   "selectAll": "Select all",
   "selectMultiple": "select multiple",
   "selectMultipleTags": "select multiple tags",
@@ -74,9 +74,21 @@
   "fromDate": "From date",
   "toDate": "To date",
   "fromValue": "From {date}",
-  "@fromValue": {"placeholders": {"date": {"type": "String"}}},
+  "@fromValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "toValue": "To {date}",
-  "@toValue": {"placeholders": {"date": {"type": "String"}}},
+  "@toValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "recentlyAdded": "Recently added",
   "oldest": "Oldest",
   "recentlyUpdated": "Recently updated",
@@ -102,7 +114,13 @@
   "pasteValidLink": "Enter a full link, like example.com",
   "linkAlreadySaved": "Link already saved",
   "linkAlreadySavedMessage": "“{title}” already uses this address.",
-  "@linkAlreadySavedMessage": {"placeholders": {"title": {"type": "String"}}},
+  "@linkAlreadySavedMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "openExisting": "Open existing",
   "mergeOrganisation": "Merge organisation",
   "replaceMetadata": "Replace metadata",
@@ -132,22 +150,64 @@
   "noAvailableLinks": "No available links",
   "selectExistingLinksDescription": "Select existing saved links to attach to this collection.",
   "selectedDone": "{count, plural, =0{Done} other{({count}) Done}}",
-  "@selectedDone": {"placeholders": {"count": {"type": "int"}}},
+  "@selectedDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "linkCount": "{count, plural, =0{0 links} =1{1 link} other{{count} links}}",
-  "@linkCount": {"placeholders": {"count": {"type": "int"}}},
+  "@linkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "collectionType": "{type} collection",
-  "@collectionType": {"placeholders": {"type": {"type": "String"}}},
+  "@collectionType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
   "general": "General",
   "deleteCollectionQuestion": "Delete collection?",
   "deleteCollectionMessage": "The collection will be deleted. Its links will remain saved.",
   "archiveCollectionMessage": "Are you sure you want to archive “{title}”? You can restore it later.",
-  "@archiveCollectionMessage": {"placeholders": {"title": {"type": "String"}}},
+  "@archiveCollectionMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "archiveCollectionsMessage": "{count, plural, =1{Are you sure you want to archive 1 selected collection? You can restore it later.} other{Are you sure you want to archive {count} selected collections? You can restore them later.}}",
-  "@archiveCollectionsMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCollectionsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveLinksMessage": "{count, plural, =1{Are you sure you want to archive 1 selected link? You can restore it later.} other{Are you sure you want to archive {count} selected links? You can restore them later.}}",
-  "@archiveLinksMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveLinksMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveLinkMessage": "Are you sure you want to archive “{title}”? You can restore it later.",
-  "@archiveLinkMessage": {"placeholders": {"title": {"type": "String"}}},
+  "@archiveLinkMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "favoriteLinks": "Favorite links",
   "unfavoriteLinks": "Unfavorite links",
   "pinLinks": "Pin links",
@@ -158,21 +218,51 @@
   "deletePermanently": "Delete permanently",
   "addLinkAction": "Add link",
   "trashedLinks": "{count, plural, =1{1 link trashed} other{{count} links trashed}}",
-  "@trashedLinks": {"placeholders": {"count": {"type": "int"}}},
+  "@trashedLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deletedLinks": "{count, plural, =1{1 link deleted} other{{count} links deleted}}",
-  "@deletedLinks": {"placeholders": {"count": {"type": "int"}}},
+  "@deletedLinks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deletePermanentlyQuestion": "Delete permanently?",
   "deleteLinksMessage": "{count, plural, =1{This link will be permanently deleted. You can undo immediately afterward.} other{These {count} links will be permanently deleted. You can undo immediately afterward.}}",
-  "@deleteLinksMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@deleteLinksMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "linksCannotRestore": "{count, plural, =1{1 link cannot be restored.} other{{count} links cannot be restored.}}",
-  "@linksCannotRestore": {"placeholders": {"count": {"type": "int"}}},
+  "@linksCannotRestore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "summary": "Summary",
   "linkDetails": "LINK DETAILS",
   "openLink": "Open link",
   "autoSummary": "Auto summary",
   "metadataTags": "Metadata tags",
   "addedOn": "Added {date}",
-  "@addedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@addedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noLinkSelected": "No link selected",
   "chooseLinkOrAdd": "Choose a link from the feed or add a new one.",
   "untitled": "Untitled",
@@ -181,19 +271,52 @@
   "linkMovedToTrash": "Link moved to trash",
   "linkArchived": "Link archived",
   "deleteItemsMessage": "{count, plural, =1{Are you sure you want to permanently delete this item? This action is irreversible.} other{Are you sure you want to permanently delete these {count} items? This action is irreversible.}}",
-  "@deleteItemsMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@deleteItemsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "restoreSelected": "Restore selected",
   "deleteSelectedTags": "Delete selected tags",
   "noArchivedLinks": "No archived links.",
   "noArchivedCollections": "No archived collections.",
   "unableToLoadTags": "Unable to load tags: {error}",
-  "@unableToLoadTags": {"placeholders": {"error": {"type": "String"}}},
+  "@unableToLoadTags": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "noAssetTags": "No {asset} tags yet.",
-  "@noAssetTags": {"placeholders": {"asset": {"type": "String"}}},
+  "@noAssetTags": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
   "tagUsage": "{count, plural, =1{1 {asset}} other{{count} {asset}s}}",
-  "@tagUsage": {"placeholders": {"count": {"type": "int"}, "asset": {"type": "String"}}},
+  "@tagUsage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
   "deleteTagsMessage": "{count, plural, =1{Delete 1 selected tag? Your links and collections will remain saved.} other{Delete {count} selected tags? Your links and collections will remain saved.}}",
-  "@deleteTagsMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@deleteTagsMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eraseDataMessage": "Are you sure you want to permanently erase all links, collections, tags, and saved metadata? This action is irreversible.",
   "allDataErased": "All data erased",
   "skipIntro": "Skip intro",
@@ -238,7 +361,13 @@
   "cloudSignOut": "Sign out",
   "cloudOfflineAvailable": "Your library stays available offline.",
   "cloudLastSynced": "Last synced at {time}. Your library stays available offline.",
-  "@cloudLastSynced": {"placeholders": {"time": {"type": "String"}}},
+  "@cloudLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "cloudConnected": "Signed in",
   "cloudVerify": "Verify your email",
   "cloudVerifyHint": "Enter the six-digit code sent to {email} to sign in.",
@@ -247,14 +376,29 @@
   "cloudCodeSent": "New code sent.",
   "cloudShowPassword": "Show password",
   "cloudHidePassword": "Hide password",
-  "@cloudVerifyHint": {"placeholders": {"email": {"type": "String"}}},
+  "@cloudVerifyHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "cloudSendCode": "Send sign-in code",
   "cloudChangeEmail": "Use another email",
   "importLinksCsv": "Import links from CSV",
   "csvImportSuccess": "{imported, plural, =1{Imported 1 link} other{Imported {imported} links}}. {skipped, plural, =1{Skipped 1 duplicate} other{Skipped {skipped} duplicates}}.",
   "csvImportInvalid": "Choose a valid Rohy CSV export (up to 20 MB). No links were imported.",
   "csvImportFailed": "Could not import the CSV file. Please try again.",
-  "@csvImportSuccess": {"placeholders": {"imported": {"type": "int"}, "skipped": {"type": "int"}}},
+  "@csvImportSuccess": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "linkOptions": "Link options",
   "playVideo": "Play video",
   "openVideoExternally": "Open video in browser",
@@ -271,7 +415,13 @@
   "linkSaved": "Saved",
   "addTagHint": "Add a tag",
   "removeTag": "Remove tag {tag}",
-  "@removeTag": {"placeholders": {"tag": {"type": "String"}}},
+  "@removeTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "noMatchingLinks": "No links match.",
   "tryAnotherSearch": "Try another search or filter.",
   "clearFilters": "Clear filters",
@@ -287,17 +437,119 @@
   "tag": "Tag",
   "addLinksTitle": "Add links",
   "pickedCount": "{count} picked",
-  "@pickedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@pickedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moreIcons": "More icons",
+  "allLinks": "All links",
+  "settingsBackUpTitle": "Back up your library",
+  "settingsLinksOnlyHere": "{count, plural, =1{1 link is only on this phone} other{{count} links are only on this phone}}",
+  "@settingsLinksOnlyHere": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cloudSyncedAt": "Synced at {time}",
+  "@cloudSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "library": "Library",
+  "appearance": "Appearance",
+  "accent": "Accent",
+  "importFromCsv": "Import from CSV",
+  "exportToCsv": "Export to CSV",
+  "eraseAllData": "Erase all data",
+  "followsYourPhone": "Follows your phone",
+  "appVersionLabel": "Rohy {version}",
+  "@appVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "videoSoundOn": "Turn sound on",
   "videoSoundOff": "Turn sound off",
   "collectionViewBoard": "Show as a board",
   "collectionViewList": "Show as a list",
   "yourLibrary": "Your library",
   "inCollections": "{count, plural, =0{in no collection} =1{in 1 collection} other{in {count} collections}}",
-  "@inCollections": {"placeholders": {"count": {"type": "int"}}},
+  "@inCollections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notBackedUp": "Not backed up",
   "onlyOnThisPhone": "Only on this phone",
   "backedUp": "Backed up",
-  "moveLinks": "Move links"
+  "moveLinks": "Move links",
+  "showMore": "Show more",
+  "showLess": "Show less",
+  "favorite": "Favorite",
+  "largerVideo": "Larger video",
+  "smallerVideo": "Smaller video",
+  "errorOffline": "You're offline. Check your connection and try again.",
+  "@errorOffline": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorTimeout": "This is taking too long. Try again in a moment.",
+  "@errorTimeout": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorServer": "Something went wrong on our side. Try again later.",
+  "@errorServer": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorSessionExpired": "Your session has expired. Sign in again.",
+  "@errorSessionExpired": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorSignInRequired": "Sign in to use this feature.",
+  "@errorSignInRequired": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorRateLimited": "Too many tries. Wait a minute and try again.",
+  "@errorRateLimited": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorInvalidCode": "That code is wrong or has expired. Request a new one.",
+  "@errorInvalidCode": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorInvalidInput": "Something you entered isn't right. Check it and try again.",
+  "@errorInvalidInput": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorNotFound": "We couldn't find that. It may have been deleted.",
+  "@errorNotFound": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorStorage": "Couldn't save on this phone. Free up some space and try again.",
+  "@errorStorage": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorPermission": "Rohy isn't allowed to do that. Allow it in your phone's settings.",
+  "@errorPermission": {
+    "description": "Friendly error shown in a toast."
+  },
+  "errorUnknown": "Something went wrong. Try again.",
+  "@errorUnknown": {
+    "description": "Friendly error shown in a toast."
+  },
+  "dismiss": "Dismiss",
+  "@dismiss": {
+    "description": "Closes a toast."
+  }
 }

@@ -14,6 +14,7 @@ import 'package:linkvault/features/add_link/provider/add_link_providers.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/features/collections/provider/collections_providers.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/app_toaster.dart';
 
 class AddLinkPage extends ConsumerStatefulWidget {
   const AddLinkPage({
@@ -152,24 +153,19 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
     } catch (_) {
       if (!mounted) return;
       final message = linkVaultLocalizationsOf(context).tagSaveFailed;
-      final snackBar = SnackBar(content: Text(message));
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      showAppToast(context, message, tone: AppToastTone.error);
     }
   }
 
   Future<void> _save() async {
-    // Shown under the field: a snackbar would be hidden behind the sheet.
+    // Shown under the field, where the problem is.
     if (bookmarkUrlError(_urlController.text) != null) {
       setState(() => _showUrlError = true);
       return;
     }
     setState(() => _saving = true);
     try {
-      final previewState = ref.read(addLinkLivePreviewProvider);
-      final preview = switch (previewState) {
-        AsyncData(:final value) => value,
-        _ => null,
-      };
+      final preview = ref.read(addLinkLivePreviewProvider).asData?.value;
       final draft = LinkDraft(
         url: _urlController.text,
         note: _noteController.text,
@@ -193,6 +189,8 @@ class _AddLinkPageState extends ConsumerState<AddLinkPage> {
         linkId: linkId,
         collectionId: _selectedCollectionId,
       );
+    } catch (error) {
+      if (mounted) showErrorToast(context, error);
     } finally {
       if (mounted) setState(() => _saving = false);
     }

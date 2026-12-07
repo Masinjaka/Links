@@ -183,7 +183,8 @@ class AppLocalizationsMg extends AppLocalizations {
   String get updating => 'Manavao…';
 
   @override
-  String get databaseError => 'Hadisoana amin’ny angon-drakitra';
+  String get databaseError =>
+      'Tsy voasokatra ny tranombokinao. Andramo indray.';
 
   @override
   String get selectAll => 'Hisafidy rehetra';
@@ -941,6 +942,55 @@ class AppLocalizationsMg extends AppLocalizations {
   String get moreIcons => 'Kisary hafa';
 
   @override
+  String get allLinks => 'Ireo rohy rehetra';
+
+  @override
+  String get settingsBackUpTitle => 'Tehirizo ny tranombokinao';
+
+  @override
+  String settingsLinksOnlyHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rohy $count amin’ity finday ity ihany',
+      one: 'Rohy 1 amin’ity finday ity ihany',
+      zero: 'Rohy 0 amin’ity finday ity ihany',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cloudSyncedAt(String time) {
+    return 'Nampifanarahana tamin’ny $time';
+  }
+
+  @override
+  String get library => 'Tranomboky';
+
+  @override
+  String get appearance => 'Fisehoana';
+
+  @override
+  String get accent => 'Loko';
+
+  @override
+  String get importFromCsv => 'Hanafatra avy amin’ny CSV';
+
+  @override
+  String get exportToCsv => 'Hanondrana ho CSV';
+
+  @override
+  String get eraseAllData => 'Hamafa ny angona rehetra';
+
+  @override
+  String get followsYourPhone => 'Manaraka ny findainao';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Rohy $version';
+  }
+
+  @override
   String get videoSoundOn => 'Alefaso ny feo';
 
   @override
@@ -978,4 +1028,66 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get moveLinks => 'Afindrao ny rohy';
+
+  @override
+  String get showMore => 'Asehoy bebe kokoa';
+
+  @override
+  String get showLess => 'Asehoy vitsy kokoa';
+
+  @override
+  String get favorite => 'Ankafizina';
+
+  @override
+  String get largerVideo => 'Hanalehibe ny horonantsary';
+
+  @override
+  String get smallerVideo => 'Hanakely ny horonantsary';
+
+  @override
+  String get errorOffline =>
+      'Tsy mifandray amin\'ny internet ianao. Hamarino ny fifandraisana dia andramo indray.';
+
+  @override
+  String get errorTimeout =>
+      'Maharitra loatra izany. Andramo indray afaka kelikely.';
+
+  @override
+  String get errorServer =>
+      'Nisy olana teo aminay. Andramo indray any aoriana.';
+
+  @override
+  String get errorSessionExpired => 'Lany daty ny fidiranao. Midira indray.';
+
+  @override
+  String get errorSignInRequired => 'Midira mba hampiasana ity asa ity.';
+
+  @override
+  String get errorRateLimited =>
+      'Be loatra ny andrana. Miandrasa iray minitra dia andramo indray.';
+
+  @override
+  String get errorInvalidCode =>
+      'Diso na lany daty io kaody io. Mangataha vaovao.';
+
+  @override
+  String get errorInvalidInput =>
+      'Misy diso ny zavatra nampidirinao. Hamarino dia andramo indray.';
+
+  @override
+  String get errorNotFound => 'Tsy hita izany. Mety ho voafafa izy.';
+
+  @override
+  String get errorStorage =>
+      'Tsy afaka mitahiry amin\'ity finday ity. Manalà toerana dia andramo indray.';
+
+  @override
+  String get errorPermission =>
+      'Tsy nahazo alalana i Rohy. Omeo alalana ao amin\'ny fikirakiran\'ny finday.';
+
+  @override
+  String get errorUnknown => 'Nisy olana. Andramo indray.';
+
+  @override
+  String get dismiss => 'Hidio';
 }

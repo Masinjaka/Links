@@ -1,59 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
-import 'package:linkvault/features/settings/presentation/widgets/erase_data_dialog.dart';
-import 'package:linkvault/features/settings/presentation/widgets/settings_appearance_section.dart';
-import 'package:linkvault/features/settings/presentation/widgets/settings_library_card.dart';
-import 'package:linkvault/features/settings/presentation/widgets/settings_list_row.dart';
-import 'package:linkvault/features/settings/presentation/widgets/settings_move_links_section.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_account_group.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_appearance_group.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_backup_card.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_library_group.dart';
+import 'package:linkvault/features/settings/presentation/widgets/settings_version_footer.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 
-/// Settings, library first: what is in the library and whether it is
-/// backed up, then how the app looks, moving links, and erasing everything.
-class SettingsPage extends ConsumerWidget {
+/// Settings as grouped rows: whether the library is backed up, then the
+/// library (tags, archive, CSV), how the app looks, and signing out or
+/// erasing everything, with the version at the foot.
+class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final text = linkVaultLocalizationsOf(context);
+  Widget build(BuildContext context) {
     return ColoredBox(
       color: LinkVaultThemeTokens.background(context),
       child: SafeArea(
         bottom: false,
         child: ListView(
           key: const Key('settings-page'),
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 132),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 132),
           children: [
             Padding(
-              padding: const EdgeInsets.only(left: 12),
+              padding: const EdgeInsets.only(left: 4),
               child: Text(
-                text.settingsPageTitle,
+                linkVaultLocalizationsOf(context).settingsPageTitle,
                 style: Theme.of(
                   context,
-                ).textTheme.displayLarge?.copyWith(letterSpacing: 1.2),
+                ).textTheme.displayLarge?.copyWith(letterSpacing: 1),
               ),
             ),
-            const SizedBox(height: 22),
-            const SettingsLibraryCard(),
-            const SizedBox(height: 28),
-            const SettingsAppearanceSection(),
-            const SizedBox(height: 28),
-            const SettingsMoveLinksSection(),
-            const SizedBox(height: 28),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: ColoredBox(
-                color: LinkVaultThemeTokens.ink(context).withValues(alpha: .06),
-                child: SettingsListRow(
-                  key: const Key('settings-erase-data-row'),
-                  icon: Icons.delete_forever_outlined,
-                  label: text.eraseData,
-                  destructive: true,
-                  onTap: () => showEraseDataDialog(context, ref),
-                ),
-              ),
-            ),
+            const SizedBox(height: 24),
+            const SettingsBackupCard(),
+            const SizedBox(height: 24),
+            const SettingsLibraryGroup(),
+            const SizedBox(height: 24),
+            const SettingsAppearanceGroup(),
+            const SizedBox(height: 24),
+            const SettingsAccountGroup(),
+            const SizedBox(height: 24),
+            const SettingsVersionFooter(),
           ],
         ),
       ),

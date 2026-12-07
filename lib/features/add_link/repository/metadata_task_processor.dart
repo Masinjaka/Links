@@ -19,26 +19,40 @@ class MetadataTaskProcessor {
   final DateTime Function() _now;
   var _running = false;
 
+  /// Works through every due task, [limit] at a time, so a large import
+  /// fills in without waiting a minute per batch. A failed task is retried
+  /// later (its next attempt is in the future), which ends the loop.
   Future<void> processDueTasks({int limit = 5}) async {
     if (_running) return;
     _running = true;
     try {
-      final now = _now();
-      final query = _db.select(_db.pendingTasks)
-        ..where(
-          (table) =>
-              table.taskType.equals('fetchMetadata') &
-              table.status.isIn(['pending', 'failed']) &
-              table.nextRetryAt.isSmallerOrEqualValue(now),
-        )
-        ..orderBy([(table) => OrderingTerm.asc(table.nextRetryAt)])
-        ..limit(limit);
-      for (final task in await query.get()) {
-        await _process(task);
+      while (true) {
+        final tasks = await _dueTasks(limit);
+        if (tasks.isEmpty) break;
+        for (final task in tasks) {
+          await _process(task);
+        }
       }
     } finally {
       _running = false;
     }
+  }
+
+  Future<List<PendingTask>> _dueTasks(int limit) {
+    final now = _now();
+    final query = _db.select(_db.pendingTasks)
+      ..where(
+        (table) =>
+            table.taskType.isIn(const [
+              LinkMetadataWriter.fetchMetadata,
+              LinkMetadataWriter.fetchPreview,
+            ]) &
+            table.status.isIn(['pending', 'failed']) &
+            table.nextRetryAt.isSmallerOrEqualValue(now),
+      )
+      ..orderBy([(table) => OrderingTerm.asc(table.nextRetryAt)])
+      ..limit(limit);
+    return query.get();
   }
 
   Future<void> _process(PendingTask task) async {
@@ -47,27 +61,38 @@ class MetadataTaskProcessor {
     final link = await (_db.select(
       _db.links,
     )..where((table) => table.id.equals(task.bookmarkId))).getSingleOrNull();
-    if (link == null) return;
+    if (link == null) {
+      await _complete(task);
+      return;
+    }
 
     try {
       final metadata = await _metadataRepository.fetch(link.displayUrl);
       await _db.transaction(() async {
-        await _writer.write(link.id, metadata);
-        await (_db.update(
-          _db.pendingTasks,
-        )..where((table) => table.id.equals(task.id))).write(
-          PendingTasksCompanion(
-            status: const Value('completed'),
-            attemptCount: Value(task.attemptCount + 1),
-            lastError: const Value(null),
-            updatedAt: Value(_now()),
-          ),
+        await _writer.write(
+          link.id,
+          metadata,
+          keepText: task.taskType == LinkMetadataWriter.fetchPreview,
         );
+        await _complete(task);
         await _db.refreshSearchEntry(link.id);
       });
     } catch (error) {
       await _recordFailure(task, error);
     }
+  }
+
+  Future<void> _complete(PendingTask task) {
+    return (_db.update(
+      _db.pendingTasks,
+    )..where((table) => table.id.equals(task.id))).write(
+      PendingTasksCompanion(
+        status: const Value('completed'),
+        attemptCount: Value(task.attemptCount + 1),
+        lastError: const Value(null),
+        updatedAt: Value(_now()),
+      ),
+    );
   }
 
   Future<void> _setFetching(PendingTask task, DateTime now) async {

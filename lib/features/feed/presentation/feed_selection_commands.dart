@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:linkvault/features/feed/presentation/widgets/archive_links_dialog.dart';
 import 'package:linkvault/features/feed/presentation/widgets/delete_links_dialog.dart';
-import 'package:linkvault/features/feed/presentation/widgets/delete_links_undo_snackbar_content.dart';
 import 'package:linkvault/features/feed/provider/feed_providers.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/app_toaster.dart';
 
 class FeedSelectionCommands {
   const FeedSelectionCommands(this.context, this.ref);
@@ -47,23 +47,14 @@ class FeedSelectionCommands {
       return;
     }
     final localizations = linkVaultLocalizationsOf(context);
-    Future<void>? undo;
-    final messenger = ScaffoldMessenger.of(context);
-    final controller = messenger.showSnackBar(
-      SnackBar(
-        content: DeleteLinksUndoSnackbarContent(
-          message: localizations.deletedLinks(ids.length),
-          undoLabel: localizations.undo,
-          onUndo: () {
-            undo = repository.restoreLinks(ids);
-            messenger.hideCurrentSnackBar(reason: SnackBarClosedReason.action);
-          },
-        ),
-      ),
+    // Deleted for good once the toast closes without Undo.
+    final undone = await showAppToast(
+      context,
+      localizations.deletedLinks(ids.length),
+      actionLabel: localizations.undo,
     );
-    final reason = await controller.closed;
-    if (reason == SnackBarClosedReason.action) {
-      await undo;
+    if (undone) {
+      await repository.restoreLinks(ids);
       return;
     }
     await repository.deletePermanently(ids);

@@ -72,7 +72,6 @@ class AddLinkBody extends StatelessWidget {
       builder: (context, wash) => SpotlightFormScaffold(
         sheetMode: sheetMode,
         surfaceKey: const Key('add-link-sheet-surface'),
-        wash: hasUrl ? wash : null,
         bottomAction: _saveButton(context, hasUrl),
         children: [
           AddLinkPageHeader(

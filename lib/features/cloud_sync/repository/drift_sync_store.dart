@@ -9,6 +9,16 @@ class DriftSyncStore implements LocalSyncStore {
   DriftSyncStore(this.database);
   final AppDatabase database;
   static const preferenceKeys = {'theme', 'accent', 'language'};
+
+  /// Tables whose changes are synced to the cloud.
+  static const syncedTables = {
+    'links',
+    'collections',
+    'link_tags',
+    'collection_links',
+    'tags',
+    'setting_items',
+  };
   AppPreferenceStore get preferences => DriftAppPreferenceStore(database);
 
   @override

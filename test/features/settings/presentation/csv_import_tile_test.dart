@@ -28,11 +28,15 @@ void main() {
       final database = AppDatabase(NativeDatabase.memory());
       addTearDown(database.close);
       final picker = FakeCsvFilePicker(contents);
+      var previewTriggers = 0;
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
             appDatabaseProvider.overrideWithValue(database),
             csvFilePickerProvider.overrideWithValue(picker),
+            csvImportPreviewTriggerProvider.overrideWithValue(
+              () => previewTriggers++,
+            ),
           ],
           child: const MaterialApp(home: Scaffold(body: CsvImportTile())),
         ),
@@ -41,6 +45,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(picker.calls, 1);
       expect(await database.select(database.links).get(), hasLength(count));
+      expect(previewTriggers, count);
       if (message != null) expect(find.text(message), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

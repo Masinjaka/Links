@@ -58,7 +58,7 @@
   "choose": "Hisafidy",
   "saving": "Mitahiry…",
   "updating": "Manavao…",
-  "databaseError": "Hadisoana amin’ny angon-drakitra",
+  "databaseError": "Tsy voasokatra ny tranombokinao. Andramo indray.",
   "selectAll": "Hisafidy rehetra",
   "selectMultiple": "Hisafidy maromaro",
   "selectMultipleTags": "Hisafidy marika maromaro",
@@ -218,7 +218,13 @@
   "cloudSignOut": "Hivoaka",
   "cloudOfflineAvailable": "Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.",
   "cloudLastSynced": "Fampifanarahana farany tamin’ny {time}. Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.",
-  "@cloudLastSynced": {"placeholders": {"time": {"type": "String"}}},
+  "@cloudLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "cloudConnected": "Tafiditra ianao",
   "cloudVerify": "Hamarino ny mailakao",
   "cloudVerifyHint": "Ampidiro ny kaody enina isa nalefa tany amin’ny {email} mba hidirana.",
@@ -227,14 +233,29 @@
   "cloudCodeSent": "Nalefa ny kaody vaovao.",
   "cloudShowPassword": "Asehoy ny teny miafina",
   "cloudHidePassword": "Afeno ny teny miafina",
-  "@cloudVerifyHint": {"placeholders": {"email": {"type": "String"}}},
+  "@cloudVerifyHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "cloudSendCode": "Handefa kaody fidirana",
   "cloudChangeEmail": "Hampiasa adiresy hafa",
   "importLinksCsv": "Hanafatra rohy avy amin’ny CSV",
   "csvImportSuccess": "Rohy {imported} voafarana. Rohy miverina {skipped} tsy nampidirina.",
   "csvImportInvalid": "Misafidiana CSV Rohy marina (20 MB raha be indrindra). Tsy nisy rohy nafarana.",
   "csvImportFailed": "Tsy afaka nanafatra ny CSV. Andramo indray.",
-  "@csvImportSuccess": {"placeholders": {"imported": {"type": "int"}, "skipped": {"type": "int"}}},
+  "@csvImportSuccess": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "linkOptions": "Safidy momba ny rohy",
   "playVideo": "Alefaso ny horonantsary",
   "openVideoExternally": "Sokafy amin’ny navigateur ny horonantsary",
@@ -267,6 +288,18 @@
   "addLinksTitle": "Hanampy rohy",
   "pickedCount": "{count} voafidy",
   "moreIcons": "Kisary hafa",
+  "allLinks": "Ireo rohy rehetra",
+  "settingsBackUpTitle": "Tehirizo ny tranombokinao",
+  "settingsLinksOnlyHere": "{count, plural, =0{Rohy 0 amin’ity finday ity ihany} =1{Rohy 1 amin’ity finday ity ihany} other{Rohy {count} amin’ity finday ity ihany}}",
+  "cloudSyncedAt": "Nampifanarahana tamin’ny {time}",
+  "library": "Tranomboky",
+  "appearance": "Fisehoana",
+  "accent": "Loko",
+  "importFromCsv": "Hanafatra avy amin’ny CSV",
+  "exportToCsv": "Hanondrana ho CSV",
+  "eraseAllData": "Hamafa ny angona rehetra",
+  "followsYourPhone": "Manaraka ny findainao",
+  "appVersionLabel": "Rohy {version}",
   "videoSoundOn": "Alefaso ny feo",
   "videoSoundOff": "Vonoy ny feo",
   "collectionViewBoard": "Asehoy ho takelaka",
@@ -276,5 +309,23 @@
   "notBackedUp": "Tsy voatahiry",
   "onlyOnThisPhone": "Amin'ity finday ity ihany",
   "backedUp": "Voatahiry",
-  "moveLinks": "Afindrao ny rohy"
+  "moveLinks": "Afindrao ny rohy",
+  "showMore": "Asehoy bebe kokoa",
+  "showLess": "Asehoy vitsy kokoa",
+  "favorite": "Ankafizina",
+  "largerVideo": "Hanalehibe ny horonantsary",
+  "smallerVideo": "Hanakely ny horonantsary",
+  "errorOffline": "Tsy mifandray amin'ny internet ianao. Hamarino ny fifandraisana dia andramo indray.",
+  "errorTimeout": "Maharitra loatra izany. Andramo indray afaka kelikely.",
+  "errorServer": "Nisy olana teo aminay. Andramo indray any aoriana.",
+  "errorSessionExpired": "Lany daty ny fidiranao. Midira indray.",
+  "errorSignInRequired": "Midira mba hampiasana ity asa ity.",
+  "errorRateLimited": "Be loatra ny andrana. Miandrasa iray minitra dia andramo indray.",
+  "errorInvalidCode": "Diso na lany daty io kaody io. Mangataha vaovao.",
+  "errorInvalidInput": "Misy diso ny zavatra nampidirinao. Hamarino dia andramo indray.",
+  "errorNotFound": "Tsy hita izany. Mety ho voafafa izy.",
+  "errorStorage": "Tsy afaka mitahiry amin'ity finday ity. Manalà toerana dia andramo indray.",
+  "errorPermission": "Tsy nahazo alalana i Rohy. Omeo alalana ao amin'ny fikirakiran'ny finday.",
+  "errorUnknown": "Nisy olana. Andramo indray.",
+  "dismiss": "Hidio"
 }

@@ -1,8 +1,8 @@
 part of 'link_details_widgets.dart';
 
-/// The saved page at a glance: [LinkDetailsHero] (picture or playing
-/// video), [LinkDetailsArticle] under it, and Open link pinned at the
-/// bottom, all over a wash of the picture's colour.
+/// The saved page at a glance: [LinkDetailsHeader] (picture or playing
+/// video, title and actions, Open link first) and [LinkDetailsArticle]
+/// under it, scrolling together on the plain sheet surface.
 class LinkDetailsBody extends ConsumerWidget {
   const LinkDetailsBody({
     super.key,
@@ -43,54 +43,48 @@ class LinkDetailsBody extends ConsumerWidget {
     return DominantColorBuilder(
       url: linkPreviewImageUrl(link),
       builder: (context, wash) {
-        final content = Column(
+        final info = LinkDetailsHeaderInfo(
+          link: link,
+          editor: editor,
+          label: WashTint.label(context, wash),
+          collectionName: collectionName,
+          collectionId: currentCollectionId,
+          onOpen: commands.open,
+          onAction: commands.handleMenuAction,
+          onOptions: () => showLinkOptionsSheet(
+            context: context,
+            link: link.link,
+            onSelected: commands.handleMenuAction,
+          ),
+        );
+        final content = ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.paddingOf(context).bottom,
+          ),
           children: [
-            Expanded(
-              child: ListView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.zero,
-                children: [
-                  LinkDetailsHero(
-                    link: link,
-                    onOpenExternally: commands.open,
-                    onBack: sheetMode ? null : commands.navigateBack,
-                  ),
-                  LinkDetailsArticle(
-                    link: link,
-                    editor: editor,
-                    wash: wash,
-                    collectionName: collectionName,
-                    collectionId: currentCollectionId,
-                    onAction: commands.handleMenuAction,
-                    onOptions: () => showLinkOptionsSheet(
-                      context: context,
-                      link: link.link,
-                      onSelected: commands.handleMenuAction,
-                    ),
-                    onSaveNote: commands.saveNote,
-                  ),
-                ],
-              ),
+            LinkDetailsHeader(
+              info: info,
+              onBack: sheetMode ? null : commands.navigateBack,
             ),
-            SafeArea(
-              top: false,
-              minimum: const EdgeInsets.fromLTRB(24, 10, 24, 14),
-              child: LinkDetailsOpenButton(onPressed: commands.open),
+            LinkDetailsArticle(
+              link: link,
+              editor: editor,
+              wash: wash,
+              onSaveNote: commands.saveNote,
             ),
           ],
         );
         if (sheetMode) {
           return SpotlightSurface(
             key: const Key('link-details-sheet-surface'),
-            wash: wash,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             child: content,
           );
         }
         return Scaffold(
           backgroundColor: LinkVaultThemeTokens.background(context),
-          body: SpotlightSurface(wash: wash, child: content),
+          body: SpotlightSurface(child: content),
         );
       },
     );

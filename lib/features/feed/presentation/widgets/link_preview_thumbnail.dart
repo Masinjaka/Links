@@ -13,6 +13,10 @@ class LinkPreviewThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = imageUrl?.trim();
+    // Decode near display size, keeping the source's proportions: a 2x box
+    // with the fit policy leaves both sides at least [size] for most images,
+    // and cover then crops instead of stretching.
+    final pixels = (size * 2 * MediaQuery.devicePixelRatioOf(context)).round();
 
     return Container(
       key: const Key('link-preview-thumbnail'),
@@ -25,12 +29,24 @@ class LinkPreviewThumbnail extends StatelessWidget {
       ),
       child: url == null || url.isEmpty
           ? _fallback(context)
-          : CachedNetworkImage(
-              imageUrl: url,
+          : Image(
+              image: ResizeImage(
+                CachedNetworkImageProvider(url),
+                width: pixels,
+                height: pixels,
+                policy: ResizeImagePolicy.fit,
+              ),
               fit: BoxFit.cover,
-              fadeInDuration: const Duration(milliseconds: 120),
-              placeholder: (_, _) => _fallback(context),
-              errorWidget: (_, _, _) => _fallback(context),
+              width: size,
+              height: size,
+              gaplessPlayback: true,
+              frameBuilder: (context, child, frame, sync) => sync
+                  ? child
+                  : AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 120),
+                      child: frame == null ? _fallback(context) : child,
+                    ),
+              errorBuilder: (context, _, _) => _fallback(context),
             ),
     );
   }

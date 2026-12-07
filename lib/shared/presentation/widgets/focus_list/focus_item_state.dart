@@ -11,6 +11,7 @@ class FocusItemState {
     this.accent,
     this.reflection = 0,
     this.reflectionColor,
+    this.near = false,
   });
 
   /// 1 in the centred slot, 0 at pill size.
@@ -30,4 +31,8 @@ class FocusItemState {
   /// (strongest for the item right under the focused one).
   final double reflection;
   final Color? reflectionColor;
+
+  /// Next to the focused item: its picture loads ahead (unseen), so it is
+  /// ready the moment the item starts to open.
+  final bool near;
 }

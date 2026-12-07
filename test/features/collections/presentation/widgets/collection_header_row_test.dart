@@ -25,7 +25,11 @@ void main() {
       await _openFirstCollection(tester, width);
 
       final add = find.byKey(const Key('collection-details-add-link'));
-      final toggle = find.byType(CollectionViewToggle);
+      // The Collections header has its own switch behind the sheet.
+      final toggle = find.descendant(
+        of: find.byKey(const Key('collection-details-sheet-surface')),
+        matching: find.byType(CollectionViewToggle),
+      );
       expect(tester.getCenter(toggle).dy, tester.getCenter(add).dy);
       expect(tester.getSize(toggle).height, 40);
       final options = find.byKey(const Key('collection-options-button'));

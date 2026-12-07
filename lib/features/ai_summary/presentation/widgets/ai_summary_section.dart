@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:linkvault/app/linkvault_theme.dart';
-import 'package:linkvault/features/ai_summary/domain/ai_summary_failure.dart';
+import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_expandable_text.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_heading.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_loading_lines.dart';
 import 'package:linkvault/features/ai_summary/presentation/widgets/ai_summary_message.dart';
@@ -12,6 +12,7 @@ import 'package:linkvault/features/ai_summary/provider/ai_summary_providers.dart
 import 'package:linkvault/features/cloud_sync/provider/cloud_sync_providers.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
+import 'package:linkvault/shared/presentation/widgets/app_toaster.dart';
 import 'package:linkvault/shared/presentation/widgets/compact_pill_button.dart';
 
 /// The link's one summary: the AI TL;DR once generated (signed-in, online
@@ -22,16 +23,14 @@ class AiSummarySection extends ConsumerStatefulWidget {
     super.key,
     required this.link,
     this.fallback = '',
-    this.rule,
     this.label,
   });
 
   final LinkWithTags link;
   final String fallback;
 
-  /// Set together for the standfirst look (link details): a rule of [rule]
-  /// down the left, the heading in [label], and larger text.
-  final Color? rule;
+  /// Set for the card look (link details): a frosted card, the heading in
+  /// [label], and the text cut at three lines with Show more.
   final Color? label;
 
   @override
@@ -40,12 +39,14 @@ class AiSummarySection extends ConsumerStatefulWidget {
 
 class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
   var _loading = false;
-  AiSummaryFailureReason? _failure;
+
+  /// The last try failed: the action stays so it can be tried again.
+  var _failed = false;
 
   Future<void> _generate() async {
     setState(() {
       _loading = true;
-      _failure = null;
+      _failed = false;
     });
     try {
       await ref
@@ -54,10 +55,9 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
             widget.link,
             language: Localizations.localeOf(context).languageCode,
           );
-    } on AiSummaryFailure catch (failure) {
-      _failure = failure.reason;
-    } catch (_) {
-      _failure = AiSummaryFailureReason.failed;
+    } catch (error) {
+      _failed = true;
+      if (mounted) showErrorToast(context, error);
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -75,9 +75,7 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
         final ai = widget.link.preview?.aiSummary?.trim() ?? '';
         final Widget? action = sync.user == null
             ? _signIn(context)
-            : (ai.isEmpty || _failure != null
-                  ? _generateAction(context)
-                  : null);
+            : (ai.isEmpty || _failed ? _generateAction(context) : null);
         return _section(context, ai: ai, action: action);
       },
     );
@@ -94,8 +92,7 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
     if (!_loading && body.isEmpty && action == null) {
       return const SizedBox.shrink();
     }
-    final rule = widget.rule;
-    final standfirst = rule != null;
+    final card = widget.label != null;
     final column = Column(
       key: const Key('ai-summary-section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,19 +103,22 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
           color: widget.label,
           trailing: showsAi && action == null ? _regenerate(context) : null,
         ),
-        const SizedBox(height: 4),
+        if (!card) const SizedBox(height: 4),
         if (_loading) ...[
           const AiSummaryLoadingLines(),
-          if (standfirst) AiSummaryMessage(text.aiSummaryLoading),
-        ] else if (body.isNotEmpty)
+          if (card) AiSummaryMessage(text.aiSummaryLoading),
+        ] else if (body.isNotEmpty && card)
+          AiSummaryExpandableText(
+            body,
+            key: showsAi ? const Key('ai-summary-text') : null,
+          )
+        else if (body.isNotEmpty)
           SelectableText(
             body,
             key: showsAi ? const Key('ai-summary-text') : null,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: LinkVaultThemeTokens.ink(context),
-              fontSize: standfirst ? 17 : 14,
-              fontWeight: standfirst ? FontWeight.w600 : null,
-              height: standfirst ? 1.45 : 1.4,
+              height: 1.4,
             ),
           ),
         if (action != null && !_loading) ...[
@@ -127,12 +127,16 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
         ],
       ],
     );
-    if (!standfirst) return column;
+    if (!card) return column;
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: rule, width: 3)),
+        color: LinkVaultThemeTokens.ink(context).withValues(alpha: .06),
+        borderRadius: BorderRadius.circular(20),
       ),
-      child: Padding(padding: const EdgeInsets.only(left: 14), child: column),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+        child: column,
+      ),
     );
   }
 
@@ -154,13 +158,6 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
   Widget _generateAction(BuildContext context) {
     final text = linkVaultLocalizationsOf(context);
     return AiSummaryPrompt(
-      message: switch (_failure) {
-        AiSummaryFailureReason.offline => text.aiSummaryOffline,
-        AiSummaryFailureReason.unavailable => text.aiSummaryUnavailable,
-        AiSummaryFailureReason.signedOut => text.aiSummarySignIn,
-        AiSummaryFailureReason.failed => text.aiSummaryError,
-        null => null,
-      },
       action: CompactPillButton(
         key: const Key('ai-summary-generate'),
         label: text.aiSummaryGenerate,
@@ -178,7 +175,7 @@ class _AiSummarySectionState extends ConsumerState<AiSummarySection> {
       style: TextButton.styleFrom(
         visualDensity: VisualDensity.compact,
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
       child: Text(linkVaultLocalizationsOf(context).aiSummaryRegenerate),
     );

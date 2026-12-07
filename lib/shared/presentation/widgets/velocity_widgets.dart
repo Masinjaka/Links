@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -56,19 +55,11 @@ class VelocityPage extends StatelessWidget {
 class VelocityKineticBackground extends StatelessWidget {
   const VelocityKineticBackground({super.key});
 
+  // It sits directly on the page's plain background, so a backdrop blur
+  // here changed nothing visible while costing a full-screen blur on every
+  // frame (Android scrolling suffered most). Kept as the layout slot.
   @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-            child: const SizedBox(),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => const SizedBox.expand();
 }
 
 class VelocitySectionHeader extends StatelessWidget {

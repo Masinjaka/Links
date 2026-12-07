@@ -3,8 +3,8 @@ import 'package:appwrite/models.dart' as models;
 import 'package:flutter/foundation.dart';
 import 'package:linkvault/features/cloud_sync/repository/appwrite_auth_repository.dart';
 import 'package:linkvault/features/cloud_sync/repository/drift_sync_store.dart';
-import 'cloud_error_message.dart';
 import 'library_sync_engine.dart';
+import 'notifier_idle.dart';
 
 class CloudSyncController extends ChangeNotifier {
   CloudSyncController(
@@ -21,7 +21,9 @@ class CloudSyncController extends ChangeNotifier {
   ({String email, String userId})? pendingLogin;
   bool get verified => user?.emailVerification == true;
   bool busy = false;
-  String? error;
+
+  /// The last failure, for the UI to word (see `errorMessageOf`).
+  Object? error;
   DateTime? lastSynced;
   Timer? _retry;
   Timer? _debounce;
@@ -33,26 +35,17 @@ class CloudSyncController extends ChangeNotifier {
     busy = true;
     try {
       await _restoreSession();
-    } catch (_) {
+    } catch (e) {
       _restorePending = true;
       user = null;
-      error = 'Cloud unavailable. Your library is available offline.';
+      error = e;
     }
     busy = false;
     if (_disposed) return;
     _retry = Timer.periodic(const Duration(minutes: 1), (_) => sync());
     _changes = local.database.tableUpdates().listen((updates) {
       // Debounce library changes; journal writes are filtered by the baseline.
-      if (updates.any(
-        (u) => {
-          'links',
-          'collections',
-          'link_tags',
-          'collection_links',
-          'tags',
-          'setting_items',
-        }.contains(u.table),
-      )) {
+      if (updates.any((u) => DriftSyncStore.syncedTables.contains(u.table))) {
         _debounce?.cancel();
         _debounce = Timer(const Duration(seconds: 2), _syncLocalChanges);
       }
@@ -71,9 +64,9 @@ class CloudSyncController extends ChangeNotifier {
         ...baseline.keys,
       }.any((key) => (current[key] ?? 'null') != (baseline[key] ?? 'null'));
       if (pending) await sync();
-    } catch (_) {
+    } catch (e) {
       if (!_disposed) {
-        error = 'Could not sync. Your library stays on this device.';
+        error = e;
         notifyListeners();
       }
     }
@@ -96,7 +89,7 @@ class CloudSyncController extends ChangeNotifier {
         pendingLogin = (email: address, userId: id);
       }
     } catch (e) {
-      error = cloudErrorMessage(e);
+      error = e;
     } finally {
       busy = false;
       if (!_disposed) notifyListeners();
@@ -124,7 +117,7 @@ class CloudSyncController extends ChangeNotifier {
       await _restoreSession();
       _restorePending = false;
     } catch (e) {
-      error = cloudErrorMessage(e);
+      error = e;
     } finally {
       busy = false;
       if (!_disposed) notifyListeners();
@@ -164,16 +157,19 @@ class CloudSyncController extends ChangeNotifier {
       final preferencesChanged = await engine.sync(user!.$id);
       lastSynced = DateTime.now();
       if (preferencesChanged) onPreferencesChanged();
-    } catch (_) {
-      error =
-          'Could not sync. Changes stay on this device and will retry automatically.';
+    } catch (e) {
+      error = e;
     }
     busy = false;
     if (!_disposed) notifyListeners();
   }
 
+  /// Signs out, after the sync (or sign-in step) in progress finishes.
   Future<void> signOut() async {
-    if (busy) return;
+    while (busy) {
+      await whenIdle(this, () => !busy || _disposed);
+      if (_disposed) return;
+    }
     busy = true;
     notifyListeners();
     try {
@@ -181,8 +177,8 @@ class CloudSyncController extends ChangeNotifier {
       user = null;
       error = null;
       lastSynced = null;
-    } catch (_) {
-      error = 'Could not sign out. Please try again when connected.';
+    } catch (e) {
+      error = e;
     }
     busy = false;
     if (!_disposed) notifyListeners();

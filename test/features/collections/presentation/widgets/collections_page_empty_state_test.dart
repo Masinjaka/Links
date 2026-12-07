@@ -4,7 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:linkvault/features/collections/presentation/collections_page.dart';
 import 'package:linkvault/features/collections/provider/collections_providers.dart';
+import 'package:linkvault/features/settings/provider/settings_providers.dart';
 import 'package:linkvault/l10n/app_localizations.dart';
+
+import '../../../link_details/presentation/widgets/memory_preference_store.dart';
 
 void main() {
   testWidgets('collections page shows an illustration when its list is empty', (
@@ -17,6 +20,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // The remembered grid/list choice reads preferences.
+          appPreferenceStoreProvider.overrideWithValue(MemoryPreferenceStore()),
           visibleCollectionsProvider.overrideWithValue(const AsyncData([])),
           collectionFiltersProvider.overrideWithValue(
             const AsyncData([allCollectionsFilter]),

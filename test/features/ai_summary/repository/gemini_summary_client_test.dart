@@ -41,6 +41,12 @@ void main() {
     );
   });
 
+  test('leaves room for the answer after the model thinks', () {
+    final config = GeminiSummaryClient.generationConfig;
+    expect(config['maxOutputTokens'], greaterThanOrEqualTo(2048));
+    expect(config['thinkingConfig'], {'thinkingLevel': 'low'});
+  });
+
   test('prompt names the page and the answer language', () {
     final prompt = GeminiSummaryClient.prompt(
       url: 'https://flutter.dev',

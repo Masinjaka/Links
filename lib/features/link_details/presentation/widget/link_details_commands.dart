@@ -28,9 +28,7 @@ class LinkDetailsCommands {
   Future<void> saveNote(String note) async {
     await ref.read(feedRepositoryProvider).updateNote(link.link.id, note);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(linkVaultLocalizationsOf(context).noteSaved)),
-    );
+    showAppToast(context, linkVaultLocalizationsOf(context).noteSaved);
   }
 
   Future<void> share() async {
@@ -62,11 +60,8 @@ class LinkDetailsCommands {
         uri != null &&
         await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (launched || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(linkVaultLocalizationsOf(context).failedToOpenLink),
-      ),
-    );
+    final message = linkVaultLocalizationsOf(context).failedToOpenLink;
+    showAppToast(context, message, tone: AppToastTone.error);
   }
 
   Future<void> handleMenuAction(LinkMenuAction action) async {
@@ -83,16 +78,15 @@ class LinkDetailsCommands {
       case LinkMenuAction.trash:
         await repository.trashLinks([link.link.id]);
         if (!context.mounted) return;
-        navigateBack();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(linkVaultLocalizationsOf(context).linkMovedToTrash),
-            action: SnackBarAction(
-              label: linkVaultLocalizationsOf(context).undo,
-              onPressed: () => repository.restoreLinks([link.link.id]),
-            ),
-          ),
+        // The toast sits on the top overlay, so it outlives this page.
+        final text = linkVaultLocalizationsOf(context);
+        final undone = showAppToast(
+          context,
+          text.linkMovedToTrash,
+          actionLabel: text.undo,
         );
+        navigateBack();
+        if (await undone) await repository.restoreLinks([link.link.id]);
     }
   }
 
@@ -101,9 +95,7 @@ class LinkDetailsCommands {
     if (!confirmed || !context.mounted) return;
     await ref.read(feedRepositoryProvider).archiveLinks([link.link.id]);
     if (!context.mounted) return;
+    showAppToast(context, linkVaultLocalizationsOf(context).linkArchived);
     navigateBack();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(linkVaultLocalizationsOf(context).linkArchived)),
-    );
   }
 }

@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 part 'app_database.g.dart';
 part 'app_database_migrations.dart';
+part 'app_database_preview_backfill.dart';
 part 'app_database_search.dart';
 part 'app_database_seed.dart';
 part 'app_database_seed_data.dart';
@@ -33,7 +34,7 @@ final class AppDatabase extends _$AppDatabase {
   AppDatabase.defaults() : super(driftDatabase(name: 'linkvault'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => buildMigrationStrategy(this);

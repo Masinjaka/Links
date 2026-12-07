@@ -31,6 +31,8 @@ class LinkDetailsTagEditor extends ConsumerStatefulWidget {
 }
 
 class _LinkDetailsTagEditorState extends ConsumerState<LinkDetailsTagEditor> {
+  static const _height = 28.0;
+
   final _controller = TextEditingController();
 
   @override
@@ -67,23 +69,25 @@ class _LinkDetailsTagEditorState extends ConsumerState<LinkDetailsTagEditor> {
     final strings = linkVaultLocalizationsOf(context);
     final textTheme = Theme.of(context).textTheme;
     final saved = ref.watch(addLinkAvailableTagsProvider).value ?? const [];
+    final small = textTheme.labelMedium;
+    final secondary = LinkVaultThemeTokens.secondaryInk(context);
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: 6,
+      runSpacing: 6,
       children: [
         for (final tag in widget.tags) _chip(context, tag),
         FrostedPill(
           key: const Key('link-details-add-tag'),
-          height: 32,
-          strength: .6,
-          padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+          height: _height,
+          strength: .56,
+          padding: const EdgeInsets.fromLTRB(8, 0, 11, 0),
           onTap: () => _pick(saved),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            spacing: 4,
             children: [
-              const Icon(Icons.add_rounded, size: 16),
-              const SizedBox(width: 4),
-              Text(strings.addTags, style: textTheme.labelMedium),
+              Icon(Icons.add_rounded, size: 14, color: secondary),
+              Text(strings.addTags, style: small?.copyWith(color: secondary)),
             ],
           ),
         ),
@@ -99,19 +103,19 @@ class _LinkDetailsTagEditorState extends ConsumerState<LinkDetailsTagEditor> {
       excludeSemantics: true,
       child: FrostedPill(
         key: ValueKey('link-details-remove-tag-${tag.name}'),
-        height: 32,
-        strength: 1.5,
-        padding: const EdgeInsets.fromLTRB(12, 0, 9, 0),
+        height: _height,
+        strength: 1.25,
+        padding: const EdgeInsets.fromLTRB(11, 0, 8, 0),
         onTap: () => widget.onRemove(tag.name),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          spacing: 4,
           children: [
             Text('#$label', style: Theme.of(context).textTheme.labelMedium),
-            const SizedBox(width: 5),
             Icon(
               Icons.close_rounded,
-              size: 14,
-              color: LinkVaultThemeTokens.secondaryInk(context),
+              size: 12,
+              color: LinkVaultThemeTokens.secondaryInk(context, alpha: .6),
             ),
           ],
         ),

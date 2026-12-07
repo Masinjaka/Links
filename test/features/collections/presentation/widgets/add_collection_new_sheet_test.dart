@@ -20,7 +20,7 @@ void main() {
     expect(find.text('0 links'), findsOneWidget);
 
     await tester.tap(
-      find.byKey(ValueKey('collection-rail-link-${primaryLink.link.id}')),
+      find.byKey(ValueKey('collection-shortlist-link-${primaryLink.link.id}')),
     );
     await tester.pumpAndSettle();
 

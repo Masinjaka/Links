@@ -6,6 +6,7 @@ import 'package:linkvault/shared/presentation/widgets/focus_list/dominant_color_
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_backdrop.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_layout.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_scroll.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_stepper.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_item_state.dart';
 
 /// Builds one item from where it currently is in the carousel.
@@ -13,8 +14,9 @@ typedef FocusCarouselItemBuilder =
     Widget Function(BuildContext context, int index, FocusItemState state);
 
 /// Vertical list with the focused item expanded in the middle, built on
-/// Flutter's [CarouselView.weightedBuilder]: native scroll physics, snapping
-/// and lazy building, with each item sized by the slot it passes through.
+/// Flutter's [CarouselView.weightedBuilder]: lazy building, with each item
+/// sized by the slot it passes through. A swipe steps exactly one item
+/// ([FocusCarouselStepper]), like a page view.
 /// The focused item's picture colour shades the list edges and reflects on
 /// its two neighbours.
 class FocusCarousel extends StatefulWidget {
@@ -84,12 +86,14 @@ class _FocusCarouselState extends State<FocusCarousel> {
       accent: focus > 0 ? _colorOf(index) : null,
       reflection: reflection,
       reflectionColor: reflection > 0 ? _colorOf(index - 1) : null,
+      near: distance.abs() < 1.5,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final obscured = MediaQuery.paddingOf(context).bottom;
+    final itemScrolling = ScrollConfiguration.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final layout = FocusCarouselLayout(
@@ -99,7 +103,9 @@ class _FocusCarouselState extends State<FocusCarousel> {
         final carousel = CarouselView.weightedBuilder(
           controller: _scroll.controller,
           scrollDirection: Axis.vertical,
-          itemSnapping: true,
+          // The stepper drives the scrolling; the carousel neither drags
+          // nor flings by itself.
+          itemSnapping: false,
           enableSplash: false,
           consumeMaxWeight: true,
           flexWeights: _scroll.weightsOf(layout, _rebuild),
@@ -110,23 +116,28 @@ class _FocusCarouselState extends State<FocusCarousel> {
           itemCount: widget.itemCount,
           // With an itemBuilder the carousel doesn't apply its own item
           // padding, so the gap between cards is added here.
-          itemBuilder: (context, index) => LayoutBuilder(
-            builder: (context, item) {
-              final extent = item.maxHeight;
-              return Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: math.min(_gap / 2, extent / 4),
-                ),
-                child: ListenableBuilder(
-                  listenable: _changes,
-                  builder: (context, _) => widget.itemBuilder(
-                    context,
-                    index,
-                    _stateOf(index, extent, layout),
+          itemBuilder: (context, index) => ScrollConfiguration(
+            // Items scroll as usual inside (the stepper only turns off
+            // the carousel's own dragging).
+            behavior: itemScrolling,
+            child: LayoutBuilder(
+              builder: (context, item) {
+                final extent = item.maxHeight;
+                return Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: math.min(_gap / 2, extent / 4),
                   ),
-                ),
-              );
-            },
+                  child: ListenableBuilder(
+                    listenable: _changes,
+                    builder: (context, _) => widget.itemBuilder(
+                      context,
+                      index,
+                      _stateOf(index, extent, layout),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         );
         return ListenableBuilder(
@@ -136,7 +147,11 @@ class _FocusCarouselState extends State<FocusCarousel> {
             obscuredBottom: obscured,
             child: child!,
           ),
-          child: carousel,
+          child: FocusCarouselStepper(
+            scroll: _scroll,
+            itemCount: widget.itemCount,
+            child: carousel,
+          ),
         );
       },
     );

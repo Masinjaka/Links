@@ -4,7 +4,7 @@ import 'package:linkvault/app/linkvault_theme.dart';
 import 'package:linkvault/features/collections/presentation/widget/add_collection_save_button.dart';
 import 'package:linkvault/features/collections/presentation/widget/collection_cover_editor.dart';
 import 'package:linkvault/features/collections/presentation/widget/collection_icon_rail.dart';
-import 'package:linkvault/features/collections/presentation/widget/collection_link_rail.dart';
+import 'package:linkvault/features/collections/presentation/widget/collection_link_shortlist.dart';
 import 'package:linkvault/features/feed/repository/link_entities.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/dominant_color_builder.dart';
@@ -33,6 +33,7 @@ class AddCollectionForm extends StatelessWidget {
     this.links = const [],
     this.pickedLinkIds = const {},
     this.onToggleLink,
+    this.onPickLinks,
   });
 
   final bool sheetMode;
@@ -56,17 +57,20 @@ class AddCollectionForm extends StatelessWidget {
   final Set<int> pickedLinkIds;
   final ValueChanged<int>? onToggleLink;
 
+  /// Replaces the picked links with a choice made in the full list.
+  final ValueChanged<List<int>>? onPickLinks;
+
   @override
   Widget build(BuildContext context) {
     final strings = linkVaultLocalizationsOf(context);
     final cover = imageUrls.whereType<String>().firstOrNull;
     final onToggle = onToggleLink;
+    final onPick = onPickLinks;
     return DominantColorBuilder(
       url: cover,
       builder: (context, wash) => SpotlightFormScaffold(
         sheetMode: sheetMode,
         surfaceKey: const Key('add-collection-sheet-surface'),
-        wash: wash,
         bottomAction: AddCollectionSaveButton(
           label: saving
               ? (isEditing ? strings.updating : strings.saving)
@@ -94,7 +98,7 @@ class AddCollectionForm extends StatelessWidget {
             onSelected: onIconSelected,
             onMore: onChooseIcon,
           ),
-          if (links.isNotEmpty && onToggle != null) ...[
+          if (links.isNotEmpty && onToggle != null && onPick != null) ...[
             const SizedBox(height: 22),
             SheetSectionLabel(
               pickedLinkIds.isEmpty
@@ -102,10 +106,11 @@ class AddCollectionForm extends StatelessWidget {
                   : '${strings.addLinksTitle} · '
                         '${strings.pickedCount(pickedLinkIds.length)}',
             ),
-            CollectionLinkRail(
+            CollectionLinkShortlist(
               links: links,
               pickedIds: pickedLinkIds,
               onToggle: onToggle,
+              onPicked: onPick,
             ),
           ],
         ],

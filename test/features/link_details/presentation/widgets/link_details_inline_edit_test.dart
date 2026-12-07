@@ -76,7 +76,10 @@ void main() {
   ) async {
     await _openFirstLink(tester);
 
-    await tester.tap(find.byKey(const Key('link-options-button')));
+    final options = find.byKey(const Key('link-options-button'));
+    await tester.ensureVisible(options);
+    await tester.pumpAndSettle();
+    await tester.tap(options);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('link-options-sheet')), findsOneWidget);

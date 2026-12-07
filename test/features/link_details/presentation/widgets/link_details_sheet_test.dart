@@ -32,7 +32,7 @@ void main() {
       );
     }
     expect(find.byKey(const Key('link-details-add-tag')), findsOneWidget);
-    expect(find.text('NOTE'), findsOneWidget);
+    expect(find.text('Note'), findsOneWidget);
     expect(find.byKey(const Key('link-details-note')), findsOneWidget);
     expect(find.text('Open link'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -46,7 +46,10 @@ void main() {
 
     await tester.tap(find.byType(FocusLinkCard).first);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('link-options-button')));
+    final options = find.byKey(const Key('link-options-button'));
+    await tester.ensureVisible(options);
+    await tester.pumpAndSettle();
+    await tester.tap(options);
     await tester.pumpAndSettle();
 
     final optionsSheet = find.byKey(const Key('link-options-sheet'));

@@ -183,7 +183,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get updating => 'Mise à jour…';
 
   @override
-  String get databaseError => 'Erreur de base de données';
+  String get databaseError =>
+      'Impossible de charger votre bibliothèque. Réessayez.';
 
   @override
   String get selectAll => 'Tout sélectionner';
@@ -962,6 +963,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moreIcons => 'Plus d’icônes';
 
   @override
+  String get allLinks => 'Tous les liens';
+
+  @override
+  String get settingsBackUpTitle => 'Sauvegardez votre bibliothèque';
+
+  @override
+  String settingsLinksOnlyHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count liens, uniquement sur ce téléphone',
+      one: '1 lien, uniquement sur ce téléphone',
+      zero: '0 lien, uniquement sur ce téléphone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cloudSyncedAt(String time) {
+    return 'Synchronisé à $time';
+  }
+
+  @override
+  String get library => 'Bibliothèque';
+
+  @override
+  String get appearance => 'Apparence';
+
+  @override
+  String get accent => 'Accent';
+
+  @override
+  String get importFromCsv => 'Importer depuis un CSV';
+
+  @override
+  String get exportToCsv => 'Exporter en CSV';
+
+  @override
+  String get eraseAllData => 'Effacer toutes les données';
+
+  @override
+  String get followsYourPhone => 'Suit votre téléphone';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Rohy $version';
+  }
+
+  @override
   String get videoSoundOn => 'Activer le son';
 
   @override
@@ -999,4 +1049,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get moveLinks => 'Transférer les liens';
+
+  @override
+  String get showMore => 'Afficher plus';
+
+  @override
+  String get showLess => 'Afficher moins';
+
+  @override
+  String get favorite => 'Favori';
+
+  @override
+  String get largerVideo => 'Agrandir la vidéo';
+
+  @override
+  String get smallerVideo => 'Réduire la vidéo';
+
+  @override
+  String get errorOffline =>
+      'Vous êtes hors ligne. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get errorTimeout =>
+      'Cela prend trop de temps. Réessayez dans un instant.';
+
+  @override
+  String get errorServer =>
+      'Un problème est survenu de notre côté. Réessayez plus tard.';
+
+  @override
+  String get errorSessionExpired => 'Votre session a expiré. Reconnectez-vous.';
+
+  @override
+  String get errorSignInRequired =>
+      'Connectez-vous pour utiliser cette fonction.';
+
+  @override
+  String get errorRateLimited =>
+      'Trop de tentatives. Patientez une minute et réessayez.';
+
+  @override
+  String get errorInvalidCode =>
+      'Ce code est incorrect ou a expiré. Demandez-en un nouveau.';
+
+  @override
+  String get errorInvalidInput =>
+      'Une saisie n\'est pas valide. Vérifiez-la et réessayez.';
+
+  @override
+  String get errorNotFound =>
+      'Introuvable. Cet élément a peut-être été supprimé.';
+
+  @override
+  String get errorStorage =>
+      'Impossible d\'enregistrer sur ce téléphone. Libérez de l\'espace et réessayez.';
+
+  @override
+  String get errorPermission =>
+      'Rohy n\'a pas l\'autorisation. Autorisez-la dans les réglages du téléphone.';
+
+  @override
+  String get errorUnknown => 'Un problème est survenu. Réessayez.';
+
+  @override
+  String get dismiss => 'Fermer';
 }

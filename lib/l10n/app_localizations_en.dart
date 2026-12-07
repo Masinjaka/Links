@@ -183,7 +183,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updating => 'Updating…';
 
   @override
-  String get databaseError => 'Database error';
+  String get databaseError => 'Couldn\'t load your library. Try again.';
 
   @override
   String get selectAll => 'Select all';
@@ -952,6 +952,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreIcons => 'More icons';
 
   @override
+  String get allLinks => 'All links';
+
+  @override
+  String get settingsBackUpTitle => 'Back up your library';
+
+  @override
+  String settingsLinksOnlyHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count links are only on this phone',
+      one: '1 link is only on this phone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cloudSyncedAt(String time) {
+    return 'Synced at $time';
+  }
+
+  @override
+  String get library => 'Library';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get accent => 'Accent';
+
+  @override
+  String get importFromCsv => 'Import from CSV';
+
+  @override
+  String get exportToCsv => 'Export to CSV';
+
+  @override
+  String get eraseAllData => 'Erase all data';
+
+  @override
+  String get followsYourPhone => 'Follows your phone';
+
+  @override
+  String appVersionLabel(String version) {
+    return 'Rohy $version';
+  }
+
+  @override
   String get videoSoundOn => 'Turn sound on';
 
   @override
@@ -989,4 +1037,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moveLinks => 'Move links';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get favorite => 'Favorite';
+
+  @override
+  String get largerVideo => 'Larger video';
+
+  @override
+  String get smallerVideo => 'Smaller video';
+
+  @override
+  String get errorOffline =>
+      'You\'re offline. Check your connection and try again.';
+
+  @override
+  String get errorTimeout => 'This is taking too long. Try again in a moment.';
+
+  @override
+  String get errorServer =>
+      'Something went wrong on our side. Try again later.';
+
+  @override
+  String get errorSessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get errorSignInRequired => 'Sign in to use this feature.';
+
+  @override
+  String get errorRateLimited => 'Too many tries. Wait a minute and try again.';
+
+  @override
+  String get errorInvalidCode =>
+      'That code is wrong or has expired. Request a new one.';
+
+  @override
+  String get errorInvalidInput =>
+      'Something you entered isn\'t right. Check it and try again.';
+
+  @override
+  String get errorNotFound =>
+      'We couldn\'t find that. It may have been deleted.';
+
+  @override
+  String get errorStorage =>
+      'Couldn\'t save on this phone. Free up some space and try again.';
+
+  @override
+  String get errorPermission =>
+      'Rohy isn\'t allowed to do that. Allow it in your phone\'s settings.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get dismiss => 'Dismiss';
 }

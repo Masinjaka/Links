@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:linkvault/core/database/app_database.dart';
+import 'package:linkvault/features/add_link/repository/link_metadata_writer.dart';
 import 'settings_csv_parser.dart';
 
 class SettingsCsvImporter {
@@ -9,6 +10,7 @@ class SettingsCsvImporter {
   Future<({int imported, int skipped})> import(String csv) async {
     // Validate the complete document before changing the library.
     final bookmarks = const SettingsCsvParser().parse(csv);
+    final previews = LinkMetadataWriter(database);
     return database.transaction(() async {
       final known = <String>{};
       for (final link in await database.select(database.links).get()) {
@@ -51,8 +53,9 @@ class SettingsCsvImporter {
                 ),
                 isArchived: Value(bookmark.archived),
                 archivedAt: Value(bookmark.archived ? now : null),
-                // Preserve the exported title/description during background processing.
-                metadataStatus: const Value('completed'),
+                // Pictures and videos are fetched in the background; the
+                // exported title and description are kept (fetchPreview).
+                metadataStatus: const Value('pending'),
                 createdAt: Value(now),
                 updatedAt: Value(now),
               ),
@@ -65,6 +68,7 @@ class SettingsCsvImporter {
               .into(database.linkTags)
               .insert(LinkTagsCompanion.insert(linkId: id, tagId: tag));
         }
+        await previews.queue(id, now, type: LinkMetadataWriter.fetchPreview);
         await database.refreshSearchEntry(id);
         known.add(identity.original);
         known.add(identity.normalized);

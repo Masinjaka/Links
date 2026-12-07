@@ -26,7 +26,7 @@ void main() {
     expect(find.byKey(const Key('library-action-dialog')), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.text('Cancel'), findsOneWidget);
-    expect(find.text('Erase data'), findsNWidgets(3));
+    expect(find.text('Erase data'), findsNWidgets(2));
     expect(find.byType(CompactPillButton), findsNWidgets(2));
     expect(
       tester

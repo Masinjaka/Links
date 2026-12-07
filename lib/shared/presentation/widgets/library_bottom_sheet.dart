@@ -46,11 +46,8 @@ class LibraryBottomSheetSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: LinkVaultThemeTokens.background(context),
-      shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        side: BorderSide(
-          color: LinkVaultThemeTokens.secondaryInk(context, alpha: .18),
-        ),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

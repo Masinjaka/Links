@@ -12,6 +12,7 @@ MigrationStrategy buildMigrationStrategy(AppDatabase db) {
       await db._normalizeLegacyData();
       if (from < 3) await db._backfillCollectionTags();
       if (from < 4) await db._backfillBookmarkFoundation();
+      if (from < 7) await db.backfillImportedPreviews();
       await db._ensureSearchSchema();
     },
     beforeOpen: (details) async {

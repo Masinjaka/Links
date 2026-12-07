@@ -10,6 +10,15 @@ class GeminiSummaryClient {
   final Dio _dio;
   final GeminiConfiguration _configuration;
 
+  /// The model thinks before it answers and thinking spends output tokens:
+  /// with 512 it used them all and returned no text. Keep thinking brief
+  /// and leave room for the TL;DR itself.
+  static const generationConfig = {
+    'temperature': .3,
+    'maxOutputTokens': 2048,
+    'thinkingConfig': {'thinkingLevel': 'low'},
+  };
+
   static const _endpoint =
       'https://generativelanguage.googleapis.com/v1beta/models';
 
@@ -40,7 +49,7 @@ class GeminiSummaryClient {
           'tools': [
             {'url_context': <String, dynamic>{}},
           ],
-          'generationConfig': {'temperature': .3, 'maxOutputTokens': 512},
+          'generationConfig': generationConfig,
         },
       );
     } on DioException catch (error) {

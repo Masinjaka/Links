@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:linkvault/core/video/video_source.dart';
+import 'package:linkvault/features/link_details/presentation/widget/link_details_x_video.dart';
 import 'package:linkvault/l10n/linkvault_localizations.dart';
 import 'package:linkvault/shared/presentation/widgets/overlay_circle_button.dart';
 import 'package:linkvault/shared/presentation/widgets/video/embedded_video_view.dart';
@@ -9,8 +10,8 @@ import 'package:linkvault/shared/presentation/widgets/video/file_video_view.dart
 
 /// The hero's picture, or its video: a video starts by itself, muted, once
 /// the sheet has finished opening (no autoplay with reduced motion, where
-/// a play button starts it with sound). A file that can't play here falls
-/// back to the picture, whose play button then opens the page.
+/// a play button starts it with sound). A file (or X post) that can't play
+/// here falls back to the picture, whose play button then opens the page.
 class LinkDetailsHeroMedia extends StatefulWidget {
   const LinkDetailsHeroMedia({
     super.key,
@@ -62,6 +63,10 @@ class _LinkDetailsHeroMediaState extends State<LinkDetailsHeroMedia> {
     super.dispose();
   }
 
+  void _fail() {
+    if (mounted && !_failed) setState(() => _failed = true);
+  }
+
   void _play() {
     // Embeds need a native web view; elsewhere the provider page opens.
     if (kIsWeb || _failed) return widget.onOpenExternally();
@@ -75,20 +80,28 @@ class _LinkDetailsHeroMediaState extends State<LinkDetailsHeroMedia> {
   Widget build(BuildContext context) {
     final video = widget.video;
     if (video != null && _playing && !_failed) {
-      return video.kind == VideoSourceKind.file
-          ? FileVideoView(
-              key: ValueKey(_muted),
-              url: video.playerUri,
-              muted: _muted,
-              placeholder: widget.picture,
-              onError: () => setState(() => _failed = true),
-            )
-          : EmbeddedVideoView(
-              key: ValueKey(_muted),
-              source: video,
-              muted: _muted,
-              placeholder: widget.picture,
-            );
+      return switch (video.kind) {
+        VideoSourceKind.file => FileVideoView(
+          key: ValueKey(_muted),
+          url: video.playerUri,
+          muted: _muted,
+          placeholder: widget.picture,
+          onError: _fail,
+        ),
+        VideoSourceKind.x => LinkDetailsXVideo(
+          key: ValueKey(_muted),
+          postId: video.id,
+          muted: _muted,
+          placeholder: widget.picture,
+          onError: _fail,
+        ),
+        _ => EmbeddedVideoView(
+          key: ValueKey(_muted),
+          source: video,
+          muted: _muted,
+          placeholder: widget.picture,
+        ),
+      };
     }
     return Stack(
       fit: StackFit.expand,

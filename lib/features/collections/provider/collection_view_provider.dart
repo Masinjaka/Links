@@ -1,43 +1,26 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:linkvault/features/settings/provider/settings_providers.dart';
+import 'package:linkvault/features/collections/provider/links_view_notifier.dart';
 
-/// How a collection shows its links: a two-column [board] of pictures, or
-/// the same focus [list] as the Links tab.
+/// How links are shown: a two-column [board] of pictures, or the focus
+/// [list] of the Links tab.
 enum CollectionLinksView { board, list }
 
 /// The view last chosen in any collection, remembered across launches.
 final collectionLinksViewProvider =
-    NotifierProvider<CollectionLinksViewNotifier, CollectionLinksView>(
-      CollectionLinksViewNotifier.new,
+    NotifierProvider<LinksViewNotifier, CollectionLinksView>(
+      () => LinksViewNotifier(
+        key: 'collection_view',
+        initial: CollectionLinksView.board,
+      ),
     );
 
-class CollectionLinksViewNotifier extends Notifier<CollectionLinksView> {
-  static const _key = 'collection_view';
-  var _selectedLocally = false;
-
-  @override
-  CollectionLinksView build() {
-    unawaited(_restore());
-    return CollectionLinksView.board;
-  }
-
-  void select(CollectionLinksView value) {
-    if (value == state) return;
-    _selectedLocally = true;
-    state = value;
-    unawaited(
-      ref.read(appPreferenceStoreProvider).writeString(_key, value.name),
+/// How the Collections tab shows collections: a two-column [board] grid,
+/// or the focus [list]. Remembered across launches.
+final collectionsPageViewProvider =
+    NotifierProvider<LinksViewNotifier, CollectionLinksView>(
+      () => LinksViewNotifier(
+        key: 'collections_page_view',
+        initial: CollectionLinksView.list,
+      ),
     );
-  }
-
-  Future<void> _restore() async {
-    final stored = await ref.read(appPreferenceStoreProvider).readString(_key);
-    if (_selectedLocally || stored == null) return;
-    for (final value in CollectionLinksView.values) {
-      if (value.name == stored) state = value;
-    }
-  }
-}

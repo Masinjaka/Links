@@ -58,7 +58,7 @@
   "choose": "Choisir",
   "saving": "Enregistrement…",
   "updating": "Mise à jour…",
-  "databaseError": "Erreur de base de données",
+  "databaseError": "Impossible de charger votre bibliothèque. Réessayez.",
   "selectAll": "Tout sélectionner",
   "selectMultiple": "Sélection multiple",
   "selectMultipleTags": "Sélectionner plusieurs étiquettes",
@@ -218,7 +218,13 @@
   "cloudSignOut": "Se déconnecter",
   "cloudOfflineAvailable": "Votre bibliothèque reste disponible hors ligne.",
   "cloudLastSynced": "Dernière synchronisation à {time}. Votre bibliothèque reste disponible hors ligne.",
-  "@cloudLastSynced": {"placeholders": {"time": {"type": "String"}}},
+  "@cloudLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "cloudConnected": "Connexion réussie",
   "cloudVerify": "Vérifier votre adresse e-mail",
   "cloudVerifyHint": "Saisissez le code à six chiffres envoyé à {email} pour vous connecter.",
@@ -227,14 +233,29 @@
   "cloudCodeSent": "Nouveau code envoyé.",
   "cloudShowPassword": "Afficher le mot de passe",
   "cloudHidePassword": "Masquer le mot de passe",
-  "@cloudVerifyHint": {"placeholders": {"email": {"type": "String"}}},
+  "@cloudVerifyHint": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "cloudSendCode": "Envoyer le code",
   "cloudChangeEmail": "Utiliser une autre adresse",
   "importLinksCsv": "Importer des liens CSV",
   "csvImportSuccess": "{imported, plural, =1{1 lien importé} other{{imported} liens importés}}. {skipped, plural, =1{1 doublon ignoré} other{{skipped} doublons ignorés}}.",
   "csvImportInvalid": "Choisissez un export CSV Rohy valide (20 Mo maximum). Aucun lien importé.",
   "csvImportFailed": "Impossible d’importer le fichier CSV. Réessayez.",
-  "@csvImportSuccess": {"placeholders": {"imported": {"type": "int"}, "skipped": {"type": "int"}}},
+  "@csvImportSuccess": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "linkOptions": "Options du lien",
   "playVideo": "Lire la vidéo",
   "openVideoExternally": "Ouvrir la vidéo dans le navigateur",
@@ -267,6 +288,18 @@
   "addLinksTitle": "Ajouter des liens",
   "pickedCount": "{count, plural, =1{1 choisi} other{{count} choisis}}",
   "moreIcons": "Plus d’icônes",
+  "allLinks": "Tous les liens",
+  "settingsBackUpTitle": "Sauvegardez votre bibliothèque",
+  "settingsLinksOnlyHere": "{count, plural, =0{0 lien, uniquement sur ce téléphone} =1{1 lien, uniquement sur ce téléphone} other{{count} liens, uniquement sur ce téléphone}}",
+  "cloudSyncedAt": "Synchronisé à {time}",
+  "library": "Bibliothèque",
+  "appearance": "Apparence",
+  "accent": "Accent",
+  "importFromCsv": "Importer depuis un CSV",
+  "exportToCsv": "Exporter en CSV",
+  "eraseAllData": "Effacer toutes les données",
+  "followsYourPhone": "Suit votre téléphone",
+  "appVersionLabel": "Rohy {version}",
   "videoSoundOn": "Activer le son",
   "videoSoundOff": "Couper le son",
   "collectionViewBoard": "Afficher en tableau",
@@ -276,5 +309,23 @@
   "notBackedUp": "Pas sauvegardé",
   "onlyOnThisPhone": "Uniquement sur ce téléphone",
   "backedUp": "Sauvegardé",
-  "moveLinks": "Transférer les liens"
+  "moveLinks": "Transférer les liens",
+  "showMore": "Afficher plus",
+  "showLess": "Afficher moins",
+  "favorite": "Favori",
+  "largerVideo": "Agrandir la vidéo",
+  "smallerVideo": "Réduire la vidéo",
+  "errorOffline": "Vous êtes hors ligne. Vérifiez votre connexion et réessayez.",
+  "errorTimeout": "Cela prend trop de temps. Réessayez dans un instant.",
+  "errorServer": "Un problème est survenu de notre côté. Réessayez plus tard.",
+  "errorSessionExpired": "Votre session a expiré. Reconnectez-vous.",
+  "errorSignInRequired": "Connectez-vous pour utiliser cette fonction.",
+  "errorRateLimited": "Trop de tentatives. Patientez une minute et réessayez.",
+  "errorInvalidCode": "Ce code est incorrect ou a expiré. Demandez-en un nouveau.",
+  "errorInvalidInput": "Une saisie n'est pas valide. Vérifiez-la et réessayez.",
+  "errorNotFound": "Introuvable. Cet élément a peut-être été supprimé.",
+  "errorStorage": "Impossible d'enregistrer sur ce téléphone. Libérez de l'espace et réessayez.",
+  "errorPermission": "Rohy n'a pas l'autorisation. Autorisez-la dans les réglages du téléphone.",
+  "errorUnknown": "Un problème est survenu. Réessayez.",
+  "dismiss": "Fermer"
 }

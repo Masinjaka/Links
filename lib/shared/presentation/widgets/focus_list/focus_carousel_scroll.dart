@@ -48,7 +48,7 @@ class FocusCarouselScroll {
   }
 
   /// Pixels the carousel scrolls to move by one item.
-  double get _unit {
+  double get unit {
     if (!controller.hasClients) return 0;
     final position = controller.position;
     if (!position.hasViewportDimension) return 0;
@@ -59,24 +59,30 @@ class FocusCarouselScroll {
 
   /// Index of the item in the focused slot, fractional while scrolling.
   double get position {
-    final unit = _unit;
-    return unit > 0 ? controller.offset / unit : 0;
+    final step = unit;
+    return step > 0 ? controller.offset / step : 0;
   }
 
-  void focus(int index, {required bool instant}) {
+  /// Glides [index] into the focused slot over [duration] (at once when
+  /// [instant]).
+  void focus(
+    int index, {
+    required bool instant,
+    Duration duration = const Duration(milliseconds: 320),
+  }) {
     controller.animateToItem(
       index,
-      duration: instant ? Duration.zero : const Duration(milliseconds: 320),
+      duration: instant ? Duration.zero : duration,
       curve: Curves.easeOutCubic,
     );
   }
 
   void _snap(Duration _) {
-    final unit = _unit;
-    if (_disposed || unit <= 0) return;
+    final step = unit;
+    if (_disposed || step <= 0) return;
     final position = controller.position;
     if (position.isScrollingNotifier.value) return;
-    final target = (position.pixels / unit).round() * unit;
+    final target = (position.pixels / step).round() * step;
     if ((target - position.pixels).abs() > .5) {
       controller.jumpTo(
         target.clamp(position.minScrollExtent, position.maxScrollExtent),

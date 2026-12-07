@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+/// Calm family for headlines that sit over pictures, like the link details
+/// title (regular and 600 only).
+const linkVaultTitleFamily = 'NunitoSans';
+
 /// Type scale modelled on Spotify's: 32 page titles, 24 screen titles,
 /// 18 sheet and card titles, 16 primary text, 14 secondary text, 12
 /// metadata and 11 for the smallest labels.

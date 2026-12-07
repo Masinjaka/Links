@@ -451,7 +451,7 @@ abstract class AppLocalizations {
   /// No description provided for @databaseError.
   ///
   /// In en, this message translates to:
-  /// **'Database error'**
+  /// **'Couldn\'t load your library. Try again.'**
   String get databaseError;
 
   /// No description provided for @selectAll.
@@ -1684,6 +1684,78 @@ abstract class AppLocalizations {
   /// **'More icons'**
   String get moreIcons;
 
+  /// No description provided for @allLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'All links'**
+  String get allLinks;
+
+  /// No description provided for @settingsBackUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your library'**
+  String get settingsBackUpTitle;
+
+  /// No description provided for @settingsLinksOnlyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 link is only on this phone} other{{count} links are only on this phone}}'**
+  String settingsLinksOnlyHere(int count);
+
+  /// No description provided for @cloudSyncedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced at {time}'**
+  String cloudSyncedAt(String time);
+
+  /// No description provided for @library.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get library;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @accent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent'**
+  String get accent;
+
+  /// No description provided for @importFromCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from CSV'**
+  String get importFromCsv;
+
+  /// No description provided for @exportToCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to CSV'**
+  String get exportToCsv;
+
+  /// No description provided for @eraseAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data'**
+  String get eraseAllData;
+
+  /// No description provided for @followsYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your phone'**
+  String get followsYourPhone;
+
+  /// No description provided for @appVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rohy {version}'**
+  String appVersionLabel(String version);
+
   /// No description provided for @videoSoundOn.
   ///
   /// In en, this message translates to:
@@ -1743,6 +1815,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move links'**
   String get moveLinks;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get favorite;
+
+  /// No description provided for @largerVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger video'**
+  String get largerVideo;
+
+  /// No description provided for @smallerVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller video'**
+  String get smallerVideo;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get errorOffline;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking too long. Try again in a moment.'**
+  String get errorTimeout;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Try again later.'**
+  String get errorServer;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get errorSessionExpired;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use this feature.'**
+  String get errorSignInRequired;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a minute and try again.'**
+  String get errorRateLimited;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is wrong or has expired. Request a new one.'**
+  String get errorInvalidCode;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Something you entered isn\'t right. Check it and try again.'**
+  String get errorInvalidInput;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find that. It may have been deleted.'**
+  String get errorNotFound;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save on this phone. Free up some space and try again.'**
+  String get errorStorage;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Rohy isn\'t allowed to do that. Allow it in your phone\'s settings.'**
+  String get errorPermission;
+
+  /// Friendly error shown in a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorUnknown;
+
+  /// Closes a toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
 }
 
 class _AppLocalizationsDelegate

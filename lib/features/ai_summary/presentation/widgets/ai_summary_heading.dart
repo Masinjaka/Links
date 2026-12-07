@@ -29,7 +29,7 @@ class AiSummaryHeading extends StatelessWidget {
           if (ai) ...[
             Icon(
               Icons.auto_awesome_rounded,
-              size: 15,
+              size: color == null ? 15 : 14,
               color: color ?? LinkVaultThemeTokens.primary(context),
             ),
             const SizedBox(width: 6),
@@ -39,8 +39,8 @@ class AiSummaryHeading extends StatelessWidget {
               title,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: color ?? LinkVaultThemeTokens.ink(context),
-                fontWeight: FontWeight.w800,
-                letterSpacing: color == null ? null : .6,
+                // Calm label over a picture's colour; bold on plain pages.
+                fontWeight: color == null ? FontWeight.w800 : FontWeight.w600,
               ),
             ),
           ),

@@ -120,7 +120,6 @@ class _CollectionDetailsBodyState extends ConsumerState<CollectionDetailsBody> {
       builder: (context, wash) => widget.sheetMode
           ? SpotlightSurface(
               key: const Key('collection-details-sheet-surface'),
-              wash: wash,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(24),
               ),
@@ -129,7 +128,6 @@ class _CollectionDetailsBodyState extends ConsumerState<CollectionDetailsBody> {
           : Scaffold(
               backgroundColor: LinkVaultThemeTokens.background(context),
               body: SpotlightSurface(
-                wash: wash,
                 child: SafeArea(bottom: false, child: content),
               ),
             ),

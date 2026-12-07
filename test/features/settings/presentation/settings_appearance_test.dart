@@ -1,25 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:linkvault/features/settings/presentation/widgets/settings_theme_tile.dart';
 
 import '../../../support/linkvault_test_harness.dart';
 
-bool _selected(WidgetTester tester, Key key) {
-  return tester.widget<SettingsThemeTile>(find.byKey(key)).selected;
+Future<void> _tapRow(WidgetTester tester, String key) async {
+  final row = find.byKey(Key(key));
+  await tester.ensureVisible(row);
+  await tester.pumpAndSettle();
+  await tester.tap(row);
+  await tester.pumpAndSettle();
 }
 
 void main() {
-  testWidgets('theme tiles switch the theme in place', (tester) async {
+  testWidgets('the theme sheet switches the theme in place', (tester) async {
     await tester.pumpLinkVault('/settings');
 
-    expect(_selected(tester, const Key('settings-theme-light')), isTrue);
-    await tester.tap(find.byKey(const Key('settings-theme-dark')));
+    await _tapRow(tester, 'settings-theme-row');
+    expect(find.byKey(const Key('choice-bottom-sheet')), findsOneWidget);
+    expect(find.text('Follows your phone'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('settings-theme-dark')));
     await tester.pumpAndSettle();
 
-    expect(_selected(tester, const Key('settings-theme-dark')), isTrue);
-    expect(_selected(tester, const Key('settings-theme-light')), isFalse);
+    expect(find.byKey(const Key('choice-bottom-sheet')), findsNothing);
     expect(
-      Theme.of(tester.element(find.text('SETTINGS'))).brightness,
+      find.descendant(
+        of: find.byKey(const Key('settings-theme-row')),
+        matching: find.text('Dark'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      Theme.of(
+        tester.element(find.byKey(const Key('settings-theme-row'))),
+      ).brightness,
       Brightness.dark,
     );
   });
@@ -32,7 +45,10 @@ void main() {
       tester.widget<Material>(find.byKey(buttonKey)).color,
       const Color(0xFFFF6262),
     );
-    await tester.tap(find.byKey(const Key('settings-accent-green')));
+    final green = find.byKey(const Key('settings-accent-green'));
+    await tester.ensureVisible(green);
+    await tester.pumpAndSettle();
+    await tester.tap(green);
     await tester.pumpAndSettle();
     expect(
       tester.widget<Material>(find.byKey(buttonKey)).color,
@@ -40,16 +56,18 @@ void main() {
     );
   });
 
-  testWidgets('the language track translates the app', (tester) async {
+  testWidgets('the language sheet translates the app', (tester) async {
     await tester.pumpLinkVault('/settings');
 
-    await tester.tap(find.byKey(const Key('settings-language-malagasy')));
+    await _tapRow(tester, 'settings-language-row');
+    await tester.tap(find.byKey(const ValueKey('settings-language-malagasy')));
     await tester.pumpAndSettle();
-    expect(find.text('FITENY'), findsOneWidget);
-    expect(find.text('Malagasy'), findsOneWidget);
+    expect(find.text('FISEHOANA'), findsOneWidget);
+    expect(find.text('Fiteny'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('settings-language-english')));
+    await _tapRow(tester, 'settings-language-row');
+    await tester.tap(find.byKey(const ValueKey('settings-language-english')));
     await tester.pumpAndSettle();
-    expect(find.text('LANGUAGE'), findsOneWidget);
+    expect(find.text('APPEARANCE'), findsOneWidget);
   });
 }

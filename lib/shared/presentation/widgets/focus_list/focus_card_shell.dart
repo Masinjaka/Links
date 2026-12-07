@@ -45,7 +45,7 @@ class FocusCardShell extends StatelessWidget {
 
   static const _mediaStart = .2;
   static const _actionsStart = .6;
-  static const _fade = Interval(_mediaStart, 1, curve: Curves.easeIn);
+  static const _fade = Interval(_mediaStart, .45, curve: Curves.easeOut);
   static const _actionsFade = Interval(_actionsStart, 1);
 
   @override
@@ -85,9 +85,8 @@ class FocusCardShell extends StatelessWidget {
               children: [
                 LayoutId(
                   id: FocusCardSlot.media,
-                  // Pills skip the media entirely: no image decode until a
-                  // card is close to focus.
-                  child: t < _mediaStart
+                  // Pills skip the media (loaded unseen beside the focus).
+                  child: t < _mediaStart && !state.near
                       ? const SizedBox.shrink()
                       : Opacity(
                           opacity: _fade.transform(t),

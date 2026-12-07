@@ -11,10 +11,14 @@ class CollectionViewToggle extends StatelessWidget {
     super.key,
     required this.value,
     required this.onChanged,
+    this.keyPrefix = 'collection-view',
   });
 
   final CollectionLinksView value;
   final ValueChanged<CollectionLinksView> onChanged;
+
+  /// Segments are keyed `<keyPrefix>-board` and `<keyPrefix>-list`.
+  final String keyPrefix;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +65,7 @@ class CollectionViewToggle extends StatelessWidget {
         button: true,
         selected: selected,
         child: Material(
-          key: ValueKey('collection-view-${option.name}'),
+          key: ValueKey('$keyPrefix-${option.name}'),
           color: selected
               ? LinkVaultThemeTokens.ink(context)
               : Colors.transparent,
