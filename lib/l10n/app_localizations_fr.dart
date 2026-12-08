@@ -785,6 +785,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cloudSignOut => 'Se déconnecter';
 
   @override
+  String get sendFeedback => 'Envoyer un avis';
+
+  @override
   String get cloudOfflineAvailable =>
       'Votre bibliothèque reste disponible hors ligne.';
 

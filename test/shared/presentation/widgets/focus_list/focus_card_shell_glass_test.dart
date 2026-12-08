@@ -26,15 +26,10 @@ void main() {
         ),
       ),
     );
-    final material = tester.widget<Material>(
-      find
-          .descendant(
-            of: find.byType(FocusCardShell),
-            matching: find.byType(Material),
-          )
-          .first,
+    final surface = tester.widget<DecoratedBox>(
+      find.byKey(const Key('focus-card-surface')),
     );
-    return material.color!;
+    return (surface.decoration as BoxDecoration).color!;
   }
 
   testWidgets('a pill lets the backdrop show through', (tester) async {

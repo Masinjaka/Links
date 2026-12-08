@@ -35,4 +35,20 @@ class FocusItemState {
   /// Next to the focused item: its picture loads ahead (unseen), so it is
   /// ready the moment the item starts to open.
   final bool near;
+
+  /// Equal when the item looks the same ([onFocus] only depends on the
+  /// item), so a card is redrawn only when it actually changes.
+  @override
+  bool operator ==(Object other) =>
+      other is FocusItemState &&
+      other.focus == focus &&
+      other.shrink == shrink &&
+      other.accent == accent &&
+      other.reflection == reflection &&
+      other.reflectionColor == reflectionColor &&
+      other.near == near;
+
+  @override
+  int get hashCode =>
+      Object.hash(focus, shrink, accent, reflection, reflectionColor, near);
 }

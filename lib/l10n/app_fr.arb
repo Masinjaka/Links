@@ -216,6 +216,7 @@
   "cloudSyncing": "Synchronisation…",
   "cloudSyncNow": "Synchroniser",
   "cloudSignOut": "Se déconnecter",
+  "sendFeedback": "Envoyer un avis",
   "cloudOfflineAvailable": "Votre bibliothèque reste disponible hors ligne.",
   "cloudLastSynced": "Dernière synchronisation à {time}. Votre bibliothèque reste disponible hors ligne.",
   "@cloudLastSynced": {

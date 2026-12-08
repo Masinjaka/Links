@@ -1,14 +1,18 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:flutter/material.dart';
 
-import 'package:linkvault/app/linkvault_theme.dart';
-import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_layout_delegate.dart';
-import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_reflection.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_actions_overlay.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_body.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_frame.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_card_leading_overlay.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_item_scope.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_item_state.dart';
 
 /// Visual card of a focus list. At focus 0 it is a pill with a centred
 /// title; at 1 it shows [media] on top, then the title and [details].
+/// Inside a focus carousel it follows the live [FocusItemScope] state:
+/// the shell itself (ink, media, details, overlays) is built once, and on
+/// each scroll frame only its small animated parts rebuild
+/// ([FocusCardFrame], [FocusCardBody] and the overlays).
 class FocusCardShell extends StatelessWidget {
   const FocusCardShell({
     super.key,
@@ -24,7 +28,7 @@ class FocusCardShell extends StatelessWidget {
     this.onLongPress,
   });
 
-  /// Where the card is in the carousel and how it is lit.
+  /// Where the card is and how it is lit, when not in a [FocusItemScope].
   final FocusItemState state;
 
   final String title;
@@ -43,157 +47,73 @@ class FocusCardShell extends StatelessWidget {
   final VoidCallback? onOpen;
   final VoidCallback? onLongPress;
 
-  static const _mediaStart = .2;
-  static const _actionsStart = .6;
-  static const _fade = Interval(_mediaStart, .45, curve: Curves.easeOut);
-  static const _actionsFade = Interval(_actionsStart, 1);
+  /// Splashes follow the card's rounded shape.
+  static const _splashShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(28)),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final t = state.focus.clamp(0.0, 1.0);
-    final shrink = state.shrink;
-    final ink = LinkVaultThemeTokens.ink(context);
-    // Frosted glass the backdrop's colour shows through; the focused card
-    // also takes on its picture's colour (theme accent if none).
-    final glass = ink.withValues(alpha: .08);
-    final accent = state.accent;
-    final tint = accent == null
-        ? LinkVaultThemeTokens.primary(context).withValues(alpha: .07 * t)
-        : accent.withValues(alpha: .2 * t);
-    final reflected = state.reflectionColor;
-    final card = Material(
-      color: Color.alphaBlend(tint, glass),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(lerpDouble(29, 26, t)!),
-        side: selected ? BorderSide(color: ink, width: 2.5) : BorderSide.none,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: openWhenCollapsed || t > .9 ? onOpen : state.onFocus,
-        onLongPress: onLongPress,
-        child: Stack(
-          children: [
-            if (reflected != null && state.reflection > 0 && t < .5)
-              Positioned.fill(
-                child: FocusCardReflection(
-                  color: reflected,
-                  strength: state.reflection * (1 - 2 * t),
-                ),
+    final leading = this.leading;
+    final actions = this.actions;
+    return FocusCardFrame(
+      state: state,
+      selected: selected,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          customBorder: _splashShape,
+          onTap: _tapHandler(context),
+          onLongPress: onLongPress,
+          child: Stack(
+            children: [
+              FocusCardBody(
+                state: state,
+                title: title,
+                hasLeading: leading != null,
+                media: media,
+                details: details,
               ),
-            CustomMultiChildLayout(
-              delegate: FocusCardLayoutDelegate(focus: t),
-              children: [
-                LayoutId(
-                  id: FocusCardSlot.media,
-                  // Pills skip the media (loaded unseen beside the focus).
-                  child: t < _mediaStart && !state.near
-                      ? const SizedBox.shrink()
-                      : Opacity(
-                          opacity: _fade.transform(t),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: ColoredBox(
-                                color: LinkVaultThemeTokens.surface(context),
-                                child: SizedBox.expand(child: media),
-                              ),
-                            ),
-                          ),
-                        ),
+              if (actions != null)
+                Positioned(
+                  top: 16,
+                  right: 16,
+                  child: FocusCardActionsOverlay(state: state, child: actions),
                 ),
-                LayoutId(
-                  id: FocusCardSlot.footer,
-                  child: _footer(context, t, shrink),
-                ),
-              ],
-            ),
-            if (actions != null && t >= _actionsStart)
-              Positioned(
-                top: 16,
-                right: 16,
-                child: Opacity(
-                  opacity: _actionsFade.transform(t),
-                  child: actions,
-                ),
-              ),
-            // Top left on the open card, centred on a pill.
-            if (leading != null)
-              Positioned.fill(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  child: Align(
-                    alignment: Alignment.lerp(
-                      Alignment.centerLeft,
-                      Alignment.topLeft,
-                      t,
-                    )!,
-                    child: leading,
+              // Top left on the open card, centred on a pill.
+              if (leading != null)
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    child: FocusCardLeadingOverlay(
+                      state: state,
+                      child: leading,
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
-    if (shrink <= 0) return card;
-    // Edge pills: narrower and fainter, like items receding from focus.
-    return LayoutBuilder(
-      builder: (context, constraints) => Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: constraints.maxWidth * .05 * shrink,
-        ),
-        child: Opacity(opacity: 1 - .5 * shrink, child: card),
       ),
     );
   }
 
-  Widget _footer(BuildContext context, double t, double shrink) {
-    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
-      color: LinkVaultThemeTokens.ink(context),
-      fontWeight: FontWeight.w800,
-      fontSize: lerpDouble(16, 18, t)! * (1 - .22 * shrink),
-      height: 1.2,
-    );
-    return SingleChildScrollView(
-      physics: const NeverScrollableScrollPhysics(),
-      primary: false,
-      child: Padding(
-        // On a pill the title shares its row with [leading], so it keeps
-        // clear of it on both sides to stay centred.
-        padding: EdgeInsets.symmetric(
-          horizontal: leading == null ? 20 : lerpDouble(48, 20, t)!,
-        ).copyWith(top: lerpDouble(10, 12, t), bottom: 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              maxLines: t > .5 ? 2 : 1,
-              overflow: TextOverflow.ellipsis,
-              style: style,
-            ),
-            if (details != null)
-              ClipRect(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  heightFactor: t,
-                  child: Opacity(
-                    opacity: Curves.easeIn.transform(t),
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: details,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
+  /// An open card opens; a pill comes into focus first. In a carousel the
+  /// card isn't rebuilt as it opens, so this is decided on tap.
+  VoidCallback? _tapHandler(BuildContext context) {
+    if (FocusItemScope.read(context) == null) {
+      return openWhenCollapsed || state.focus > .9 ? onOpen : state.onFocus;
+    }
+    return () {
+      final live = FocusItemScope.read(context) ?? state;
+      if (openWhenCollapsed || live.focus > .9) {
+        onOpen?.call();
+      } else {
+        live.onFocus();
+      }
+    };
   }
 }

@@ -359,6 +359,7 @@
   "cloudSyncing": "Syncing…",
   "cloudSyncNow": "Sync now",
   "cloudSignOut": "Sign out",
+  "sendFeedback": "Send feedback",
   "cloudOfflineAvailable": "Your library stays available offline.",
   "cloudLastSynced": "Last synced at {time}. Your library stays available offline.",
   "@cloudLastSynced": {

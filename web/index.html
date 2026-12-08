@@ -42,5 +42,25 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+
+  <!-- UserJot feedback widget. The app identifies signed-in users through
+       window.uj (see lib/features/feedback). -->
+  <script>
+    window.uj ||= new Proxy(
+      {},
+      {
+        get: (_, p) =>
+          p == 'then'
+            ? 0
+            : (...a) => {
+                (window.$ujq ||= []).push([p, ...a]);
+              },
+      }
+    );
+    uj.init('cmxd9mrmh17540lm9y8rh7ovj', {
+      widget: { position: 'right', theme: 'auto' },
+    });
+  </script>
+  <script type="module" async src="https://cdn.userjot.com/sdk/v3/uj.js"></script>
 </body>
 </html>

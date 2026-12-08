@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel.dart';
 
+import 'focus_item_probe.dart';
+
 void main() {
   testWidgets('only the item under the focused one takes on its colour', (
     tester,
@@ -14,11 +16,13 @@ void main() {
         home: Scaffold(
           body: FocusCarousel(
             itemCount: 12,
-            itemBuilder: (context, index, state) {
-              reflection[index] = state.reflection;
-              focus[index] = state.focus;
-              return Text('item $index');
-            },
+            itemBuilder: (context, index, _) => FocusItemProbe(
+              index: index,
+              onState: (index, state) {
+                reflection[index] = state.reflection;
+                focus[index] = state.focus;
+              },
+            ),
           ),
         ),
       ),

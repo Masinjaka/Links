@@ -4,21 +4,22 @@ import 'package:flutter/material.dart';
 
 import 'package:linkvault/shared/presentation/widgets/focus_list/dominant_color_cache.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_backdrop.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_item.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_layout.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_scroll.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_stepper.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_item_state.dart';
 
-/// Builds one item from where it currently is in the carousel.
-typedef FocusCarouselItemBuilder =
-    Widget Function(BuildContext context, int index, FocusItemState state);
+export 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_item.dart'
+    show FocusCarouselItemBuilder;
 
 /// Vertical list with the focused item expanded in the middle, built on
 /// Flutter's [CarouselView.weightedBuilder]: lazy building, with each item
 /// sized by the slot it passes through. A swipe steps exactly one item
 /// ([FocusCarouselStepper]), like a page view.
 /// The focused item's picture colour shades the list edges and reflects on
-/// its two neighbours.
+/// its two neighbours. Items are built once ([FocusCarouselItem]); while
+/// the list moves only their shells follow the scroll.
 class FocusCarousel extends StatefulWidget {
   const FocusCarousel({
     super.key,
@@ -46,11 +47,33 @@ class _FocusCarouselState extends State<FocusCarousel> {
   final _requested = <String>{};
   late final _changes = Listenable.merge([_scroll.ticks, _colorsResolved]);
 
+  /// Colour of the focused item: the backdrop only rebuilds when it changes,
+  /// not on every scroll frame.
+  late final _focusColor = ValueNotifier<Color?>(_colorOf(0));
+
+  @override
+  void initState() {
+    super.initState();
+    _changes.addListener(_syncFocusColor);
+  }
+
+  @override
+  void didUpdateWidget(FocusCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncFocusColor();
+  }
+
   @override
   void dispose() {
+    _changes.removeListener(_syncFocusColor);
     _scroll.dispose();
     _colorsResolved.dispose();
+    _focusColor.dispose();
     super.dispose();
+  }
+
+  void _syncFocusColor() {
+    _focusColor.value = _colorOf(_scroll.position.round());
   }
 
   void _rebuild() {
@@ -127,12 +150,14 @@ class _FocusCarouselState extends State<FocusCarousel> {
                   padding: EdgeInsets.symmetric(
                     vertical: math.min(_gap / 2, extent / 4),
                   ),
+                  // Scrolling changes every item's extent, which rebuilds
+                  // this; only a newly known picture colour needs a nudge.
                   child: ListenableBuilder(
-                    listenable: _changes,
-                    builder: (context, _) => widget.itemBuilder(
-                      context,
-                      index,
-                      _stateOf(index, extent, layout),
+                    listenable: _colorsResolved,
+                    builder: (context, _) => FocusCarouselItem(
+                      index: index,
+                      state: _stateOf(index, extent, layout),
+                      builder: widget.itemBuilder,
                     ),
                   ),
                 );
@@ -140,10 +165,10 @@ class _FocusCarouselState extends State<FocusCarousel> {
             ),
           ),
         );
-        return ListenableBuilder(
-          listenable: _changes,
-          builder: (context, child) => FocusCarouselBackdrop(
-            color: _colorOf(_scroll.position.round()),
+        return ValueListenableBuilder<Color?>(
+          valueListenable: _focusColor,
+          builder: (context, color, child) => FocusCarouselBackdrop(
+            color: color,
             obscuredBottom: obscured,
             child: child!,
           ),

@@ -1,3 +1,4 @@
+import 'package:linkvault/features/feedback/presentation/feedback_page.dart';
 import 'package:linkvault/features/cloud_sync/presentation/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -118,6 +119,10 @@ final appRouter = GoRouter(
 
         return LinkDetailsPage(linkId: id, collectionId: collectionId);
       },
+    ),
+    GoRoute(
+      path: '/feedback',
+      builder: (context, state) => const FeedbackPage(),
     ),
     GoRoute(
       path: '/profile',

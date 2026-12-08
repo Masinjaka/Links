@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'package:linkvault/app/linkvault_theme.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_edge_fade.dart';
+import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_shade.dart';
+
 /// Atmosphere behind and around the focus carousel: a soft shade of the
 /// focused card's colour at the top and bottom, and the list itself fading
-/// out towards both edges.
+/// out towards both edges. The list sits on the plain page background.
 class FocusCarouselBackdrop extends StatelessWidget {
   const FocusCarouselBackdrop({
     super.key,
@@ -22,82 +26,45 @@ class FocusCarouselBackdrop extends StatelessWidget {
   final double bleed;
   final Widget child;
 
-  static const _fade = 36.0;
-
   @override
   Widget build(BuildContext context) {
+    final background = LinkVaultThemeTokens.background(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final height = constraints.maxHeight;
-        final fadeEnd = ((height - obscuredBottom * .6) / height).clamp(
-          .5,
-          1.0,
-        );
-        final fadeStart = (fadeEnd - _fade / height).clamp(.5, 1.0);
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned(
-              left: -bleed,
-              right: -bleed,
-              top: 0,
-              bottom: 0,
-              child: IgnorePointer(
-                child: TweenAnimationBuilder<Color?>(
-                  tween: ColorTween(end: color ?? Colors.transparent),
-                  duration: const Duration(milliseconds: 450),
-                  curve: Curves.easeOut,
-                  builder: (context, shade, _) => _Shade(shade),
+        return TweenAnimationBuilder<Color?>(
+          tween: ColorTween(end: color ?? Colors.transparent),
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeOut,
+          child: child,
+          builder: (context, shade, list) {
+            final tint = FocusCarouselShade(shade ?? Colors.transparent);
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: -bleed,
+                  right: -bleed,
+                  top: 0,
+                  bottom: 0,
+                  child: IgnorePointer(child: tint),
                 ),
-              ),
-            ),
-            ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (bounds) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: const [
-                  Colors.transparent,
-                  Colors.black,
-                  Colors.black,
-                  Colors.transparent,
-                ],
-                stops: [0, (_fade / height).clamp(0, .5), fadeStart, fadeEnd],
-              ).createShader(bounds),
-              child: child,
-            ),
-          ],
+                list!,
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: FocusCarouselEdgeFade(
+                      shade: tint,
+                      background: background,
+                      height: height,
+                      obscuredBottom: obscuredBottom,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         );
       },
-    );
-  }
-}
-
-class _Shade extends StatelessWidget {
-  const _Shade(this.color);
-
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final shade = color ?? Colors.transparent;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          // Rises softly from the top edge (no hard line under the page
-          // header), clears around the focused card, deepens at the bottom.
-          colors: [
-            shade.withValues(alpha: 0),
-            shade.withValues(alpha: shade.a * .14),
-            shade.withValues(alpha: 0),
-            shade.withValues(alpha: 0),
-            shade.withValues(alpha: shade.a * .24),
-          ],
-          stops: const [0, .1, .3, .62, 1],
-        ),
-      ),
     );
   }
 }

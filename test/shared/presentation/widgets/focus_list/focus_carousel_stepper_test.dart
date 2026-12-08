@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel.dart';
 import 'package:linkvault/shared/presentation/widgets/focus_list/focus_carousel_stepper.dart';
 
+import 'focus_item_probe.dart';
+
 void main() {
   late Map<int, double> focus;
   final carousel = find.byType(CarouselView);
@@ -20,10 +22,10 @@ void main() {
               height: 700,
               child: FocusCarousel(
                 itemCount: itemCount,
-                itemBuilder: (context, index, state) {
-                  focus[index] = state.focus;
-                  return Text('item $index');
-                },
+                itemBuilder: (context, index, _) => FocusItemProbe(
+                  index: index,
+                  onState: (index, state) => focus[index] = state.focus,
+                ),
               ),
             ),
           ),

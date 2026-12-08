@@ -785,6 +785,9 @@ class AppLocalizationsMg extends AppLocalizations {
   String get cloudSignOut => 'Hivoaka';
 
   @override
+  String get sendFeedback => 'Hanome hevitra';
+
+  @override
   String get cloudOfflineAvailable =>
       'Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.';
 

@@ -216,6 +216,7 @@
   "cloudSyncing": "Eo am-pampifanarahana…",
   "cloudSyncNow": "Ampifanaraho izao",
   "cloudSignOut": "Hivoaka",
+  "sendFeedback": "Hanome hevitra",
   "cloudOfflineAvailable": "Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.",
   "cloudLastSynced": "Fampifanarahana farany tamin’ny {time}. Azo ampiasaina tsy misy aterineto hatrany ny tahirinao.",
   "@cloudLastSynced": {

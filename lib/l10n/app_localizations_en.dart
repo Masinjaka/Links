@@ -783,6 +783,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cloudSignOut => 'Sign out';
 
   @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
   String get cloudOfflineAvailable => 'Your library stays available offline.';
 
   @override

@@ -1396,6 +1396,12 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get cloudSignOut;
 
+  /// No description provided for @sendFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get sendFeedback;
+
   /// No description provided for @cloudOfflineAvailable.
   ///
   /// In en, this message translates to:

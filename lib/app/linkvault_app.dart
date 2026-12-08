@@ -11,6 +11,7 @@ import 'package:linkvault/features/add_link/provider/shared_url_providers.dart';
 import 'package:linkvault/features/add_link/provider/add_link_metadata_providers.dart';
 import 'package:linkvault/features/add_link/presentation/show_add_link_sheet.dart';
 import 'package:linkvault/features/add_link/service/shared_url_service.dart';
+import 'package:linkvault/features/feedback/provider/feedback_providers.dart';
 import 'package:linkvault/features/settings/provider/settings_providers.dart';
 import 'package:linkvault/l10n/app_localizations.dart';
 import 'package:linkvault/l10n/linkvault_cupertino_localizations_delegate.dart';
@@ -103,6 +104,7 @@ class _LinkVaultAppState extends ConsumerState<LinkVaultApp>
   Widget build(BuildContext context) {
     ref.watch(seedDatabaseProvider);
     ref.watch(cloudSyncProvider);
+    ref.watch(feedbackIdentityProvider);
     ref.watch(metadataTaskRunnerProvider);
     final themePreference = ref.watch(selectedAppThemePreferenceProvider);
     final accentTone = ref.watch(selectedAccentToneProvider);
