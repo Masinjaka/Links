@@ -47,3 +47,11 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Bundler
+/.bundle/
+/vendor/bundle/
+/fastlane/report.xml
+
+# Google Play service account key
+/gen-lang-client-0910259856-77308c323553.json
