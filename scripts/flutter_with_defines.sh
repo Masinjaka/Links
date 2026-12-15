@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+flutter_command=(fvm flutter)
+if [[ "${1:-}" == "--system-flutter" ]]; then
+  flutter_command=(flutter)
+  shift
+fi
+
 cd "$(dirname "$0")/.."
 umask 077
 defines_dir="$(mktemp -d "${TMPDIR:-/tmp}/rohy-defines.XXXXXX")"
@@ -25,4 +31,4 @@ with open(sys.argv[1], "w", encoding="utf-8") as file:
     json.dump(defines, file)
 PY
 
-fvm flutter "$@" --dart-define-from-file="$defines"
+"${flutter_command[@]}" "$@" --dart-define-from-file="$defines"
