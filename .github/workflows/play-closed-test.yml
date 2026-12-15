@@ -1,0 +1,119 @@
+name: Google Play closed testing
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-play-closed-testing
+  queue: max
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: play-closed-testing
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install FVM and the project Flutter SDK
+        env:
+          FVM_CACHE_PATH: ${{ runner.temp }}/fvm-cache
+        run: |
+          archive="$RUNNER_TEMP/fvm.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/btwld/fvm/releases/download/4.3.2/fvm-4.3.2-linux-x64-musl.tar.gz \
+            --output "$archive"
+          echo "6586128efc4d6ce4aff673c9a5b58e3684479d2b227bb843e55c960aa2c62aa1  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/fvm:$PATH"
+          echo "$RUNNER_TEMP/fvm" >> "$GITHUB_PATH"
+          fvm install --skip-pub-get
+          echo "FVM_CACHE_PATH=$FVM_CACHE_PATH" >> "$GITHUB_ENV"
+
+      - name: Analyze and test
+        run: |
+          fvm flutter pub get --enforce-lockfile
+          fvm flutter analyze --no-pub
+          fvm flutter test --no-pub --reporter=failures-only
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Calculate Android version code
+        id: version
+        env:
+          PLAY_VERSION_CODE_BASE: ${{ vars.PLAY_VERSION_CODE_BASE || '0' }}
+        run: |
+          if [[ ! "$PLAY_VERSION_CODE_BASE" =~ ^(0|[1-9][0-9]{0,9})$ ]]; then
+            echo "::error::PLAY_VERSION_CODE_BASE must be a non-negative integer without leading zeros."
+            exit 1
+          fi
+          if (( GITHUB_RUN_ATTEMPT >= 100 )); then
+            echo "::error::This run has exhausted its version codes."
+            exit 1
+          fi
+          version_code=$((PLAY_VERSION_CODE_BASE + GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT))
+          if (( version_code > 2100000000 )); then
+            echo "::error::Android version code exceeds the Google Play limit."
+            exit 1
+          fi
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "Android version code: $version_code"
+
+      - name: Build signed Android App Bundle
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          APPWRITE_URL: ${{ vars.APPWRITE_URL }}
+          APPWRITE_PROJECT_ID: ${{ vars.APPWRITE_PROJECT_ID }}
+          APPWRITE_DB_ID: ${{ vars.APPWRITE_DB_ID }}
+          APPWRITE_SYNC_TABLE_ID: ${{ vars.APPWRITE_SYNC_TABLE_ID }}
+          PLAY_BUILD_NUMBER: ${{ steps.version.outputs.version_code }}
+        run: |
+          : "${ANDROID_KEYSTORE_BASE64:?Set the ANDROID_KEYSTORE_BASE64 secret}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Set the ANDROID_KEYSTORE_PASSWORD secret}"
+          : "${ANDROID_KEY_ALIAS:?Set the ANDROID_KEY_ALIAS secret}"
+          : "${ANDROID_KEY_PASSWORD:?Set the ANDROID_KEY_PASSWORD secret}"
+          umask 077
+          ANDROID_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/rohy-upload.XXXXXX")"
+          export ANDROID_KEYSTORE_PATH
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+          bash scripts/flutter_with_defines.sh build appbundle --release --no-pub \
+            --build-number="$PLAY_BUILD_NUMBER"
+
+      - name: Publish to Google Play closed testing
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_CLOSED_TRACK: ${{ vars.PLAY_CLOSED_TRACK || 'alpha' }}
+          PLAY_BUILD_NUMBER: ${{ steps.version.outputs.version_code }}
+          FASTLANE_SKIP_UPDATE_CHECK: 'true'
+          FASTLANE_OPT_OUT_USAGE: 'true'
+        run: |
+          : "${PLAY_SERVICE_ACCOUNT_JSON:?Set the PLAY_SERVICE_ACCOUNT_JSON secret}"
+          umask 077
+          PLAY_SERVICE_ACCOUNT_KEY_FILE="$(mktemp "$RUNNER_TEMP/rohy-play.XXXXXX.json")"
+          export PLAY_SERVICE_ACCOUNT_KEY_FILE
+          trap 'rm -f "$PLAY_SERVICE_ACCOUNT_KEY_FILE"' EXIT
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$PLAY_SERVICE_ACCOUNT_KEY_FILE"
+          unset PLAY_SERVICE_ACCOUNT_JSON
+          bundle exec fastlane android closed_test

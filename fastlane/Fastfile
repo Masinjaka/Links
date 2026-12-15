@@ -1,0 +1,37 @@
+default_platform(:android)
+
+platform :android do
+  desc "Publish the signed Rohy bundle to Google Play closed testing"
+  lane :closed_test do
+    track = ENV.fetch("PLAY_CLOSED_TRACK", "alpha")
+    if track.strip.empty? || track.include?(":") ||
+       %w[production beta internal qa].include?(track.strip.downcase)
+      UI.user_error!("PLAY_CLOSED_TRACK must be the ID of an Android closed testing track.")
+    end
+
+    bundle_path = File.expand_path("../build/app/outputs/bundle/release/app-release.aab", __dir__)
+    UI.user_error!("Build the signed Android App Bundle first.") unless File.file?(bundle_path)
+
+    version_code = Integer(ENV.fetch("PLAY_BUILD_NUMBER"), 10)
+    play_options = {
+      package_name: "com.masinjaka.rohy",
+      track: track,
+      json_key: ENV.fetch("PLAY_SERVICE_ACCOUNT_KEY_FILE")
+    }
+    latest = google_play_track_version_codes(**play_options).max
+    if latest && version_code <= latest
+      UI.user_error!("Build #{version_code} must exceed #{latest}, already on the #{track} track.")
+    end
+
+    upload_to_play_store(
+      **play_options,
+      aab: bundle_path,
+      release_status: "completed",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true,
+      rescue_changes_not_sent_for_review: false
+    )
+  end
+end

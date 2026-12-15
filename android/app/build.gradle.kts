@@ -13,20 +13,24 @@ val releaseSigningProperties = Properties().apply {
         releaseSigningPropertiesFile.inputStream().use(::load)
     }
 }
-val releaseSigningKeys =
-    listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val releaseSigningEnvironment = mapOf(
+    "storeFile" to "ANDROID_KEYSTORE_PATH",
+    "storePassword" to "ANDROID_KEYSTORE_PASSWORD",
+    "keyAlias" to "ANDROID_KEY_ALIAS",
+    "keyPassword" to "ANDROID_KEY_PASSWORD",
+)
+val releaseSigningValues = releaseSigningEnvironment.mapValues { (property, variable) ->
+    providers.environmentVariable(variable).orNull ?: releaseSigningProperties.getProperty(property)
+}
 val missingReleaseSigningKeys =
-    releaseSigningKeys.filter { releaseSigningProperties.getProperty(it).isNullOrBlank() }
+    releaseSigningValues.filterValues { it.isNullOrBlank() }.keys
 val releaseBuildRequested =
     gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
 
 if (releaseBuildRequested) {
-    check(releaseSigningPropertiesFile.isFile) {
-        "Release signing requires android/key.properties. " +
-            "Copy android/key.properties.example and provide your upload key credentials."
-    }
     check(missingReleaseSigningKeys.isEmpty()) {
-        "Missing release signing properties: ${missingReleaseSigningKeys.joinToString()}."
+        "Missing release signing properties: ${missingReleaseSigningKeys.joinToString()}. " +
+            "Provide the Android signing environment variables or configure android/key.properties."
     }
 }
 
@@ -56,12 +60,12 @@ android {
     }
 
     signingConfigs {
-        if (releaseSigningPropertiesFile.isFile && missingReleaseSigningKeys.isEmpty()) {
+        if (missingReleaseSigningKeys.isEmpty()) {
             create("release") {
-                storeFile = rootProject.file(releaseSigningProperties.getProperty("storeFile"))
-                storePassword = releaseSigningProperties.getProperty("storePassword")
-                keyAlias = releaseSigningProperties.getProperty("keyAlias")
-                keyPassword = releaseSigningProperties.getProperty("keyPassword")
+                storeFile = rootProject.file(releaseSigningValues.getValue("storeFile")!!)
+                storePassword = releaseSigningValues.getValue("storePassword")
+                keyAlias = releaseSigningValues.getValue("keyAlias")
+                keyPassword = releaseSigningValues.getValue("keyPassword")
             }
         }
     }
