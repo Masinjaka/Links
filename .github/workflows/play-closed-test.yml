@@ -39,6 +39,11 @@ jobs:
           flutter analyze --no-pub
           flutter test --no-pub --reporter=failures-only
 
+      - name: Configure Maven Central mirror for Gradle
+        run: |
+          install -D -m 644 android/gradle/ci-maven-mirror.init.gradle \
+            "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/rohy-maven-mirror.init.gradle"
+
       - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: '4.0'
